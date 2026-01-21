@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Staff Schedule Management</title>
+    <link href="../../../Asset/adminCSS/Attendence.css" rel="stylesheet" />
+
+    <script src="../../config.js"></script>
+    <script>
+        window.config = {
+            base_url: 'https://your-api-base-url.com'  // Replace this with your actual API base URL
+        };
+    </script>
+  
+    <script src="../../../Asset/JS/attendance.js"></script>
+
+    <!-- Minimal styles for header color + horizontal scroll -->
+    <style>
+        :root {
+            --sched-head-bg: #eaf2ff; /* header background */
+            --sched-head-fg: #142a4d; /* header text */
+        }
+
+        /* Schedule table container: horizontal scroll */
+        #schedule .schedule-table-container {
+            overflow-x: auto;
+            overflow-y: hidden;
+            white-space: nowrap;
+            border-radius: 10px;
+        }
+
+        /* Basic column sizing (tweak if you like) */
+        #schedule .schedule-table th,
+        #schedule .schedule-table td {
+            min-width: 110px;
+            text-align: center;
+            padding: 10px 8px;
+            white-space: normal;
+        }
+
+        /* Sticky header row with color */
+        #schedule .schedule-table thead th {
+            position: sticky;
+            top: 0;
+            z-index: 3;
+            background: var(--sched-head-bg);
+            color: var(--sched-head-fg);
+            font-weight: 700;
+            border-bottom: 1px solid #c9d8ff;
+        }
+
+        /* Sticky first column (STAFF header + cells) with same bg */
+        #schedule .schedule-table .staff-column {
+            position: sticky;
+            left: 0;
+            z-index: 4;
+            background: var(--sched-head-bg);
+            color: var(--sched-head-fg);
+            text-align: left;
+            min-width: 200px; /* name column wider */
+        }
+
+        #schedule .schedule-table tbody .staff-column {
+            z-index: 2; /* below header but above cells */
+            background: #fff; /* body first column background */
+        }
+
+        /* Small cell content styles */
+        .schedule-table .shift-cell {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            align-items: center
+        }
+
+        .schedule-table .muted {
+            opacity: .55
+        }
+
+        .schedule-table .leave {
+            color: #b15600;
+            font-weight: 600
+        }
+
+        .schedule-table .absent {
+            color: #b00020;
+            font-weight: 600
+        }
+        /* Highlight expiry date in red for expired or expiring soon products */
+        .highlight-expiry-date {
+            color: red;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Staff Schedule Management</h1>
+        </div>
+
+        <!-- Tab Navigation -->
+        <div class="tab-navigation">
+            <button class="tab-btn active" onclick="switchTab(event,'attendance')">Attendance</button>
+            <button class="tab-btn" onclick="switchTab(event,'schedule')">Schedule</button>
+            <button class="tab-btn" onclick="switchTab(event,'leave')">Leave Management</button>
+        </div>
+
+        <!-- ===================== ATTENDANCE TAB ===================== -->
+        <div id="attendance" class="tab-content active">
+            <!-- Filters -->
+            <div class="attendance-filters" style="display:flex;align-items:center;gap:10px;margin:12px 0;flex-wrap:wrap">
+                <label for="scheduleDate" style="font-weight:600;">Date:</label>
+                <input type="date" id="scheduleDate" />
+                <div style="display:flex;gap:8px;margin-left:auto">
+                    <button type="button" class="btn-sm" onclick="changeAttendanceDate(-1)">◀ Prev</button>
+                    <button type="button" class="btn-sm" onclick="goAttendanceToday()">Today</button>
+                    <button type="button" class="btn-sm" onclick="changeAttendanceDate(1)">Next ▶</button>
+                </div>
+            </div>
+
+            <!-- Table -->
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>S.No</th>
+                            <th>Staff Name</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                            <th>In Time</th>
+                            <th>Out Time</th>
+                            <th>Break (Min)</th>
+                            <th>Total Hours</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="scheduleTable"></tbody>
+                </table>
+            </div>
+        </div>
+        <!-- =================== END ATTENDANCE TAB =================== -->
+        <!-- ======================= SCHEDULE TAB ===================== -->
+        <div id="schedule" class="tab-content">
+            <div class="schedule-content">
+
+                <!-- Month + search filters -->
+                <div class="schedule-filters">
+                    <div class="search-group" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+                        <div class="search-input-wrapper">
+                            <i class="search-icon">🔍</i>
+                            <input type="text" id="staffSearch" class="search-input" placeholder="Search staff by name...">
+                        </div>
+
+                        <!-- NEW: Month picker (Month + Year) -->
+                        <input type="month" id="monthPicker" class="date-filter" aria-label="Month" />
+
+                        <button class="reset-btn" id="resetScheduleBtn">Reset Filters</button>
+                    </div>
+                </div>
+
+                <div class="schedule-header pill">
+                    <h3 id="weekTitle">Schedule for: —</h3>
+                </div>
+
+                <!-- Schedule Table -->
+                <div class="schedule-table-container">
+                    <table class="schedule-table">
+                        <thead>
+                            <tr id="weekHeaderRow">
+                                <th class="staff-column">Staff</th>
+                                <!-- 1..31 injected by JS -->
+                            </tr>
+                        </thead>
+                        <tbody id="scheduleTableBody"></tbody>
+                    </table>
+                    <div id="noScheduleData" class="no-data-message" style="display:none;">
+                        <p>No schedule data available.</p>
+                    </div>
+                </div>
+
+                <!-- Add Schedule Modal trigger -->
+                <button class="floating-add-btn" onclick="openScheduleModal()" title="Add Schedule">
+                    <i class="add-icon">+</i>
+                </button>
+            </div>
+        </div>
+        <!-- ===================== END SCHEDULE TAB =================== -->
+        <!-- ==================== LEAVE MANAGEMENT TAB ================ -->
+        <div id="leave" class="tab-content">
+            <div class="leave-form">
+                <h2>Leave Management</h2>
+                <form onsubmit="submitLeaveRequest(event)">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="leaveStaffName">Staff Name</label>
+                            <select id="leaveStaffName" class="form-select" required>
+                                <option value="">Select staff</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="leaveType">Leave Type</label>
+                            <select id="leaveType" class="form-select" required>
+                                <option value="">Select leave type</option>
+                                <option value="Sick Leave">Sick Leave</option>
+                                <option value="Casual Leave">Casual Leave</option>
+                                <option value="Annual Leave">Annual Leave</option>
+                                <option value="Emergency Leave">Emergency Leave</option>
+                                <option value="Maternity Leave">Maternity Leave</option>
+                                <option value="Paternity Leave">Paternity Leave</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="startDate">Start Date</label>
+                            <input type="date" id="startDate" class="form-input" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="endDate">End Date</label>
+                            <input type="date" id="endDate" class="form-input" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group full-width">
+                            <label for="leaveReason">Reason</label>
+                            <textarea id="leaveReason" class="form-textarea" placeholder="Enter reason for leave..." required></textarea>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group full-width" style="justify-self:end;">
+                            <button type="submit" class="btn-primary">SUBMIT LEAVE REQUEST</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <div class="leave-records">
+                <h2>Leave Records</h2>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>S.No</th>
+                                <th>Staff Name</th>
+                                <th>Leave Type</th>
+                                <th>Start Date</th>
+                                <th>End Date</th>
+                                <th>Duration</th>
+                                <th>Reason</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="leaveRecordsTable">
+                            <tr><td colspan="8" class="no-records">No leave records found.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        <!-- ================= END LEAVE MANAGEMENT TAB =============== -->
+        <!-- Break Time Modal -->
+        <div id="breakModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Break Time Details</h2>
+                    <button class="close" onclick="closeBreakModal()">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <form class="break-form" onsubmit="saveBreak(event)">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="breakStart">Break Start</label>
+                                <input type="time" id="breakStart" class="form-input" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="breakEnd">Break End</label>
+                                <input type="time" id="breakEnd" class="form-input" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="breakReason">Break Reason</label>
+                                <select id="breakReason" class="form-select" required>
+                                    <option value="">Select Reason</option>
+                                    <option value="Lunch Break">Lunch Break</option>
+                                    <option value="Tea Break">Tea Break</option>
+                                    <option value="Personal Break">Personal Break</option>
+                                    <option value="Meeting">Meeting</option>
+                                    <option value="Medical">Medical</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group full-width" style="justify-self:end;">
+                                <button type="submit" class="btn-save">Save Break</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+    </div><!-- /.container -->
+
+    <script>
+        /* ==============================
+           CONFIG
+        ============================== */
+        if (!window.config || !config.base_url) {
+            console.error("[staff.js] Missing window.config.base_url. Define it before this script.");
+        }
+        const API_BASE = `${(window.config && config.base_url) || ""}/api/staff`.replace(/\/{2,}/g, "/").replace(/^http(s)?:\//, "http$1://");
+        //const AUTH_TOKEN = localStorage.getItem("token"); // optional
+        //const token = localStorage.getItem('token');
+        /*alert(token);*/
+
+        /* ==============================
+           GLOBAL STATE
+        ============================== */
+        let staffList = [];
+        let currentAttendanceIdForBreak = null;
+        let scheduleTabInited = false;
+
+        /* ==============================
+           BOOT
+        ============================== */
+        document.addEventListener('DOMContentLoaded', async () => {
+            requireEl('scheduleTable');      // tbody for attendance table
+            requireEl('scheduleDate');       // date picker
+            requireEl('weekHeaderRow');      // header row (month view)
+            requireEl('scheduleTableBody');  // body (month view)
+
+            // default dates
+            const attDate = document.getElementById('scheduleDate');
+            if (attDate && !attDate.value) attDate.value = new Date().toISOString().slice(0, 10);
+            const mp = document.getElementById('monthPicker');
+            if (mp && !mp.value) mp.value = toYearMonth(new Date());
+
+            await safeLoadStaffList();
+            await safeLoadAttendanceForSelectedDate();
+            wireGlobalEvents();
+        });
+
+        function requireEl(id) {
+            const el = document.getElementById(id);
+            if (!el) console.warn(`[staff.js] Missing #${id} in DOM—UI may not update.`);
+            return el;
+        }
+
+        function headers() {
+            return { 'Content-Type': 'application/json' };
+        }
+
+
+        function showErrorBanner(msg) {
+            let b = document.getElementById('staffErrorBanner');
+            if (!b) {
+                b = document.createElement('div');
+                b.id = 'staffErrorBanner';
+                b.style.cssText = "background:#fee2e2;color:#991b1b;padding:8px 12px;margin:8px 0;border:1px solid #fecaca;border-radius:6px;font:14px/1.4 system-ui";
+                document.body.prepend(b);
+            }
+            b.textContent = msg;
+        }
+
+        /* ==============================
+           SAFE WRAPPERS
+        ============================== */
+        async function safeLoadStaffList() {
+            try { await loadStaffList(); } catch (e) { console.error(e); showErrorBanner(`Staff load failed: ${e.message}`); }
+        }
+        async function safeLoadAttendanceForSelectedDate() {
+            const el = document.getElementById('scheduleDate');
+            if (!el) return;
+            try { await loadAttendanceForSelectedDate(); } catch (e) { console.error(e); showErrorBanner(`Attendance load failed: ${e.message}`); }
+        }
+
+        /* ==============================
+           API LOADERS
+        ============================== */
+        async function loadStaffList() {
+            const url = API_BASE;
+            console.log("[GET]", url);
+            const res = await fetch(url, { headers: headers() });
+            if (!res.ok) throw new Error(`HTTP ${res.status} @ ${url}`);
+            const data = await res.json();
+            // Accept either PascalCase or camelCase
+            staffList = Array.isArray(data) ? data : [];
+            console.log("[staff] received", staffList);
+            populateStaffDropdowns();
+        }
+
+        async function loadAttendanceForSelectedDate() {
+            const dateInput = document.getElementById('scheduleDate');
+            if (!dateInput) return;
+            const date = dateInput.value || new Date().toISOString().split('T')[0];
+            const url = `${API_BASE}/attendance/by-date?date=${encodeURIComponent(date)}`;
+            console.log("[GET]", url);
+            const res = await fetch(url, { headers: headers() });
+            if (!res.ok) throw new Error(`HTTP ${res.status} @ ${url}`);
+            const data = await res.json();
+            console.log("[attendance]", data);
+            displayAttendanceForAllStaff(Array.isArray(data) ? data : [], date);
+        }
+
+        /* ==============================
+           ATTENDANCE RENDER + ACTIONS
+        ============================== */
+        function displayAttendanceForAllStaff(attendanceList, selectedDate) {
+            const tbody = document.getElementById('scheduleTable');
+            if (!tbody) return;
+
+            tbody.innerHTML = '';
+
+            if (!Array.isArray(staffList) || staffList.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="9" style="text-align:center;">No staff members found.</td></tr>';
+                return;
+            }
+
+            const map = new Map(attendanceList.map(r => [String(r.StaffId ?? r.staffId), r]));
+            staffList.forEach((staff, i) => {
+                const sid = String(staff.StaffId ?? staff.staffId);
+                const rec = map.get(sid) || {};
+                const attendanceId = rec.AttendanceId ?? rec.attendanceId ?? 0;
+                const status = rec.Status ?? rec.status ?? 'Not Marked';
+
+                const canEditTime = (status === 'Present' || status === 'Half Day');
+                const canAddBreak = attendanceId > 0 && (status === 'Present' || status === 'Half Day');
+
+                const row = document.createElement('tr');
+                row.dataset.staffId = sid;
+                row.dataset.attendanceId = attendanceId;
+                row.innerHTML = `
+                    <td>${i + 1}</td>
+                    <td><strong>${staff.FullName ?? staff.fullName ?? ''}</strong><br><small>${staff.Specializations ?? staff.specializations ?? 'No specialization'}</small></td>
+                    <td>${formatDate(selectedDate)}</td>
+                    <td>
+                      <select class="status-select status-${String(status).toLowerCase().replace(' ', '-')}" onchange="updateRowUI(this)">
+                        ${['Not Marked', 'Present', 'Absent', 'Leave', 'Half Day'].map(x => `<option value="${x}" ${x === status ? 'selected' : ''}>${x}</option>`).join('')}
+                      </select>
+                    </td>
+                    <td><input type="time" class="time-input in-time"  value="${formatTime(rec.CheckInTime ?? rec.checkInTime)}"  ${canEditTime ? '' : 'readonly'}></td>
+                    <td><input type="time" class="time-input out-time" value="${formatTime(rec.CheckOutTime ?? rec.checkOutTime)}" ${canEditTime ? '' : 'readonly'}></td>
+                    <td><span class="break-display">${rec.BreakInfo ?? rec.breakInfo ?? '—'}</span></td>
+                    <td><span class="total-hours">${calculateNetHours(rec.CheckInTime ?? rec.checkInTime, rec.CheckOutTime ?? rec.checkOutTime, rec.BreakInfo ?? rec.breakInfo)}</span></td>
+                    <td>
+                      <div class="action-buttons">
+                        <button class="btn-sm btn-break" ${!canAddBreak ? 'disabled' : ''} onclick="openBreakModal(${attendanceId}, '${sid}')">Break</button>
+                        <button class="btn-sm btn-save" onclick="saveRowAttendance(this)">Save</button>
+                      </div>
+                    </td>`;
+                tbody.appendChild(row);
+            });
+        }
+
+        async function saveRowAttendance(btn) {
+            const row = btn.closest('tr');
+            const payload = {
+                AttendanceId: parseInt(row.dataset.attendanceId) || 0,
+                StaffId: row.dataset.staffId,
+                Date: (document.getElementById('scheduleDate')?.value) || new Date().toISOString().slice(0, 10),
+                Status: row.querySelector('.status-select').value,
+                CheckInTime: row.querySelector('.in-time').value || null,
+                CheckOutTime: row.querySelector('.out-time').value || null,
+                Notes: 'Updated from admin panel'
+            };
+
+            const url = `${API_BASE}/attendance`;
+            console.log("[POST]", url, payload);
+            const res = await fetch(url, {
+                method: 'POST',
+                headers: headers(),
+                body: JSON.stringify(payload)
+            });
+            if (!res.ok) {
+                const t = await res.text().catch(() => "");
+                showErrorBanner(`Save failed: ${res.status} ${t || ''}`);
+                throw new Error(`Save HTTP ${res.status}`);
+            }
+            await loadAttendanceForSelectedDate();
+            alert('Attendance saved successfully!');
+        }
+
+        /* Attendance date controls */
+        function goAttendanceToday() {
+            const el = document.getElementById('scheduleDate');
+            if (!el) return;
+            el.value = new Date().toISOString().slice(0, 10);
+            loadAttendanceForSelectedDate();
+        }
+        function changeAttendanceDate(delta) {
+            const el = document.getElementById('scheduleDate');
+            if (!el) return;
+            const cur = el.value ? new Date(el.value) : new Date();
+            cur.setDate(cur.getDate() + delta);
+            el.value = toISODate(cur);
+            loadAttendanceForSelectedDate();
+        }
+
+        /* ==============================
+           BREAK MODAL
+        ============================== */
+        function openBreakModal(attendanceId, staffId) {
+            currentAttendanceIdForBreak = attendanceId;
+            const modal = document.getElementById('breakModal');
+            if (!modal) return;
+            modal.dataset.staffId = staffId;
+            modal.style.display = 'block';
+            document.getElementById('breakStart').value = new Date().toTimeString().slice(0, 5);
+            document.getElementById('breakEnd').value = '';
+            document.getElementById('breakReason').value = '';
+        }
+        function closeBreakModal() {
+            const modal = document.getElementById('breakModal');
+            if (!modal) return;
+            modal.style.display = 'none';
+            currentAttendanceIdForBreak = null;
+            delete modal.dataset.staffId;
+        }
+        async function saveBreak(e) {
+            e.preventDefault();
+            const modal = document.getElementById('breakModal');
+            if (!modal) return;
+
+            const body = {
+                StaffId: modal.dataset.staffId,
+                BreakStartTime: document.getElementById('breakStart').value,
+                BreakEndTime: document.getElementById('breakEnd').value,
+                BreakReason: document.getElementById('breakReason').value
+            };
+
+            const url = `${API_BASE}/attendance/${currentAttendanceIdForBreak}/breaks`;
+            console.log("[POST]", url, body);
+            const res = await fetch(url, {
+                method: 'POST',
+                headers: headers(),
+                body: JSON.stringify(body)
+            });
+            if (!res.ok) {
+                const t = await res.text().catch(() => "");
+                showErrorBanner(`Break save failed: ${res.status} ${t || ''}`);
+                throw new Error(`Break HTTP ${res.status}`);
+            }
+
+            closeBreakModal();
+            await loadAttendanceForSelectedDate();
+            alert('Break saved successfully!');
+        }
+
+        /* ==============================
+           LEAVE
+        ============================== */
+        async function submitLeaveRequest(e) {
+            e.preventDefault();
+            const staffId = document.getElementById('leaveStaffName').value;
+            const leaveType = document.getElementById('leaveType').value;
+            const startDate = document.getElementById('startDate').value;
+            const endDate = document.getElementById('endDate').value;
+            const leaveReason = document.getElementById('leaveReason').value;
+            if (!staffId || !leaveType || !startDate || !endDate || !leaveReason) {
+                alert('Please fill out all fields.'); return;
+            }
+
+            const notes = `${leaveType}: ${leaveReason}`;
+            const start = new Date(startDate), end = new Date(endDate);
+            for (let d = new Date(start); d <= end; d.setDate(d.getDate() + 1)) {
+                const url = `${API_BASE}/attendance/mark-leave`;
+                const payload = { StaffId: staffId, Date: toISODate(d), Status: 'Leave', Notes: notes };
+                console.log("[POST]", url, payload);
+                const res = await fetch(url, {
+                    method: 'POST',
+                    headers: headers(),
+                    body: JSON.stringify(payload)
+                });
+                if (!res.ok) console.error('Failed to mark leave for', d.toISOString(), res.status);
+            }
+
+            e.target.reset();
+            await loadAttendanceForSelectedDate();
+            await loadLeaveRecords();
+            alert('Leave request submitted successfully!');
+        }
+
+        /* ==============================
+           SCHEDULE (MONTH VIEW) — unchanged except API_BASE + logging
+        ============================== */
+        function showScheduleTab() {
+            const mp = document.getElementById('monthPicker');
+            if (mp && !mp.value) mp.value = toYearMonth(new Date());
+            renderMonthHeader();
+            if (!scheduleTabInited) { initScheduleTabOnce(); scheduleTabInited = true; }
+            loadScheduleGrid();
+        }
+        function initScheduleTabOnce() {
+            const monthEl = document.getElementById('monthPicker');
+            const searchEl = document.getElementById('staffSearch');
+            monthEl && monthEl.addEventListener('change', () => { renderMonthHeader(); loadScheduleGrid(); });
+            searchEl && searchEl.addEventListener('input', loadScheduleGrid);
+            document.getElementById('resetScheduleBtn')?.addEventListener('click', () => {
+                if (searchEl) searchEl.value = '';
+                const mp = document.getElementById('monthPicker');
+                if (mp) mp.value = toYearMonth(new Date());
+                renderMonthHeader();
+                loadScheduleGrid();
+            });
+        }
+        function renderMonthHeader() {
+            const mp = document.getElementById('monthPicker');
+            const title = document.getElementById('weekTitle');
+            const headerRow = document.getElementById('weekHeaderRow');
+            if (!mp || !title || !headerRow) return;
+
+            const { start, end } = getMonthBounds();
+            title.textContent = `Schedule for: ${start.toLocaleDateString(undefined, { month: 'long', year: 'numeric' })}`;
+
+            headerRow.innerHTML = `<th class="staff-column">Staff</th>`;
+            const shortDow = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+            const daysInMonth = end.getDate();
+
+            for (let day = 1; day <= daysInMonth; day++) {
+                const d = new Date(start.getFullYear(), start.getMonth(), day);
+                const th = document.createElement('th');
+                th.setAttribute('data-date', toISODate(d));
+                th.innerHTML = `
+                    <div style="display:flex;flex-direction:column;gap:2px">
+                      <span>${day}</span>
+                      <span style="opacity:.8">${shortDow[d.getDay()]}</span>
+                    </div>`;
+                headerRow.appendChild(th);
+            }
+        }
+        async function loadScheduleGrid() {
+            const body = document.getElementById('scheduleTableBody');
+            if (!body) return;
+
+            const headerDates = [...document.querySelectorAll('#weekHeaderRow th[data-date]')].map(th => th.dataset.date);
+            body.innerHTML = '';
+            const noDataEl = document.getElementById('noScheduleData');
+
+            if (!Array.isArray(staffList) || staffList.length === 0) {
+                if (noDataEl) noDataEl.style.display = 'block';
+                return;
+            } else {
+                if (noDataEl) noDataEl.style.display = 'none';
+            }
+
+            const byDate = await fetchAttendanceByDates(headerDates);
+
+            const lookup = {};
+            headerDates.forEach(d => {
+                lookup[d] = {};
+                (byDate[d] || []).forEach(rec => {
+                    const sid = String(rec.StaffId ?? rec.staffId);
+                    lookup[d][sid] = rec;
+                });
+            });
+
+            const q = (document.getElementById('staffSearch')?.value || '').toLowerCase();
+
+            staffList
+                .filter(s => !q || (s.FullName ?? s.fullName ?? '').toLowerCase().includes(q))
+                .forEach(s => {
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = `<td class="staff-column"><strong>${s.FullName ?? s.fullName ?? ''}</strong></td>`;
+
+                    headerDates.forEach(iso => {
+                        const td = document.createElement('td');
+                        td.className = 'schedule-day';
+                        const rec = lookup[iso]?.[String(s.StaffId ?? s.staffId)];
+                        td.innerHTML = cellHTMLFromRecord(rec);
+                        tr.appendChild(td);
+                    });
+
+                    body.appendChild(tr);
+                });
+        }
+
+        /* ==============================
+           UI HELPERS + EVENTS
+        ============================== */
+        function updateRowUI(selectElement) {
+            const row = selectElement.closest('tr');
+            const status = selectElement.value;
+            selectElement.className = `status-select status-${status.toLowerCase().replace(' ', '-')}`;
+            const canEditTime = (status === 'Present' || status === 'Half Day');
+            row.querySelectorAll('.time-input').forEach(inp => { inp.readOnly = !canEditTime; });
+            const breakBtn = row.querySelector('.btn-break');
+            const attendanceId = parseInt(row.dataset.attendanceId) || 0;
+            const canAddBreak = attendanceId > 0 && (status === 'Present' || status === 'Half Day');
+            if (breakBtn) breakBtn.disabled = !canAddBreak;
+        }
+        function switchTab(event, tabName) {
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById(tabName).classList.add('active');
+            event.currentTarget.classList.add('active');
+
+            if (tabName === 'schedule') {
+                showScheduleTab();
+            } else if (tabName === 'attendance') {
+                safeLoadStaffList().then(safeLoadAttendanceForSelectedDate);
+            } else if (tabName === 'leave') {
+                safeLoadStaffList().then(() => loadLeaveRecords());
+            }
+        }
+        function wireGlobalEvents() {
+            const dateEl = document.getElementById('scheduleDate');
+            if (dateEl) dateEl.addEventListener('change', loadAttendanceForSelectedDate);
+            window.addEventListener('click', (e) => {
+                if (e.target.classList?.contains('modal')) closeBreakModal();
+            });
+        }
+
+        /* ==============================
+           GENERIC HELPERS
+        ============================== */
+        function toISODate(d) {
+            return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+        }
+        function toYearMonth(d) {
+            const z = new Date(d.getFullYear(), d.getMonth() + 1, 1);
+            return z.toISOString().slice(0, 7);
+        }
+        function formatDate(s) {
+            if (!s) return '';
+            return new Date(s).toLocaleDateString('en-CA'); // YYYY-MM-DD
+        }
+        function formatTime(t) {
+            if (!t) return '';
+            return String(t).includes('T') ? t.split('T')[1].slice(0, 5) : String(t).slice(0, 5);
+        }
+        function calculateNetHours(checkInString, checkOutString, totalBreakMinutes) {
+            if (!checkInString || !checkOutString) return '--';
+            const start = new Date(checkInString), end = new Date(checkOutString);
+            if (isNaN(start) || isNaN(end) || end < start) return '--';
+            let gross = (end - start) / 60000;
+            const br = parseInt(totalBreakMinutes, 10) || 0;
+            let net = Math.max(0, gross - br);
+            const h = String(Math.floor(net / 60)).padStart(2, '0');
+            const m = String(Math.round(net % 60)).padStart(2, '0');
+            return `${h}:${m}`;
+        }
+        function populateStaffDropdowns() {
+            ['scheduleStaffName', 'leaveStaffName'].forEach(id => {
+                const s = document.getElementById(id);
+                if (!s) return;
+                s.innerHTML = '<option value="">Select Staff</option>';
+                staffList.forEach(st => s.innerHTML += `<option value="${st.StaffId ?? st.staffId}">${st.FullName ?? st.fullName ?? '(no name)'}</option>`);
+            });
+        }
+
+        /* ==============================
+           SCHEDULE helpers
+        ============================== */
+        function time2(t) {
+            if (!t) return '';
+            return String(t).includes('T') ? t.split('T')[1].slice(0, 5) : String(t).slice(0, 5);
+        }
+        function cellHTMLFromRecord(rec) {
+            if (!rec) return `<span class="muted">OFF</span>`;
+            const st = rec.Status ?? rec.status ?? 'Not Marked';
+            if (st === 'Leave') return `<span class="leave">LEAVE</span>`;
+            if (st === 'Absent') return `<span class="absent">ABSENT</span>`;
+            if (st === 'Present' || st === 'Half Day') {
+                const inT = time2(rec.CheckInTime ?? rec.checkInTime);
+                const outT = time2(rec.CheckOutTime ?? rec.checkOutTime);
+                if (inT || outT) {
+                    return `<div class="shift-cell">
+                      <div>${inT || '--:--'}</div>
+                      <div>–</div>
+                      <div>${outT || '--:--'}</div>
+                    </div>`;
+                }
+            }
+            return `<span class="muted">OFF</span>`;
+        }
+
+        async function fetchAttendanceByDates(datesISO) {
+            const entries = await Promise.all(
+                datesISO.map(async d => {
+                    const url = `${API_BASE}/attendance/by-date?date=${encodeURIComponent(d)}`;
+                    console.log("[GET]", url);
+                    const res = await fetch(url, { headers: headers() });
+                    if (!res.ok) return [d, []];
+                    const arr = await res.json();
+                    return [d, arr];
+                })
+            );
+            return Object.fromEntries(entries);
+        }
+
+        function getMonthBounds() {
+            const mp = document.getElementById('monthPicker');
+            const base = mp && mp.value ? new Date(mp.value + '-01') : new Date();
+            const start = new Date(base.getFullYear(), base.getMonth(), 1);
+            const end = new Date(base.getFullYear(), base.getMonth() + 1, 0);
+            return { start, end };
+        }
+
+        async function loadLeaveRecords(daysBack = 120) {
+            const tbody = document.getElementById('leaveRecordsTable');
+            if (!tbody) return;
+            tbody.innerHTML = `<tr><td colspan="8">Loading…</td></tr>`;
+
+            const end = new Date();
+            const start = new Date();
+            start.setDate(end.getDate() - (daysBack - 1));
+            const datesISO = dateSpanISO(start, end);
+
+            const byDate = await fetchAttendanceByDates(datesISO);
+
+            const perStaff = {};
+            for (const [date, records] of Object.entries(byDate)) {
+                (records || []).forEach(r => {
+                    const status = r.Status ?? r.status;
+                    if (status === 'Leave') {
+                        const sid = String(r.StaffId ?? r.staffId);
+                        if (!perStaff[sid]) perStaff[sid] = [];
+                        perStaff[sid].push({ date, notes: r.Notes ?? r.notes ?? '' });
+                    }
+                });
+            }
+
+            const rows = [];
+            for (const [staffId, list] of Object.entries(perStaff)) {
+                list.sort((a, b) => a.date.localeCompare(b.date));
+                let i = 0;
+                while (i < list.length) {
+                    let startD = list[i].date;
+                    let endD = startD;
+                    const notes = list[i].notes;
+                    let j = i + 1;
+                    while (j < list.length) {
+                        const prev = new Date(endD); prev.setDate(prev.getDate() + 1);
+                        const nextDay = toISODate(prev);
+                        if (list[j].date === nextDay && list[j].notes === notes) {
+                            endD = list[j].date; j++;
+                        } else break;
+                    }
+                    const { type, reason } = parseLeaveNotes(notes);
+                    const staff = staffList.find(s => String(s.StaffId ?? s.staffId) === String(staffId)) || {};
+                    const duration = Math.round((new Date(endD) - new Date(startD)) / 86400000) + 1;
+
+                    rows.push({
+                        staffName: (staff.FullName ?? staff.fullName ?? staffId),
+                        type, start: startD, end: endD, duration, reason, status: 'Approved'
+                    });
+                    i = j;
+                }
+            }
+
+            if (rows.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="8" class="no-records">No leave records found.</td></tr>`;
+                return;
+            }
+
+            rows.sort((a, b) => a.start.localeCompare(b.start));
+            tbody.innerHTML = '';
+            rows.forEach((r, idx) => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>${idx + 1}</td>
+                    <td>${r.staffName}</td>
+                    <td>${r.type}</td>
+                    <td>${formatDate(r.start)}</td>
+                    <td>${formatDate(r.end)}</td>
+                    <td>${r.duration} ${r.duration > 1 ? 'days' : 'day'}</td>
+                    <td>${r.reason || ''}</td>
+                    <td>${r.status}</td>`;
+                tbody.appendChild(tr);
+            });
+        }
+
+        /* small helpers */
+        function parseLeaveNotes(notes) {
+            if (!notes) return { type: 'Leave', reason: '' };
+            const i = notes.indexOf(':');
+            if (i === -1) return { type: notes.trim(), reason: '' };
+            return { type: notes.slice(0, i).trim(), reason: notes.slice(i + 1).trim() };
+        }
+        function dateSpanISO(startDate, endDate) {
+            const out = [];
+            for (let d = new Date(startDate); d <= endDate; d.setDate(d.getDate() + 1)) out.push(toISODate(d));
+            return out;
+        }
+    </script>
+
+
+</body>
+</html>

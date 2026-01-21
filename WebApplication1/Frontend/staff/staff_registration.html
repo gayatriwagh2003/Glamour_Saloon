@@ -1,0 +1,257 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Salon ERP - Staff Registration</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
+    <link href="style.css" rel="stylesheet" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <style>
+        .error-text {
+            font-size: 12px;
+            color: #b91c1c;
+            margin-top: 4px;
+        }
+
+        .invalid {
+            border-color: #b91c1c !important;
+            background: #fff5f5;
+        }
+
+        .valid {
+            border-color: #16a34a !important;
+            background: #f0fdf4;
+        }
+    </style>
+</head>
+<body>
+    <div class="customer-container">
+        <h2>Staff Registration</h2>
+        <form id="staff-registration-form" class="staff-form">
+            <div class="form-group">
+                <label for="staffId">Staff ID</label>
+                <input type="text" id="staffId" name="staffId" value="" readonly />
+            </div>
+
+            <div class="form-group">
+                <label for="fullName">Full Name</label>
+                <input type="text" id="fullName" name="fullName" placeholder="Enter full name" required />
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email" placeholder="example@email.com" required />
+            </div>
+
+            <div class="form-group">
+                <label for="phone">Phone Number</label>
+                <input type="tel" id="phone" name="phone" placeholder="Enter phone number" required />
+            </div>
+
+            <div class="form-group">
+                <label for="gender">Gender</label>
+                <select id="gender" name="gender" required>
+                    <option value="" disabled selected>Select</option>
+                    <option>Male</option>
+                    <option>Female</option>
+                    <option>Other</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="role">Role</label>
+                <select id="role" name="role" required>
+                    <option value="" disabled selected>Select Role</option>
+                    <option value="stylist">Stylist</option>
+                    <option value="hairdresser">Hairdresser</option>
+                    <option value="beautician">Beautician</option>
+                    <option value="makeup_artist">Makeup Artist</option>
+                    <option value="nail_technician">Nail Technician</option>
+                    <option value="massage_therapist">Massage Therapist</option>
+                    <option value="spa_therapist">Spa Therapist</option>
+                    <option value="receptionist">Receptionist</option>
+                    <option value="manager">Salon Manager</option>
+                    <option value="assistant">Assistant</option>
+                    <option value="skin_specialist">Skin Specialist</option>
+                    <option value="color_specialist">Hair Color Specialist</option>
+                    <option value="brow_lash_technician">Eyebrow/Lash Technician</option>
+                    <option value="bridal_specialist">Bridal Specialist</option>
+                    <option value="owner">Owner</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" placeholder="Enter password" required />
+            </div>
+
+            <div class="show-password" style="text-align:right;">
+                <input type="checkbox" onclick="togglePassword()" /> Show Password
+            </div>
+
+            <div class="form-group">
+                <label for="createdAt">Created At</label>
+                <input type="datetime-local" id="createdAt" name="createdAt" readonly />
+            </div>
+
+            <button type="submit" class="btn-login">Register</button>
+        </form>
+
+        <div class="footer-text">
+            Already registered? <a href="login.html" style="color: #0077B6;">Login</a>
+        </div>
+        <div class="footer-text">© 2025 Glamora Salon ERP | All rights reserved</div>
+    </div>
+
+    <script src="../config.js"></script>
+    <script>
+        // =========================
+        // CONFIG
+        // =========================
+        const _BASE = (window.config && config.base_url ? String(config.base_url) : '').replace(/\/+$/, '');
+        const API_ROOT = _BASE ? `${_BASE}/api` : `/api`;
+        const API_STAFF_REGISTRATION = `${API_ROOT}/login/register/staff`; // Endpoint for staff registration
+
+        const $ = (id) => document.getElementById(id);
+
+        // =========================
+        // Regular Expressions
+        // =========================
+        const nameRx = /^[A-Za-z\s]{2,50}$/;
+        const emailRx = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+        const phoneRx = /^(?:\+91)?[6-9]\d{9}$/;
+        const strongRx = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/;
+
+        // =========================
+        // Validation helpers
+        // =========================
+        function setErr(id, msg) {
+            let field = $(id);
+            let errorEl = field?.nextElementSibling;
+            if (!errorEl || !errorEl.classList.contains("error-text")) {
+                errorEl = document.createElement("div");
+                errorEl.className = "error-text";
+                field.insertAdjacentElement("afterend", errorEl);
+            }
+            errorEl.textContent = msg || "";
+            if (msg) {
+                field.classList.add("invalid");
+                field.classList.remove("valid");
+                return false;
+            } else {
+                field.classList.remove("invalid");
+                field.classList.add("valid");
+                return true;
+            }
+        }
+
+        function validateFullName() {
+            const v = $("fullName").value.trim();
+            if (!v) return setErr("fullName", "Full name is required.");
+            if (!nameRx.test(v)) return setErr("fullName", "Enter a valid name (letters and spaces only, 2-50 characters).");
+            return setErr("fullName", "");
+        }
+
+        function validateEmail() {
+            const v = $("email").value.trim();
+            if (!v) return setErr("email", "Email is required.");
+            if (!emailRx.test(v)) return setErr("email", "Enter a valid email address.");
+            return setErr("email", "");
+        }
+
+        function validatePhone() {
+            const v = $("phone").value.trim();
+            if (!v) return setErr("phone", "Phone number is required.");
+            if (!phoneRx.test(v)) return setErr("phone", "Enter valid 10-digit Indian mobile number (e.g., 9876543210) or with country code (+91XXXXXXXXXX).");
+            return setErr("phone", "");
+        }
+
+        function validateGender() {
+            return $("gender").value ? setErr("gender", "") : setErr("gender", "Select gender.");
+        }
+
+        function validateRole() {
+            return $("role").value ? setErr("role", "") : setErr("role", "Select role.");
+        }
+
+        function validatePassword() {
+            const v = $("password").value.trim();
+            if (!v) return setErr("password", "Password is required.");
+            if (!strongRx.test(v)) return setErr("password", "Password must be at least 8 characters and include at least one uppercase letter, one lowercase letter, one number, and one special character (@$!%*?&).");
+            return setErr("password", "");
+        }
+
+        // =========================
+        // Hook live validation
+        // =========================
+        ["input", "blur"].forEach(evt => {
+            $("fullName").addEventListener(evt, validateFullName);
+            $("email").addEventListener(evt, validateEmail);
+            $("phone").addEventListener(evt, validatePhone);
+            $("password").addEventListener(evt, validatePassword);
+        });
+
+        $("gender").addEventListener("change", validateGender);
+        $("role").addEventListener("change", validateRole);
+
+        // Toggle password show/hide
+        function togglePassword() {
+            const pwd = $("password");
+            pwd.type = pwd.type === "password" ? "text" : "password";
+        }
+        window.togglePassword = togglePassword;
+
+        // Autofill createdAt (IST)
+        function getISTDate() {
+            const now = new Date();
+            return new Date(now.getTime() + 5.5 * 3600 * 1000);
+        }
+        $("createdAt").value = getISTDate().toISOString().slice(0, 16);
+
+        // =========================
+        // Submit handler
+        // =========================
+        $("staff-registration-form").addEventListener("submit", async (e) => {
+            e.preventDefault();
+
+            // Corrected logical AND operator (&&)
+            const valid =
+                validateFullName() &&
+                validateEmail() &&
+                validatePhone() &&
+                validateGender() &&
+                validateRole() &&
+                validatePassword();
+
+            if (!valid) return; // stop submission if any invalid
+
+            const data = {
+                FullName: $("fullName").value.trim(),
+                Email: $("email").value.trim(),
+                PhoneNumber: $("phone").value.trim(),
+                Password: $("password").value.trim(),
+                Gender: $("gender").value,
+                Specializations: $("role").value
+            };
+
+            try {
+                const response = await fetch(API_STAFF_REGISTRATION, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(data)
+                });
+
+                if (response.ok) {
+                    alert("Staff registered successfully!");
+                    window.location.href = "Staff_login.html";
+                } else {
+                    const error = await response.text();
+                    alert("Registration failed: " + error);
+                }
+            } catch (err) {
+                alert("Server error: " + err.message);
+            }
+        });
+    </script>
+
+</body>
+</html>

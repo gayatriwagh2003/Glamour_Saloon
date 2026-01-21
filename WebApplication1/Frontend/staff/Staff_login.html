@@ -1,0 +1,120 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Staff Login</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
+    <link href="Customerstyle.css" rel="stylesheet" />
+    <link href="style.css" rel="stylesheet" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+</head>
+<body>
+
+    <div class="login-container">
+        <h2>Staff Login</h2>
+        <form id="loginForm">
+
+            <div class="form-group">
+                <label for="username">Email or Username</label>
+                <input type="text" id="username" name="username" placeholder="Enter your username or email" required />
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" name="password" id="password" placeholder="Enter your password" required />
+            </div>
+
+            <div class="show-password">
+                <input type="checkbox" onclick="togglePassword()" /> Show Password
+                &nbsp;&nbsp;&nbsp;&nbsp;
+                <a href="forgot_password.html" style="margin: 10px 0; text-align: right; color: #0077B6; text-decoration: none; font-size: 13px; font-weight: 400;">
+                    Forgot Password?
+                </a>
+            </div>
+
+            <button type="submit" class="btn-login">Login</button>
+        </form>
+
+        <!--<div class="footer-text">
+            New staff? <a href="staff_registration.html" style="color: #0077B6; text-decoration: none; font-weight: 500;">Register</a>
+        </div>-->
+
+        <div class="footer-text">
+            © 2025 Glamoraa Salon ERP | All rights reserved
+        </div>
+    </div>
+
+    <!-- ✅ Config file for base_url -->
+    <script src="../config.js"></script>
+    <script>
+        // =================== BASE URL (same style) ===================
+        const _BASE = (window.config && config.base_url ? String(config.base_url) : '').replace(/\/+$/, '');
+        const ROLE = 'staff';
+        const API_LOGIN = _BASE ? `${_BASE}/api/login/${ROLE}` : `/api/login/${ROLE}`;
+
+        // ===== Helpers =====
+        async function postJson(url, body) {
+            const res = await fetch(url, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(body)
+            });
+            const txt = await res.text();
+            let data; try { data = txt ? JSON.parse(txt) : null; } catch { data = txt; }
+            if (!res.ok) {
+                const msg = (data && (data.message || data.Message || data.error)) || txt || `${res.status} ${res.statusText}`;
+                throw new Error(msg);
+            }
+            return data || {};
+        }
+
+        // ===== UI =====
+        function togglePassword() {
+            const password = document.getElementById("password");
+            if (password) password.type = password.type === "password" ? "text" : "password";
+        }
+
+        // ===== Login flow =====
+        document.addEventListener("DOMContentLoaded", () => {
+            const form = document.getElementById("loginForm");
+            if (!form) return;
+
+            form.addEventListener("submit", async (e) => {
+                e.preventDefault();
+
+                const username = (document.querySelector('input[name="username"]')?.value || '').trim();
+                const password = (document.querySelector('input[name="password"]')?.value || '').trim();
+
+                if (!username || !password) {
+                    alert("Please enter both username/email and password.");
+                    return;
+                }
+
+                try {
+                    const result = await postJson(API_LOGIN, { Username: username, Password: password });
+
+                    alert("Staff login successful!");
+
+                    if (result.Token) localStorage.setItem("token", result.Token);
+                    if (result.Role) localStorage.setItem("role", result.Role);
+                    if (result.Name) localStorage.setItem("name", result.Name);
+                    if (result.StaffId) {
+                        localStorage.setItem("staffId", result.StaffId);
+                        localStorage.setItem("staff", JSON.stringify({
+                            staffId: result.StaffId,
+                            fullName: result.Name,
+                            email: username
+                        }));
+                    }
+
+                    // Always go to staff dashboard
+                    window.location.href = "Staff_dash.html";
+                } catch (err) {
+                    alert("Login failed: " + (err?.message || "Unexpected error"));
+                }
+            });
+        });
+    </script>
+
+
+</body>
+</html>

@@ -1,0 +1,74 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="ProductPerformanceDataSet" targetNamespace="http://tempuri.org/ProductPerformanceDataSet.xsd" xmlns:mstns="http://tempuri.org/ProductPerformanceDataSet.xsd" xmlns="http://tempuri.org/ProductPerformanceDataSet.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop" attributeFormDefault="qualified" elementFormDefault="qualified">
+  <xs:annotation>
+    <xs:appinfo source="urn:schemas-microsoft-com:xml-msdatasource">
+      <DataSource DefaultConnectionIndex="0" FunctionsComponentName="QueriesTableAdapter" Modifier="AutoLayout, AnsiClass, Class, Public" SchemaSerializationMode="IncludeSchema" xmlns="urn:schemas-microsoft-com:xml-msdatasource">
+        <Connections>
+          <Connection AppSettingsObjectName="Web.config" AppSettingsPropertyName="GlamoraaConnectionString" ConnectionStringObject="" IsAppSettingsProperty="true" Modifier="Assembly" Name="GlamoraaConnectionString (Web.config)" ParameterPrefix="@" PropertyReference="AppConfig.System.Configuration.ConfigurationManager.0.ConnectionStrings.GlamoraaConnectionString.ConnectionString" Provider="System.Data.SqlClient" />
+        </Connections>
+        <Tables>
+          <TableAdapter BaseClass="System.ComponentModel.Component" DataAccessorModifier="AutoLayout, AnsiClass, Class, Public" DataAccessorName="vw_ProductPerformanceTableAdapter" GeneratorDataComponentClassName="vw_ProductPerformanceTableAdapter" Name="vw_ProductPerformance" UserDataComponentName="vw_ProductPerformanceTableAdapter">
+            <MainSource>
+              <DbSource ConnectionRef="GlamoraaConnectionString (Web.config)" DbObjectName="Glamoraa.dbo.vw_ProductPerformance" DbObjectType="View" FillMethodModifier="Public" FillMethodName="Fill" GenerateMethods="Both" GenerateShortCommands="false" GeneratorGetMethodName="GetData" GeneratorSourceName="Fill" GetMethodModifier="Public" GetMethodName="GetData" QueryType="Rowset" ScalarCallRetval="System.Object, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" UseOptimisticConcurrency="false" UserGetMethodName="GetData" UserSourceName="Fill">
+                <SelectCommand>
+                  <DbCommand CommandType="Text" ModifiedByUser="true">
+                    <CommandText>select * from vw_ProductPerformance</CommandText>
+                    <Parameters />
+                  </DbCommand>
+                </SelectCommand>
+              </DbSource>
+            </MainSource>
+            <Mappings>
+              <Mapping SourceColumn="ProductName" DataSetColumn="ProductName" />
+              <Mapping SourceColumn="SalonName" DataSetColumn="SalonName" />
+              <Mapping SourceColumn="BranchName" DataSetColumn="BranchName" />
+              <Mapping SourceColumn="SalesVolume" DataSetColumn="SalesVolume" />
+              <Mapping SourceColumn="Profitability" DataSetColumn="Profitability" />
+              <Mapping SourceColumn="StockTurnoverRate" DataSetColumn="StockTurnoverRate" />
+              <Mapping SourceColumn="CustomerFeedbackRating" DataSetColumn="CustomerFeedbackRating" />
+            </Mappings>
+            <Sources />
+          </TableAdapter>
+        </Tables>
+        <Sources />
+      </DataSource>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:element name="ProductPerformanceDataSet" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:EnableTableAdapterManager="true" msprop:Generator_DataSetName="ProductPerformanceDataSet" msprop:Generator_UserDSName="ProductPerformanceDataSet">
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="vw_ProductPerformance" msprop:Generator_TableClassName="vw_ProductPerformanceDataTable" msprop:Generator_TableVarName="tablevw_ProductPerformance" msprop:Generator_TablePropName="vw_ProductPerformance" msprop:Generator_RowDeletingName="vw_ProductPerformanceRowDeleting" msprop:Generator_RowChangingName="vw_ProductPerformanceRowChanging" msprop:Generator_RowEvHandlerName="vw_ProductPerformanceRowChangeEventHandler" msprop:Generator_RowDeletedName="vw_ProductPerformanceRowDeleted" msprop:Generator_UserTableName="vw_ProductPerformance" msprop:Generator_RowChangedName="vw_ProductPerformanceRowChanged" msprop:Generator_RowEvArgName="vw_ProductPerformanceRowChangeEvent" msprop:Generator_RowClassName="vw_ProductPerformanceRow">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="ProductName" msprop:Generator_ColumnVarNameInTable="columnProductName" msprop:Generator_ColumnPropNameInRow="ProductName" msprop:Generator_ColumnPropNameInTable="ProductNameColumn" msprop:Generator_UserColumnName="ProductName">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="100" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="SalonName" msprop:Generator_ColumnVarNameInTable="columnSalonName" msprop:Generator_ColumnPropNameInRow="SalonName" msprop:Generator_ColumnPropNameInTable="SalonNameColumn" msprop:Generator_UserColumnName="SalonName">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="150" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="BranchName" msprop:Generator_ColumnVarNameInTable="columnBranchName" msprop:Generator_ColumnPropNameInRow="BranchName" msprop:Generator_ColumnPropNameInTable="BranchNameColumn" msprop:Generator_UserColumnName="BranchName" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="150" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="SalesVolume" msdata:ReadOnly="true" msprop:Generator_ColumnVarNameInTable="columnSalesVolume" msprop:Generator_ColumnPropNameInRow="SalesVolume" msprop:Generator_ColumnPropNameInTable="SalesVolumeColumn" msprop:Generator_UserColumnName="SalesVolume" type="xs:int" minOccurs="0" />
+              <xs:element name="Profitability" msdata:ReadOnly="true" msprop:Generator_ColumnVarNameInTable="columnProfitability" msprop:Generator_ColumnPropNameInRow="Profitability" msprop:Generator_ColumnPropNameInTable="ProfitabilityColumn" msprop:Generator_UserColumnName="Profitability" type="xs:decimal" minOccurs="0" />
+              <xs:element name="StockTurnoverRate" msdata:ReadOnly="true" msprop:Generator_ColumnVarNameInTable="columnStockTurnoverRate" msprop:Generator_ColumnPropNameInRow="StockTurnoverRate" msprop:Generator_ColumnPropNameInTable="StockTurnoverRateColumn" msprop:Generator_UserColumnName="StockTurnoverRate" type="xs:int" minOccurs="0" />
+              <xs:element name="CustomerFeedbackRating" msdata:ReadOnly="true" msprop:Generator_ColumnVarNameInTable="columnCustomerFeedbackRating" msprop:Generator_ColumnPropNameInRow="CustomerFeedbackRating" msprop:Generator_ColumnPropNameInTable="CustomerFeedbackRatingColumn" msprop:Generator_UserColumnName="CustomerFeedbackRating" type="xs:int" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:choice>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Salon ERP - Appointment Confirmed</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
+    <link href="../../Asset/Customerstyle.css" rel="stylesheet" />
+</head>
+<body>
+
+    <div class="customer-container">
+        <!-- Step Indicator -->
+        <div class="step-indicator">
+            <div class="step"><span class="circle">1</span><p>Details</p></div>
+            <div class="step"><span class="circle">2</span><p>Payment</p></div>
+            <div class="step active"><span class="circle">3</span><p>Confirm</p></div>
+        </div>
+
+        <h2>Appointment Confirmed</h2>
+
+        <div class="confirmation-box" id="confirmationBox">
+            <h3>Thank you! Your appointment has been successfully booked.</h3>
+
+            <div class="confirmation-detail"><strong>Date:</strong> <span id="confirm-date">-</span></div>
+            <div class="confirmation-detail"><strong>Time:</strong> <span id="confirm-time">-</span></div>
+            <div class="confirmation-detail"><strong>Main Service:</strong> <span id="confirm-main-service">-</span></div>
+            <div class="confirmation-detail">
+                <strong>Sub-Services:</strong>
+                <div id="confirm-subservices">-</div>
+            </div>
+            <div class="confirmation-detail"><strong>Total Amount (₹):</strong> <span id="confirm-total-amount">-</span></div>
+        </div>
+
+        <div class="footer-text">© 2025 Glamoraa Salon ERP | All rights reserved</div>
+    </div>
+
+    <script>
+        function formatTime(timeStr) {
+            if (!timeStr || !timeStr.includes(":")) return timeStr;
+            const [hour, minute] = timeStr.split(":");
+            const h = parseInt(hour);
+            const ampm = h >= 12 ? "PM" : "AM";
+            const displayHour = h % 12 || 12;
+            return `${displayHour}:${minute} ${ampm}`;
+        }
+
+        window.addEventListener("DOMContentLoaded", () => {
+            try {
+                const appointmentDate = localStorage.getItem("appointmentDate") || "-";
+                const appointmentTime = localStorage.getItem("appointmentTime") || "-";
+                const mainService = localStorage.getItem("mainService") || "-";
+                const totalAmount = localStorage.getItem("totalAmount") || "0";
+
+                const subservicesRaw = localStorage.getItem("selectedSubservices");
+                const subservices = subservicesRaw ? JSON.parse(subservicesRaw) : [];
+
+                document.getElementById("confirm-date").textContent = appointmentDate;
+                document.getElementById("confirm-time").textContent = formatTime(appointmentTime);
+                document.getElementById("confirm-main-service").textContent = mainService;
+                document.getElementById("confirm-total-amount").textContent = parseFloat(totalAmount).toFixed(2);
+
+                const subList = document.getElementById("confirm-subservices");
+                if (subservices.length === 0) {
+                    subList.innerHTML = "<em>No subservices selected.</em>";
+                } else {
+                    subList.innerHTML = subservices.map(sub => {
+                        const name = sub.name || `Subservice ${sub.id}`;
+                        const price = parseFloat(sub.price || 0).toFixed(2);
+                        return `<div class="subservice-item">✔ ${name} - ₹${price}</div>`;
+                    }).join("");
+                }
+
+            } catch (error) {
+                document.getElementById("confirmationBox").innerHTML = `
+                            <h3 class="error-message">Something went wrong</h3>
+                            <p>We couldn’t load your appointment. <a href="book.html">Book again</a>.</p>
+                        `;
+                console.error("Error loading appointment data:", error);
+            }
+        });
+    </script>
+
+</body>
+</html>

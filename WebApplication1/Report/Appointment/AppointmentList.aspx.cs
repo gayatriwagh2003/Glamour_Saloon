@@ -1,0 +1,95 @@
+﻿using Microsoft.Reporting.WebForms;
+using System;
+using System.Collections.Generic;
+using System.Configuration;
+using System.Data;
+using System.Data.SqlClient;
+using System.Linq;
+using System.Web;
+using System.Web.UI;
+using System.Web.UI.WebControls;
+
+namespace WebApplication1.Report.Appointment
+{
+    public partial class AppointmentList : System.Web.UI.Page
+    {
+        protected void Page_Load(object sender, EventArgs e)
+        {
+            if (!IsPostBack)
+            {
+                LoadAndBindReport("SELECT * FROM vw_AppointmentList", null, "~/Report/Appointment/AppointmentList.rdlc", "AppointmentListDataSet", ReportViewer3);
+
+            }
+        }
+        private void LoadAndBindReport(string query, List<SqlParameter> parameters, string reportPath, string dataSetName, ReportViewer viewer)
+        {
+            try
+            {
+                string connectionString = ConfigurationManager.ConnectionStrings["GlamoraaConnectionString"].ConnectionString;
+                using (SqlConnection conn = new SqlConnection(connectionString))
+                using (SqlCommand cmd = new SqlCommand(query, conn))
+                {
+                    if (parameters != null && parameters.Count > 0)
+                        cmd.Parameters.AddRange(parameters.ToArray());
+
+                    using (SqlDataAdapter da = new SqlDataAdapter(cmd))
+                    {
+                        DataTable dt = new DataTable();
+                        da.Fill(dt);
+
+                        viewer.ProcessingMode = ProcessingMode.Local;
+                        viewer.LocalReport.ReportPath = Server.MapPath(reportPath);
+                        viewer.LocalReport.DataSources.Clear();
+                        viewer.LocalReport.DataSources.Add(new ReportDataSource(dataSetName, dt));
+                        viewer.LocalReport.Refresh();
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Response.Write("<script>alert('Error loading report: " + ex.Message + "');</script>");
+            }
+        }
+        protected void BtnCancellation_Click(object sender, EventArgs e)
+        {
+            Response.Redirect(@"Cancellation.aspx");
+        }
+        protected void Btnfilter_Click(object sender, EventArgs e)
+        {
+            string query = "SELECT * FROM vw_AppointmentList WHERE 1=1";
+            var parameters = new List<SqlParameter>();
+
+            if (!string.IsNullOrWhiteSpace(txtKeyword3.Text))
+            {
+                query += " AND (ClientName LIKE @Keyword OR PhoneNumber LIKE @Keyword OR Staff LIKE @Keyword OR Services LIKE @Keyword OR AppointmentType LIKE @Keyword OR Status LIKE @Keyword)";
+                parameters.Add(new SqlParameter("@Keyword", "%" + txtKeyword3.Text.Trim() + "%"));
+            }
+
+            if (DateTime.TryParse(txtDateFrom3.Text, out DateTime df))
+            {
+                query += " AND Date >= @DateFrom";
+                parameters.Add(new SqlParameter("@DateFrom", df));
+            }
+
+            if (DateTime.TryParse(txtDateTo3.Text, out DateTime dt))
+            {
+                query += " AND Date < @DateTo";
+                parameters.Add(new SqlParameter("@DateTo", dt.AddDays(1)));
+            }
+            LoadAndBindReport(query, parameters, "~/Report/Appointment/AppointmentList.rdlc", "AppointmentListDataSet", ReportViewer3);
+
+        }
+
+        protected void BtnReset_Click(object sender, EventArgs e)
+        {
+            txtKeyword3.Text = string.Empty;
+            txtDateFrom3.Text = string.Empty;
+            txtDateTo3.Text = string.Empty;
+            LoadAndBindReport("SELECT * FROM vw_AppointmentList", null, "~/Report/Appointment/AppointmentList.rdlc", "AppointmentListDataSet", ReportViewer3);
+        }
+        protected void Goback_Click(object sender, EventArgs e)
+        {
+            Response.Redirect(@"..\..\Frontend\Admin\Sidebar\Reports.aspx");
+        }
+    }
+}

@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Salon Inventory Management</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <link href="../../../Asset/adminCSS/inventory.css" rel="stylesheet" />
+    <style>
+        /* Low stock highlight */
+        .row-low {
+            background-color: #ffe5e5; /* light red */
+        }
+
+        .text-low {
+            color: red;
+            font-weight: bold;
+        }
+
+        /* Highlight expiry date in red for expired or expiring soon products */
+        .highlight-expiry-date {
+            color: red;
+            font-weight: bold;
+        }
+
+        .expiry-alert-wrap {
+            position: sticky;
+            top: 0;
+            z-index: 9999;
+            padding: 10px 12px;
+            margin: 0 0 12px 0;
+            border: 1px solid #ffb3b3;
+            background: #ffe6e6;
+            color: #b30000;
+            border-radius: 8px;
+            display: none;
+            align-items: flex-start;
+            gap: 10px;
+            max-height: 150px; /* ✅ limit height */
+            overflow-y: auto; /* ✅ add scroll bar */
+        }
+
+        /* Highlight products expiring in the next 6 months */
+        .highlight-expiry {
+            color: red; /* Red text */
+            font-weight: bold;
+        }
+    </style>
+
+
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Inventory Management</h1>
+        </div>
+
+        <!-- Tabs -->
+        <div class="tabs">
+            <button class="tab active" onclick="showTab('products')"><i class="fas fa-boxes"></i> Products</button>
+            <button class="tab" onclick="showTab('stock')"><i class="fas fa-warehouse"></i> Stock</button>
+            <button class="tab" onclick="showTab('history')"><i class="fas fa-history"></i> Stock History</button>
+
+        </div>
+
+        <div class="content">
+            <!-- Products Tab -->
+            <div id="products-tab" class="tab-content">
+                <div class="filters">
+                    <div class="search-box">
+                        <input type="text" id="productSearch" placeholder="Search by product name..." />
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <div class="filter-group">
+                        <label>Category</label>
+                        <select id="categoryFilter"></select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Type</label>
+                        <select id="typeFilter"></select>
+                    </div>
+                    <button class="add-btn" onclick="openAddProductModal()">
+                        <i class="fas fa-plus"></i> Add Product
+                    </button>
+                </div>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Category</th>
+                                <th>Type</th>
+                                <th>Unit</th>
+                                <th>Price</th>
+                                <th>Stock</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="productsTable"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Stock Tab -->
+            <div id="stock-tab" class="tab-content hidden">
+                <div class="filters">
+                    <div class="search-box">
+                        <input type="text" id="stockSearch" placeholder="Search products..." />
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <div class="filter-group">
+                        <label>Stock Status</label>
+                        <select id="stockStatusFilter">
+                            <option value="">All</option>
+                            <option value="in-stock">In Stock</option>
+                            <option value="low-stock">Low Stock</option>
+                            <option value="out-stock">Out of Stock</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Product Name</th>
+                                <th>Supplier</th>
+                                <th>Company</th>
+                                <th>Expiry Date</th>
+                                <th>Current Stock</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="stockTable"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- History Tab -->
+            <div id="history-tab" class="tab-content hidden">
+                <div class="filters">
+                    <div class="search-box">
+                        <input type="text" id="historySearch" placeholder="Search history..." />
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <div class="filter-group">
+                        <label>Type</label>
+                        <select id="historyTypeFilter">
+                            <option value="">All</option>
+                            <option value="IN">Stock In</option>
+                            <option value="OUT">Stock Out</option>
+                            <option value="SALE">Sale</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Date From</label>
+                        <input type="date" id="dateFrom" />
+                    </div>
+                    <div class="filter-group">
+                        <label>Date To</label>
+                        <input type="date" id="dateTo" />
+                    </div>
+                </div>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Operation</th>
+                                <th>Date</th>
+                                <th>Product</th>
+                                <th>Quantity</th>
+                                <th>Sale Price</th>
+                                <th>Notes</th>
+                            </tr>
+                        </thead>
+                        <tbody id="historyTable"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Product Modal -->
+    <div id="productModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">Add Product</h3>
+                <button class="close" onclick="closeModal('productModal')">&times;</button>
+            </div>
+            <form id="productForm">
+                <div class="form-group">
+                    <label>Product Name *</label>
+                    <input type="text" id="productName" required />
+                </div>
+                <div class="form-group">
+                    <label>Category *</label>
+                    <input type="text" id="productCategory" required />
+                </div>
+                <div class="form-group">
+                    <label>Type *</label>
+                    <input type="text" id="productBrand" required />
+                </div>
+                <div class="form-group">
+                    <label>Unit *</label>
+                    <input type="text" id="productSize" required />
+                </div>
+                <div class="form-group">
+                    <label>Price *</label>
+                    <input type="number" id="productPrice" step="0.01" required />
+                </div>
+                <!-- NEW FIELDS -->
+                <div class="form-group">
+                    <label>Supplier Name *</label>
+                    <input type="text" id="supplierName" required />
+                </div>
+                <div class="form-group">
+                    <label>Company Name *</label>
+                    <input type="text" id="companyName" required />
+                </div>
+                <div class="form-group">
+                    <label>Expiry Date *</label>
+                    <input type="date" id="expiryDate" required />
+                </div>
+                <!-- STOCK FIELD -->
+                <div class="form-group">
+                    <label>Stock *</label>
+                    <input type="number" id="productStock" min="0" required />
+                </div>
+                <div class="form-buttons">
+                    <button type="button" class="btn-secondary" onclick="closeModal('productModal')">Cancel</button>
+                    <button type="submit" class="btn-primary">Save Product</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Adjust Stock Modal -->
+    <div id="adjustModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Adjust Stock</h3>
+                <button class="close" onclick="closeModal('adjustModal')">&times;</button>
+            </div>
+            <form id="adjustForm">
+                <div class="form-group">
+                    <label>Product Name</label>
+                    <input type="text" id="adjustProductName" readonly />
+                </div>
+                <div class="form-group">
+                    <label>Current Stock</label>
+                    <input type="number" id="currentStock" readonly />
+                </div>
+                <div class="form-group">
+                    <label>Adjustment Type *</label>
+                    <select id="adjustmentType" required>
+                        <option value="">Select Type</option>
+                        <option value="IN">Stock In</option>
+                        <option value="OUT">Stock Out</option>
+                        <option value="SALE">Sale</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Quantity *</label>
+                    <input type="number" id="adjustQuantity" required />
+                </div>
+
+                <!-- SALE PRICE FIELD -->
+                <div class="form-group" id="salePriceGroup" style="display:none;">
+                    <label>Sale Price *</label>
+                    <input type="number" id="salePrice" step="0.01" />
+                </div>
+
+                <div class="form-group">
+                    <label>Notes</label>
+                    <textarea id="adjustNotes"></textarea>
+                </div>
+                <div class="form-buttons">
+                    <button type="button" class="btn-secondary" onclick="closeModal('adjustModal')">Cancel</button>
+                    <button type="submit" class="btn-primary">Save Adjustment</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+
+    <script src="../../../Asset/JS/Glaminventory.js"></script>
+</body>
+</html>

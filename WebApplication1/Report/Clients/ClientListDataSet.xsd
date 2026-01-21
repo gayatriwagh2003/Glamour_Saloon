@@ -1,0 +1,110 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="ClientListDataSet" targetNamespace="http://tempuri.org/ClientListDataSet.xsd" xmlns:mstns="http://tempuri.org/ClientListDataSet.xsd" xmlns="http://tempuri.org/ClientListDataSet.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop" attributeFormDefault="qualified" elementFormDefault="qualified">
+  <xs:annotation>
+    <xs:appinfo source="urn:schemas-microsoft-com:xml-msdatasource">
+      <DataSource DefaultConnectionIndex="0" FunctionsComponentName="QueriesTableAdapter" Modifier="AutoLayout, AnsiClass, Class, Public" SchemaSerializationMode="IncludeSchema" xmlns="urn:schemas-microsoft-com:xml-msdatasource">
+        <Connections>
+          <Connection AppSettingsObjectName="Web.config" AppSettingsPropertyName="GlamoraaConnectionString" ConnectionStringObject="" IsAppSettingsProperty="true" Modifier="Assembly" Name="GlamoraaConnectionString (Web.config)" ParameterPrefix="@" PropertyReference="AppConfig.System.Configuration.ConfigurationManager.0.ConnectionStrings.GlamoraaConnectionString.ConnectionString" Provider="System.Data.SqlClient" />
+        </Connections>
+        <Tables>
+          <TableAdapter BaseClass="System.ComponentModel.Component" DataAccessorModifier="AutoLayout, AnsiClass, Class, Public" DataAccessorName="vw_ClientListTableAdapter" GeneratorDataComponentClassName="vw_ClientListTableAdapter" Name="vw_ClientList" UserDataComponentName="vw_ClientListTableAdapter">
+            <MainSource>
+              <DbSource ConnectionRef="GlamoraaConnectionString (Web.config)" DbObjectName="Glamoraa.dbo.vw_ClientList" DbObjectType="View" FillMethodModifier="Public" FillMethodName="Fill" GenerateMethods="Both" GenerateShortCommands="false" GeneratorGetMethodName="GetData" GeneratorSourceName="Fill" GetMethodModifier="Public" GetMethodName="GetData" QueryType="Rowset" ScalarCallRetval="System.Object, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" UseOptimisticConcurrency="false" UserGetMethodName="GetData" UserSourceName="Fill">
+                <SelectCommand>
+                  <DbCommand CommandType="Text" ModifiedByUser="true">
+                    <CommandText>Select * from vw_ClientList</CommandText>
+                    <Parameters />
+                  </DbCommand>
+                </SelectCommand>
+              </DbSource>
+            </MainSource>
+            <Mappings>
+              <Mapping SourceColumn="ClientID" DataSetColumn="ClientID" />
+              <Mapping SourceColumn="Name" DataSetColumn="Name" />
+              <Mapping SourceColumn="ContactDetails" DataSetColumn="ContactDetails" />
+              <Mapping SourceColumn="Birthdate" DataSetColumn="Birthdate" />
+              <Mapping SourceColumn="Gender" DataSetColumn="Gender" />
+              <Mapping SourceColumn="PreferredStaff" DataSetColumn="PreferredStaff" />
+              <Mapping SourceColumn="SalonName" DataSetColumn="SalonName" />
+              <Mapping SourceColumn="BranchName" DataSetColumn="BranchName" />
+              <Mapping SourceColumn="TotalVisits" DataSetColumn="TotalVisits" />
+              <Mapping SourceColumn="TotalSpent" DataSetColumn="TotalSpent" />
+              <Mapping SourceColumn="Membership" DataSetColumn="Membership" />
+            </Mappings>
+            <Sources />
+          </TableAdapter>
+        </Tables>
+        <Sources />
+      </DataSource>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:element name="ClientListDataSet" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:EnableTableAdapterManager="true" msprop:Generator_DataSetName="ClientListDataSet" msprop:Generator_UserDSName="ClientListDataSet">
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="vw_ClientList" msprop:Generator_TableClassName="vw_ClientListDataTable" msprop:Generator_TableVarName="tablevw_ClientList" msprop:Generator_TablePropName="vw_ClientList" msprop:Generator_RowDeletingName="vw_ClientListRowDeleting" msprop:Generator_RowChangingName="vw_ClientListRowChanging" msprop:Generator_RowEvHandlerName="vw_ClientListRowChangeEventHandler" msprop:Generator_RowDeletedName="vw_ClientListRowDeleted" msprop:Generator_UserTableName="vw_ClientList" msprop:Generator_RowChangedName="vw_ClientListRowChanged" msprop:Generator_RowEvArgName="vw_ClientListRowChangeEvent" msprop:Generator_RowClassName="vw_ClientListRow">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="ClientID" msdata:DataType="System.Guid, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" msprop:Generator_ColumnVarNameInTable="columnClientID" msprop:Generator_ColumnPropNameInRow="ClientID" msprop:Generator_ColumnPropNameInTable="ClientIDColumn" msprop:Generator_UserColumnName="ClientID" type="xs:string" />
+              <xs:element name="Name" msdata:ReadOnly="true" msprop:Generator_ColumnVarNameInTable="columnName" msprop:Generator_ColumnPropNameInRow="Name" msprop:Generator_ColumnPropNameInTable="NameColumn" msprop:Generator_UserColumnName="Name" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="255" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="ContactDetails" msdata:ReadOnly="true" msprop:Generator_ColumnVarNameInTable="columnContactDetails" msprop:Generator_ColumnPropNameInRow="ContactDetails" msprop:Generator_ColumnPropNameInTable="ContactDetailsColumn" msprop:Generator_UserColumnName="ContactDetails" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="278" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Birthdate" msprop:Generator_ColumnVarNameInTable="columnBirthdate" msprop:Generator_ColumnPropNameInRow="Birthdate" msprop:Generator_ColumnPropNameInTable="BirthdateColumn" msprop:Generator_UserColumnName="Birthdate" type="xs:dateTime" minOccurs="0" />
+              <xs:element name="Gender" msdata:ReadOnly="true" msprop:Generator_ColumnVarNameInTable="columnGender" msprop:Generator_ColumnPropNameInRow="Gender" msprop:Generator_ColumnPropNameInTable="GenderColumn" msprop:Generator_UserColumnName="Gender" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="10" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="PreferredStaff" msprop:Generator_ColumnVarNameInTable="columnPreferredStaff" msprop:Generator_ColumnPropNameInRow="PreferredStaff" msprop:Generator_ColumnPropNameInTable="PreferredStaffColumn" msprop:Generator_UserColumnName="PreferredStaff" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="100" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="SalonName" msprop:Generator_ColumnVarNameInTable="columnSalonName" msprop:Generator_ColumnPropNameInRow="SalonName" msprop:Generator_ColumnPropNameInTable="SalonNameColumn" msprop:Generator_UserColumnName="SalonName" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="150" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="BranchName" msprop:Generator_ColumnVarNameInTable="columnBranchName" msprop:Generator_ColumnPropNameInRow="BranchName" msprop:Generator_ColumnPropNameInTable="BranchNameColumn" msprop:Generator_UserColumnName="BranchName" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="150" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="TotalVisits" msdata:ReadOnly="true" msprop:Generator_ColumnVarNameInTable="columnTotalVisits" msprop:Generator_ColumnPropNameInRow="TotalVisits" msprop:Generator_ColumnPropNameInTable="TotalVisitsColumn" msprop:Generator_UserColumnName="TotalVisits" type="xs:int" minOccurs="0" />
+              <xs:element name="TotalSpent" msdata:ReadOnly="true" msprop:Generator_ColumnVarNameInTable="columnTotalSpent" msprop:Generator_ColumnPropNameInRow="TotalSpent" msprop:Generator_ColumnPropNameInTable="TotalSpentColumn" msprop:Generator_UserColumnName="TotalSpent" type="xs:decimal" minOccurs="0" />
+              <xs:element name="Membership" msdata:ReadOnly="true" msprop:Generator_ColumnVarNameInTable="columnMembership" msprop:Generator_ColumnPropNameInRow="Membership" msprop:Generator_ColumnPropNameInTable="MembershipColumn" msprop:Generator_UserColumnName="Membership" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="100" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:choice>
+    </xs:complexType>
+    <xs:unique name="Constraint1" msdata:PrimaryKey="true">
+      <xs:selector xpath=".//mstns:vw_ClientList" />
+      <xs:field xpath="mstns:ClientID" />
+    </xs:unique>
+  </xs:element>
+</xs:schema>

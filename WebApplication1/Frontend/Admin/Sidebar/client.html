@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Client Management - Glamora ERP</title>
+
+    <!-- Icons + your stylesheet -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+    <link href="../../../Asset/adminCSS/client.css" rel="stylesheet" />
+
+    <style>
+        /* ---------- Existing styles ---------- */
+        .client-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-right: 8px
+        }
+
+        .client-info {
+            display: flex;
+            align-items: center
+        }
+
+        .search-input {
+            min-width: 240px
+        }
+
+        .table-container {
+            background: #fff;
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            overflow: hidden
+        }
+
+        .table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0
+        }
+
+            .table thead th {
+                background: #f8fafc;
+                text-align: left;
+                border-bottom: 1px solid #e5e7eb;
+                padding: 10px
+            }
+
+            .table tbody td {
+                border-bottom: 1px solid #f1f5f9;
+                padding: 10px
+            }
+
+        .btn {
+            border: 1px solid #e5e7eb;
+            border-radius: 10px;
+            background: #fff;
+            padding: 8px 12px;
+            cursor: pointer
+        }
+
+        .btn-primary {
+            background: #4f46e5;
+            color: #fff;
+            border-color: #4f46e5
+        }
+
+        .btn-danger {
+            background: #ef4444;
+            color: #fff;
+            border-color: #ef4444
+        }
+
+        .header-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 16px
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 8px;
+            align-items: center
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4,minmax(0,1fr));
+            gap: 12px;
+            margin-bottom: 16px
+        }
+
+        .stat-item {
+            background: #fff;
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 12px
+        }
+
+        .stat-number {
+            font-weight: 800;
+            font-size: 1.25rem
+        }
+
+        .stat-label {
+            color: #64748b
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 16px;
+            right: 16px;
+            background: #111827;
+            color: #fff;
+            padding: 10px 12px;
+            border-radius: 8px;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: .2s
+        }
+
+            .toast.show {
+                opacity: 1;
+                transform: translateY(0)
+            }
+
+        /* ---------- Modal ---------- */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0,0,0,.5);
+            z-index: 1000
+        }
+
+            .modal-overlay.active {
+                display: flex
+            }
+
+        .modal-box {
+            background: #fff;
+            border-radius: 12px;
+            padding: 20px;
+            max-width: 520px;
+            width: 92%;
+            position: relative
+        }
+
+        .modal-close {
+            position: absolute;
+            right: 12px;
+            top: 12px;
+            border: none;
+            background: transparent;
+            font-size: 22px;
+            cursor: pointer
+        }
+
+        .modal-form-group {
+            margin: 10px 0
+        }
+
+            .modal-form-group label {
+                display: block;
+                margin-bottom: 4px;
+                font-size: .9rem;
+                color: #374151
+            }
+
+            .modal-form-group input, .modal-form-group select {
+                width: 100%;
+                padding: 8px;
+                border: 1px solid #e5e7eb;
+                border-radius: 10px
+            }
+
+        .modal-actions {
+            display: flex;
+            gap: 8px;
+            justify-content: flex-end;
+            margin-top: 10px
+        }
+
+        /* ---------- Tabs ---------- */
+        .tab-nav {
+            display: flex;
+            gap: 10px;
+            margin: 0 0 16px
+        }
+
+        .tab-btn {
+            border: none;
+            background: #f3f4f6;
+            padding: 8px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500
+        }
+
+            .tab-btn.active {
+                background: #4f46e5;
+                color: #fff
+            }
+
+        .tab-content {
+            display: none
+        }
+
+            .tab-content.active {
+                display: block
+            }
+        /* Never show "Edit" buttons inside the Walk-ins tab */
+        #walkinsTab .editBtn {
+            display: none !important;
+        }
+        /* Hide the Edit (pencil) button in the Walk-ins tab */
+        #walkinsTab td:last-child > .btn:first-child,
+        #walkinsTab td:last-child > button:first-child,
+        #walkinsTab .editBtn,
+        #walkinsTab [data-act="edit"] {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+    <div class="page" id="clients-page">
+        <div class="header-bar">
+            <h2>Client Management</h2>
+        </div>
+
+        <!-- Tabs -->
+        <div class="tab-nav" role="tablist" aria-label="Client management tabs">
+            <button class="tab-btn active" data-tab="clientsTab" role="tab" aria-selected="true" aria-controls="clientsTab">Online</button>
+            <button class="tab-btn" data-tab="walkinsTab" role="tab" aria-selected="false" aria-controls="walkinsTab">Walk-ins</button>
+        </div>
+
+        <!-- CLIENTS TAB -->
+        <div class="tab-content active" id="clientsTab" role="tabpanel">
+            <div class="header-actions">
+                <input type="text" class="search-input" placeholder="Search..." id="clientSearch" />
+                <select id="membershipFilter">
+                    <option value="all">All Memberships</option>
+                    <option value="Regular">Regular</option>
+                    <option value="Premium">Premium</option>
+                </select>
+                <button class="btn btn-primary" id="addButton"><i class="fas fa-plus"></i> Add Customer</button>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-item"><div class="stat-number" id="totalClients">0</div><div class="stat-label">Total Clients</div></div>
+                <div class="stat-item"><div class="stat-number" id="maleClients">0</div><div class="stat-label">Male</div></div>
+                <div class="stat-item"><div class="stat-number" id="femaleClients">0</div><div class="stat-label">Female</div></div>
+                <div class="stat-item"><div class="stat-number" id="premiumMembers">0</div><div class="stat-label">Premium Members</div></div>
+            </div>
+
+            <!-- Clients table -->
+            <div class="table-container">
+                <table class="table" aria-label="Clients table">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Mobile</th>
+                            <th>Email</th>
+                            <th>Services</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="clientsTableBody">
+                        <!-- Sample Row (JS will generate dynamically) -->
+                       
+                    </tbody>
+                </table>
+                <div style="margin:10px;display:flex;gap:12px;align-items:center;justify-content:center;">
+                    <button class="btn" id="prevPage">Prev</button>
+                    <span id="pageIndicator">Page 1</span>
+                    <button class="btn" id="nextPage">Next</button>
+                    <button class="btn" id="exportCSV">Export to CSV</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- WALK-INS TAB -->
+        <div class="tab-content" id="walkinsTab" role="tabpanel" aria-labelledby="walkinsTab">
+            <div class="table-container">
+                <div style="display:flex;align-items:center;justify-content:space-between;margin:10px;gap:8px;">
+                    <h3 style="margin:0;">Walk-in Appointments</h3>
+                    <div style="display:flex;gap:8px;align-items:center;">
+                        <label for="walkinDate" style="font-size:.9rem;color:#475569;">Date</label>
+                        <input type="date" id="walkinDate" class="search-input" />
+                        <button class="btn" id="reloadWalkins">Reload</button>
+                    </div>
+                </div>
+                <table class="table" aria-label="Walk-in appointments table">
+                    <thead>
+                        <tr>
+                            <th>Time</th>
+                            <th>Customer</th>
+                            <th>Phone</th>
+                            <th>Service</th>
+                            <th>Staff</th>
+                            <th>Duration</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="walkinsTableBody">
+                        <tr><td colspan="8" style="text-align:center;color:#64748b;">Loading…</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast + Modal -->
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <!-- Edit Client Modal -->
+    <div id="modalOverlay" class="modal-overlay">
+        <div class="modal-box">
+            <button class="modal-close" id="closeModal">&times;</button>
+            <h3>Edit Client</h3>
+            <form id="editClientForm">
+                <div class="modal-form-group">
+                    <label for="editName">Name</label>
+                    <input type="text" id="editName" name="name" />
+                </div>
+                <div class="modal-form-group">
+                    <label for="editPhone">Mobile</label>
+                    <input type="text" id="editPhone" name="phone" />
+                </div>
+                <div class="modal-form-group">
+                    <label for="editEmail">Email</label>
+                    <input type="email" id="editEmail" name="email" />
+                </div>
+                <div class="modal-form-group">
+                    <label for="editServices">Services</label>
+                    <input type="text" id="editServices" name="services" />
+                </div>
+                <div class="modal-form-group">
+                    <label for="editStatus">Status</label>
+                    <select id="editStatus" name="status">
+                        <option value="Active">Active</option>
+                        <option value="Inactive">Inactive</option>
+                    </select>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn" id="cancelEdit">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+
+    <!-- Config first, then app JS -->
+    <script src="../../config.js"></script>
+    <script src="../../../Asset/JS/client.js"></script>
+
+    <script>
+        // Tabs
+        (function () {
+            const tabButtons = document.querySelectorAll(".tab-btn");
+            const tabPanels = document.querySelectorAll(".tab-content");
+
+            tabButtons.forEach(btn => {
+                btn.addEventListener("click", () => {
+                    tabButtons.forEach(b => {
+                        b.classList.remove("active");
+                        b.setAttribute("aria-selected", "false");
+                    });
+                    btn.classList.add("active");
+                    btn.setAttribute("aria-selected", "true");
+
+                    const id = btn.dataset.tab;
+                    tabPanels.forEach(p => p.classList.toggle("active", p.id === id));
+                });
+            });
+        })();
+        `1`
+        // Edit Modal Logic
+        const modalOverlay = document.getElementById("modalOverlay");
+        const closeModal = document.getElementById("closeModal");
+        const cancelEdit = document.getElementById("cancelEdit");
+        const editForm = document.getElementById("editClientForm");
+
+        // Edit Button Event Listener
+        document.addEventListener("click", function (e) {
+            if (e.target.classList.contains("editBtn")) {
+                const row = e.target.closest("tr");
+                const cells = row.querySelectorAll("td");
+
+                // Get the Client ID from the row (assuming it's the first column in the table)
+                const clientId = row.dataset.clientId;
+
+                // Fill modal fields with current row data
+                document.getElementById("editName").value = cells[0].innerText;
+                document.getElementById("editPhone").value = cells[1].innerText;
+                document.getElementById("editEmail").value = cells[2].innerText;
+                document.getElementById("editServices").value = cells[3].innerText;
+                document.getElementById("editStatus").value = cells[4].innerText;
+
+                modalOverlay.classList.add("active");
+
+                // Pass the clientId to the modal to send it in the update request
+                document.getElementById("editClientForm").dataset.clientId = clientId;
+            }
+        });
+
+        // Close Modal Event Listener
+        closeModal.addEventListener("click", () => modalOverlay.classList.remove("active"));
+        cancelEdit.addEventListener("click", () => modalOverlay.classList.remove("active"));
+
+        // Update Client (on Form Submit)
+        document.getElementById("editClientForm").addEventListener("submit", async function (e) {
+            e.preventDefault();
+            const clientId = this.dataset.clientId;
+
+            const updatedClient = {
+                FullName: document.getElementById("editName").value.trim(),
+                PhoneNumber: document.getElementById("editPhone").value.trim(),
+                Email: document.getElementById("editEmail").value.trim(),
+                Services: document.getElementById("editServices").value.trim(),
+                Status: document.getElementById("editStatus").value,
+            };
+
+            try {
+                // Send the update to the backend (PUT request)
+                const res = await sendJson(`${API_CUSTOMERS}/${clientId}`, "PUT", updatedClient);
+
+                // Find the row and update it with the new data
+                const row = document.querySelector(`tr[data-client-id="${clientId}"]`);
+                const cells = row.querySelectorAll("td");
+
+                cells[0].innerText = updatedClient.FullName;
+                cells[1].innerText = updatedClient.PhoneNumber;
+                cells[2].innerText = updatedClient.Email;
+                cells[3].innerText = updatedClient.Services;
+                cells[4].innerText = updatedClient.Status;
+
+                showToast("Client updated successfully", "success");
+                modalOverlay.classList.remove("active");
+
+            } catch (err) {
+                showToast(`Error updating client: ${err.message}`, "error");
+            }
+        });
+
+    </script>
+</body>
+</html>

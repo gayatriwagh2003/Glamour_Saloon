@@ -1,0 +1,301 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Staff Salary Management</title>
+
+    <!-- Vendor CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+
+    <!-- Your CSS -->
+    <link href="../../../Asset/adminCSS/staff-salary.css?v=20250930" rel="stylesheet" />
+
+    <style>
+        .main-content {
+            padding: 20px;
+        }
+
+        .page-section.active {
+            display: block;
+        }
+
+        .salary-header {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+            .salary-header select, .salary-header button {
+                padding: 8px;
+                font-size: 14px;
+            }
+
+        .salary-summary {
+            display: flex;
+            gap: 14px;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .summary-card {
+            background: #f5f5f5;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            flex: 1 1 220px;
+        }
+
+            .summary-card.clickable {
+                cursor: pointer;
+            }
+
+            .summary-card h3 {
+                margin: 0 0 10px;
+                font-size: 18px;
+                color: #333;
+            }
+
+            .summary-card span {
+                display: block;
+                font-size: 16px;
+                color: #666;
+            }
+
+        .salary-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+            .salary-table th, .salary-table td {
+                padding: 10px;
+                text-align: center;
+                border: 1px solid #ddd;
+            }
+
+            .salary-table th {
+                background: #f2f2f2;
+            }
+
+            .salary-table tbody tr:nth-child(even) {
+                background: #f9f9f9;
+            }
+
+            .salary-table tbody tr:hover {
+                background: #f1f1f1;
+            }
+
+            .salary-table td button {
+                padding: 5px 10px;
+                background: #4CAF50;
+                color: #fff;
+                border: 0;
+                border-radius: 5px;
+                cursor: pointer;
+            }
+
+                .salary-table td button:hover {
+                    background: #45a049;
+                }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,.5);
+            z-index: 1050;
+        }
+
+            .modal .modal-content {
+                background: #fff;
+                width: min(720px,92vw);
+                margin: 10vh auto;
+                padding: 16px;
+                border-radius: 12px;
+                box-shadow: 0 8px 30px rgba(0,0,0,.15);
+            }
+
+                .modal .modal-content h2 {
+                    font-size: 20px;
+                    margin-bottom: 12px;
+                }
+
+                .modal .modal-content label {
+                    display: block;
+                    margin-top: 10px;
+                    font-weight: 600;
+                }
+
+                .modal .modal-content input, .modal .modal-content select {
+                    width: 100%;
+                    padding: 8px 10px;
+                    border: 1px solid #ddd;
+                    border-radius: 8px;
+                    margin-top: 6px;
+                }
+
+        #saveSalaryBtn, #advPaidSaveBtn, #advListCloseBtn {
+            margin-top: 14px;
+        }
+
+        #closeModalBtn, #advPaidCancelBtn {
+            margin-top: 14px;
+            background: #6c757d;
+        }
+    </style>
+</head>
+<body>
+    <main class="main-content">
+        <section id="staff-salary" class="page-section active">
+
+            <!-- Filters + Actions -->
+            <div class="salary-header">
+                <div class="d-flex align-items-center gap-2 flex-wrap">
+                    <select id="monthSelect" class="form-select" style="max-width:220px">
+                        <option value="2025-09-01">September, 2025</option>
+                    </select>
+
+                    <select id="staffSelect" class="form-select" style="max-width:220px">
+                        <option value="">All Staff</option>
+                    </select>
+                </div>
+
+                <div class="d-flex align-items-center gap-2">
+                    <button class="btn btn-outline-secondary" id="lockBtn" title="Lock the selected month">
+                        <i class="fa fa-lock me-1"></i> Lock Month
+                    </button>
+                    <button class="btn btn-outline-secondary" id="unlockBtn" title="Unlock the selected month">
+                        <i class="fa fa-unlock me-1"></i> Unlock
+                    </button>
+                    <button class="btn btn-info" id="advPaidBtn" title="Add Advanced Paid">
+                        <i class="fa fa-coins me-1"></i> Advanced Paid
+                    </button>
+                    <button class="btn btn-primary" id="addSalaryBtn">+ Add Staff Salary</button>
+                </div>
+            </div>
+
+            <!-- Summary -->
+            <div class="salary-summary">
+                <div class="summary-card">
+                    <h3>GROSS PAYABLE</h3>
+                    <span id="grossPayable">₹0.00</span>
+                </div>
+                <div class="summary-card">
+                    <h3>PAID TILL DATE</h3>
+                    <span id="paidTillDate">₹0.00</span>
+                </div>
+                <!-- Shows COUNT, not amount -->
+                <div class="summary-card clickable" id="advancedPaidCard" title="Click to view staff who received advance">
+                    <h3>ADVANCED PAID</h3>
+                    <span id="advancedPaid">0</span>
+                </div>
+                <div class="summary-card">
+                    <h3>OUTSTANDING</h3>
+                    <span id="outstanding">₹0.00</span>
+                </div>
+            </div>
+
+            <!-- Table -->
+            <table class="salary-table table table-striped align-middle">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>STAFF</th>
+                        <th>BASE SALARY</th>
+                        <th>OT</th>
+                        <th>ALLOWANCE (+)</th>
+                        <th>DEDUCTION (-)</th>
+                        <th>GROSS</th>
+                        <th>ADVANCED PAID</th> 
+                        <th>PAID</th>          
+                        <th>OUTSTANDING</th>
+                        <th>STATUS</th>
+                        <th>ACTIONS</th>
+                    </tr>
+                </thead>
+                <tbody id="salaryTableBody"></tbody>
+            </table>
+        </section>
+
+        <!-- Add/Edit Salary Modal -->
+        <div id="addSalaryModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="salaryModalTitle">
+            <div class="modal-content">
+                <h2 id="salaryModalTitle">Add / Edit Staff Salary</h2>
+
+                <label for="staffNameInput">Staff Name:</label>
+                <input type="text" id="staffNameInput" placeholder="Type staff name..." list="staffSuggestions" autocomplete="off">
+                <datalist id="staffSuggestions"></datalist>
+
+                <label for="baseSalary">Base Salary:</label>
+                <input type="number" id="baseSalary" min="0" step="0.01" />
+
+                <label for="overtime">Overtime:</label>
+                <input type="number" id="overtime" value="0" min="0" step="0.01" />
+
+                <label for="allowance">Allowance:</label>
+                <input type="number" id="allowance" value="0" min="0" step="0.01" />
+
+                <label for="deduction">Deduction:</label>
+                <input type="number" id="deduction" value="0" min="0" step="0.01" />
+
+                <label for="advancedPaidInput">Advanced Paid:</label>
+                <input type="number" id="advancedPaidInput" value="0" min="0" step="0.01" />
+
+                <div class="d-flex gap-2">
+                    <button class="btn btn-primary" id="saveSalaryBtn">Save</button>
+                    <button class="btn btn-secondary" id="closeModalBtn">Cancel</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Header Advanced Paid Modal (no payment method) -->
+        <div id="advPaidModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="advPaidModalTitle">
+            <div class="modal-content">
+                <h2 id="advPaidModalTitle">Advanced Paid</h2>
+
+                <label for="advStaffSelect">Staff</label>
+                <select id="advStaffSelect" class="form-select"></select>
+
+                <label for="advAmountInput">Amount</label>
+                <input type="number" id="advAmountInput" min="0" step="0.01" value="0" />
+
+                <div class="d-flex gap-2">
+                    <button class="btn btn-primary" id="advPaidSaveBtn">Save</button>
+                    <button class="btn btn-secondary" id="advPaidCancelBtn">Cancel</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Advanced Paid List Modal -->
+        <div id="advListModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="advListModalTitle">
+            <div class="modal-content">
+                <h2 id="advListModalTitle">Advanced Paid — Staff List</h2>
+                <div class="table-responsive">
+                    <table class="table table-sm table-striped">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Staff</th>
+                                <th>Advanced Paid</th>
+                            </tr>
+                        </thead>
+                        <tbody id="advListBody"></tbody>
+                    </table>
+                </div>
+                <button class="btn btn-secondary" id="advListCloseBtn">Close</button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Config + Page JS -->
+    <script src="../../config.js"></script>
+    <script src="../../../Asset/JS/staff-salary.js?v=20250930"></script>
+</body>
+</html>

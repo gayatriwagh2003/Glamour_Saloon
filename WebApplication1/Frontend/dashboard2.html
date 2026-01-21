@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GLAMORA</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            /*background-image: url('image/background.jpeg');*/
+            background-image: url('../Asset/background.jpeg.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+    .header {
+    display: flex;
+    justify-content: center; 
+    align-items: center;  
+    font-weight: bold;    
+    height: 60px; 
+    margin-top: 80px;
+    margin-bottom: 80px;             
+    }
+
+
+        .hamburger {
+            width: 30px;
+            height: 20px;
+            margin-right: 20px;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .hamburger span {
+            width: 100%;
+            height: 3px;
+            background-color: #333;
+            border-radius: 2px;
+        }
+
+        .logo {
+            font-size: 28px;
+            text-align: center;
+            font-weight: 600;
+            color: #333;
+            letter-spacing: 2px;
+        }
+
+        .main-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 110px;
+            flex-wrap: wrap;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .role-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px 25px;
+            width: 280px;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+
+        .role-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.2);
+        }
+
+        .card-image {
+            width: 200px;
+            height: 150px;
+            border-radius: 15px;
+            object-fit: cover;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .role-title {
+            font-size: 24px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .role-description {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.5;
+        }
+
+        @media (max-width: 768px) {
+            .main-container {
+                flex-direction: column;
+                gap: 30px;
+            }
+            
+            .role-card {
+                width: 100%;
+                max-width: 300px;
+            }
+            
+            .logo {
+                font-size: 24px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 15px;
+            }
+            
+            .header {
+                margin-bottom: 40px;
+            }
+            
+            .role-card {
+                padding: 25px 20px;
+            }
+            
+            .card-image {
+                width: 180px;
+                height: 135px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="logo-container">
+            <div class="logo">GLAMORAA</div>
+        </div>
+    </header>
+
+    <div class="main-container">
+        <div class="role-card" onclick="selectRole('admin')">
+            <img src="https://images.unsplash.com/photo-1562788869-4ed32648eb72?w=400&h=300&fit=crop&crop=center" alt="Admin" class="card-image">
+            <div class="role-title">Admin</div>
+            <div class="role-description">Manage salon operations, staff scheduling, and business analytics</div>
+        </div>
+
+        <div class="role-card" onclick="selectRole('staff')">
+            <img src="https://images.unsplash.com/photo-1605497788044-5a32c7078486?w=400&h=300&fit=crop&crop=face" alt="Staff" class="card-image">
+            <div class="role-title">Staff</div>
+            <div class="role-description">View appointments, manage client services, and update treatment records</div>
+        </div>
+
+        <!--<div class="role-card" onclick="selectRole('customer')">
+        <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?w=400&h=300&fit=crop&crop=face" alt="Customer" class="card-image">
+        <div class="role-title">Customer</div>
+        <div class="role-description">Book appointments, view services, and manage your beauty journey</div>
+    </div>-->
+    </div>
+
+    <script>
+        // Toggle menu animation
+        function toggleMenu() {
+            const hamburger = document.querySelector('.hamburger');
+            const currentTransform = hamburger.style.transform;
+            hamburger.style.transform = currentTransform === 'rotate(90deg)' ? 'rotate(0deg)' : 'rotate(90deg)';
+            console.log('Menu toggled');
+        }
+
+        // Select user role and redirect accordingly
+        function selectRole(role) {
+            // Visual feedback: scale effect on role cards
+            const cards = document.querySelectorAll('.role-card');
+            cards.forEach(card => {
+                card.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    card.style.transform = 'scale(1)';
+                }, 150);
+            });
+
+            // Redirect based on the selected role
+            if (role === "staff") {
+                window.location.href = "staff/Staff_login.html";
+            } else if (role === "admin") {
+                window.location.href = "Admin/login.html";
+            }
+            // Add logic for customer login if necessary:
+            // else if (role === "customer") {
+            //     window.location.href = "Customer_login.html";
+            // }
+        }
+
+        // Subtle animations on page load for role cards
+        window.addEventListener('load', function () {
+            const cards = document.querySelectorAll('.role-card');
+            cards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(30px)';
+
+                // Delay the animation based on index to create a staggered effect
+                setTimeout(() => {
+                    card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, index * 200);
+            });
+        });
+    </script>
+
+
+</body>
+</html>

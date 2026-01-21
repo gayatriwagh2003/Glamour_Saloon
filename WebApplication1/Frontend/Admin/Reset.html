@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Glamora - Reset Password</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
+    <link href="Customerstyle.css" rel="stylesheet" />
+    <link href="../Asset/Customerstyle.css" rel="stylesheet" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+</head>
+<body>
+    <div class="login-container">
+        <h2>Reset Your Password</h2>
+        <form id="resetPasswordForm">
+            <div class="form-group">
+                <label for="newPassword">New Password</label>
+                <div style="position: relative;">
+                    <input type="password" id="newPassword" name="newPassword" placeholder="Enter new password" required />
+                    <i class="fa fa-eye toggle-password" onclick="togglePassword('newPassword', this)" style="position:absolute; right:10px; top:12px; cursor:pointer;"></i>
+                </div>
+            </div>
+
+            <div class="form-group" style="margin-top: 15px;">
+                <label for="confirmPassword">Confirm Password</label>
+                <div style="position: relative;">
+                    <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Re-enter new password" required />
+                    <i class="fa fa-eye toggle-password" onclick="togglePassword('confirmPassword', this)" style="position:absolute; right:10px; top:12px; cursor:pointer;"></i>
+                </div>
+            </div>
+
+            <button type="button" class="btn-login" onclick="resetPassword()">Reset Password</button>
+        </form>
+
+        <div class="footer-text">
+            Remembered your password?
+            <a href="login.html" style="color: #0077B6; text-decoration: none; font-weight: 500;">Login</a>
+        </div>
+
+        <div class="footer-text">
+            © 2025 Glamoraa Salon ERP | All rights reserved
+        </div>
+    </div>
+
+    <!-- FontAwesome for eye icon -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+    <script src="../config.js"></script>
+    <script>
+        function togglePassword(fieldId, icon) {
+            const input = document.getElementById(fieldId);
+            if (input.type === "password") {
+                input.type = "text";
+                icon.classList.remove("fa-eye");
+                icon.classList.add("fa-eye-slash");
+            } else {
+                input.type = "password";
+                icon.classList.remove("fa-eye-slash");
+                icon.classList.add("fa-eye");
+            }
+        }
+
+        async function resetPassword() {
+            const newPassword = document.getElementById("newPassword").value.trim();
+            const confirmPassword = document.getElementById("confirmPassword").value.trim();
+            const email = sessionStorage.getItem("resetEmail");
+
+            if (!email) {
+                alert("No email found. Please go through Forgot Password flow again.");
+                window.location.href = "forgot_password.html";
+                return;
+            }
+
+            if (!newPassword || !confirmPassword) {
+                alert("Please fill in both password fields.");
+                return;
+            }
+
+            if (newPassword !== confirmPassword) {
+                alert("Passwords do not match.");
+                return;
+            }
+
+            try {
+                const res = await fetch(config.base_url + "/api/login/reset-password", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        EmailOrPhone: email,
+                        NewPassword: newPassword
+                    })
+                });
+
+                const result = await res.text();
+                if (res.ok) {
+                    alert("Password reset successfully!");
+                    sessionStorage.removeItem("resetEmail");
+                    window.location.href = "login.html";
+                } else {
+                    alert("Reset failed: " + result);
+                }
+            } catch (err) {
+                alert("Error: " + err.message);
+            }
+        }
+    </script>
+
+</body>
+</html>

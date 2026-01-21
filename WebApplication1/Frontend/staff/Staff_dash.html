@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Staff Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: white;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: #406b89e8;
+            color: white;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+            .header h1 {
+                font-size: 2rem;
+                font-weight: 600;
+                margin-bottom: 8px;
+            }
+
+        .dashboard-content {
+            padding: 40px;
+        }
+
+        .stats-bar {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #4d84b5, #406b89d2);
+            color: white;
+            padding: 15px 20px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .stat-number {
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .stat-label {
+            font-size: 0.95rem;
+            opacity: 0.95;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            color: #333;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+            .section-title::before {
+                content: '';
+                width: 4px;
+                height: 40px;
+                background: linear-gradient(135deg, #e8a8dd, #5bb8f4);
+                border-radius: 2px;
+            }
+
+        .appointments-grid {
+            display: grid;
+            gap: 20px;
+        }
+
+        .appointment-card {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 25px;
+            border-left: 5px solid;
+            transition: all 0.3s ease;
+        }
+
+            .appointment-card:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+            }
+
+        .status-pending {
+            border-left-color: #ffa502;
+            background: linear-gradient(135deg, #fff3cd, #ffeaa7);
+        }
+
+        .status-completed {
+            border-left-color: #2ed573;
+            background: linear-gradient(135deg, #d4edda, #62ee90);
+        }
+
+        .appointment-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .client-name {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+
+        .status-badge {
+            padding: 8px 20px;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .status-pending {
+            background: #ffa502;
+            color: white;
+        }
+
+        .status-completed {
+            background: #2ed573;
+            color: white;
+        }
+
+        .detail-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #555;
+            font-size: 1rem;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .action-btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .btn-complete {
+            background: #2ed573;
+            color: white;
+        }
+
+        .btn-cancel {
+            background: #ff3838;
+            color: white;
+        }
+
+        .action-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .progress-container {
+            background: #f1f1f1;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            margin-top: 30px;
+        }
+
+        .progress-bar {
+            background: #ddd;
+            border-radius: 50px;
+            overflow: hidden;
+            height: 25px;
+            margin-top: 10px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(135deg, #e8a8dd, #5bb8f4);
+            transition: width 0.5s ease;
+        }
+
+        .motivational-text {
+            margin-top: 20px;
+            font-size: 1.1rem;
+            color: #406b89;
+            font-weight: bold;
+        }
+
+        .target-btn, .Profile-btn {
+            background: rgba(255,255,255,0.2);
+            border: 2px solid white;
+            color: white;
+            padding: 15px 30px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+            .target-btn:hover, .Profile-btn:hover {
+                background: white;
+                color: #5bb8f4;
+                transform: translateY(-2px);
+                box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="header">
+            <h1 id="staffName" style="font-size: 2rem; font-weight: 600; margin-bottom: 8px;">Welcome</h1>
+            <p style="font-size: 1.05rem; color: #f1f1f1; margin-bottom: 20px;">Today's Schedule</p>
+            <div class="header-buttons" style="display: flex; gap: 15px;">
+                <button class="Profile-btn" onclick="navigateToprofile()">Profile</button>
+                <!--<button class="target-btn" onclick="navigateToTargets()">🎯 Targets</button>-->
+                <button class="Profile-btn" onclick="logout()">Logout</button>
+
+            </div>
+        </div>
+
+        <!--<div id="targetPage" style="display:none;">-->
+        <!--<div class="section-title">🎯 Target Progress</div>-->
+        <p id="motivationMsg" class="motivational-text"></p>
+        <div class="progress-container">
+            <div style="font-size: 1.2rem; margin-bottom: 15px;">Appointments Completed Today: <span id="targetCount">0</span> / 5</div>
+            <div class="progress-bar"><div id="progressBar" class="progress-fill"></div></div>
+            <!--<button onclick="goBackToDashboard()" class="target-btn" style="margin-top: 20px; color: rgb(41, 130, 171);"> Back</button>-->
+        </div>
+        <!--</div>-->
+
+        <div class="dashboard-content">
+            <div class="stats-bar">
+                <div class="stat-card"><div class="stat-number" id="totalAppointments">0</div><div class="stat-label">Total Today</div></div>
+                <div class="stat-card"><div class="stat-number" id="completedCount">0</div><div class="stat-label">Completed</div></div>
+                <div class="stat-card"><div class="stat-number" id="pendingCount">0</div><div class="stat-label">Pending</div></div>
+            </div>
+            <div class="section-title">Today's Appointments</div>
+            <div class="appointments-grid" id="appointmentsContainer"></div>
+        </div>
+
+
+    </div>
+
+    <script src="../config.js"></script>
+    <script>
+        // =================== BASE URL + AUTH (same style) ===================
+        const _BASE = (window.config && config.base_url ? String(config.base_url) : '').replace(/\/+$/, '');
+        const API_APPTS = _BASE ? `${_BASE}/api/appointments` : `/api/appointments`;
+
+        function getAuthHeaders(extra = {}) {
+            const token = localStorage.getItem("token");
+            return {
+                ...(extra || {}),
+                ...(token ? { "Authorization": `Bearer ${token}` } : {})
+            };
+        }
+
+        // Small helpers
+        async function getJson(url) {
+            const res = await fetch(url, { headers: getAuthHeaders() });
+            const txt = await res.text();
+            let data; try { data = txt ? JSON.parse(txt) : null; } catch { data = txt; }
+            if (!res.ok) throw new Error((data && (data.message || data.Message)) || `${res.status} ${res.statusText}`);
+            return data;
+        }
+        async function sendJson(url, method, body) {
+            const res = await fetch(url, {
+                method,
+                headers: getAuthHeaders({ "Content-Type": "application/json" }),
+                body: body != null ? JSON.stringify(body) : undefined
+            });
+            const txt = await res.text();
+            let data; try { data = txt ? JSON.parse(txt) : null; } catch { data = txt; }
+            if (!res.ok) throw new Error((data && (data.message || data.Message)) || `${res.status} ${res.statusText}`);
+            return data;
+        }
+
+        // =================== STATE ===================
+        let appointments = [];
+
+        // =================== UTIL ===================
+        function getLoggedInStaff() {
+            try { return JSON.parse(localStorage.getItem("staff")); } catch { return null; }
+        }
+        function todayISO() {
+            const d = new Date(); return d.toISOString().split("T")[0];
+        }
+        function to12Hour(timeString) {
+            if (!timeString) return "--:--";
+            // supports "HH:mm" or "HH:mm:ss"
+            const parts = timeString.split(":").map(Number);
+            const h = parts[0] ?? 0, m = parts[1] ?? 0;
+            const ap = h >= 12 ? "PM" : "AM";
+            const hh = ((h + 11) % 12) + 1;
+            return `${hh}:${String(m).padStart(2, "0")} ${ap}`;
+        }
+        function mapApiAppointment(a) {
+            return {
+                id: a.AppointmentId,
+                clientName: a.CustomerName || "Walk-in",
+                time: a.StartTime ? to12Hour(a.StartTime) : "--:--",
+                service: a.ServiceName || "N/A",
+                status: (a.Status || "pending").toLowerCase()
+            };
+        }
+
+        // =================== LOAD & RENDER ===================
+        async function loadAppointmentsForStaff() {
+            const staff = getLoggedInStaff();
+            const staffId = staff?.staffId || staff?.StaffId;
+            const staffName = staff?.fullName || staff?.FullName || "Staff";
+
+            if (!staffId) {
+                alert("No staff session found. Please login again.");
+                return;
+            }
+
+            const nameEl = document.getElementById("staffName");
+            if (nameEl) nameEl.textContent = `Welcome, ${staffName}`;
+
+            const url = `${API_APPTS}/day?date=${todayISO()}&stylist=${encodeURIComponent(staffId)}`;
+            try {
+                const data = await getJson(url);
+                appointments = Array.isArray(data) ? data.map(mapApiAppointment) : [];
+                renderAppointments(appointments);
+                updateStats(appointments);
+                updateTargetProgress();
+                attachActionHandlers();
+            } catch (err) {
+                console.error("Error loading appointments:", err);
+                alert("Couldn't load appointments. Please try again.");
+            }
+        }
+
+        function renderAppointments(list) {
+            const container = document.getElementById("appointmentsContainer");
+            if (!container) return;
+            container.innerHTML = "";
+
+            if (!list.length) {
+                container.innerHTML = `<p>No appointments today.</p>`;
+                return;
+            }
+
+            list.forEach(appt => {
+                const statusClass = appt.status === "completed" ? "status-completed" : "status-pending";
+                const card = document.createElement("div");
+                card.className = "appointment-card";
+                card.innerHTML = `
+          <div class="appointment-header">
+            <span>${appt.clientName}</span>
+            <span class="status-badge ${statusClass}">${appt.status}</span>
+          </div>
+          <div class="detail-item"><i class="fa fa-clock"></i> ${appt.time}</div>
+          <div class="detail-item"><i class="fa fa-scissors"></i> ${appt.service}</div>
+          <div class="action-buttons">
+            <button class="action-btn btn-complete" data-id="${appt.id}">✔ Complete</button>
+            <button class="action-btn btn-cancel" data-id="${appt.id}">✖ Cancel</button>
+          </div>
+        `;
+                container.appendChild(card);
+            });
+        }
+
+        function updateStats(list) {
+            document.getElementById("totalAppointments")?.replaceChildren(document.createTextNode(list.length));
+            document.getElementById("completedCount")?.replaceChildren(document.createTextNode(list.filter(a => a.status === "completed").length));
+            document.getElementById("pendingCount")?.replaceChildren(document.createTextNode(list.filter(a => a.status !== "completed").length));
+        }
+
+        function updateTargetProgress() {
+            const completed = appointments.filter(a => a.status === 'completed').length;
+            const goal = 5;
+            const progress = Math.min((completed / goal) * 100, 100);
+
+            const bar = document.getElementById('progressBar');
+            if (bar) bar.style.width = `${progress}%`;
+
+            document.getElementById('targetCount')?.replaceChildren(document.createTextNode(completed));
+
+            const motivationalQuotes = [
+                "Keep it up! ✂️",
+                "Great progress! 🌟",
+                "Clients are happy! 💇‍♀️",
+                "On fire today! 🔥",
+                "Excellent work! 💼",
+                "Style, smile, succeed! 🌈"
+            ];
+            const msgIndex = Math.floor(Math.random() * motivationalQuotes.length);
+            document.getElementById('motivationMsg')?.replaceChildren(document.createTextNode(motivationalQuotes[msgIndex]));
+        }
+
+        // =================== NAV ===================
+        function navigateToTargets() {
+            const dash = document.querySelector('.dashboard-content');
+            const tgt = document.getElementById('targetPage');
+            if (dash && tgt) {
+                dash.style.display = 'none';
+                tgt.style.display = 'block';
+                updateTargetProgress();
+            }
+        }
+        function goBackToDashboard() {
+            const dash = document.querySelector('.dashboard-content');
+            const tgt = document.getElementById('targetPage');
+            if (dash && tgt) {
+                tgt.style.display = 'none';
+                dash.style.display = 'block';
+            }
+        }
+        function navigateToprofile() {
+            const staff = getLoggedInStaff();
+            if (!staff) {
+                alert("No staff session found. Please login again.");
+                return;
+            }
+            localStorage.setItem("staffProfile", JSON.stringify(staff));
+            window.location.href = "Staff_profile.html";
+        }
+        function logout() {
+            localStorage.removeItem("staff");
+            localStorage.removeItem("staffProfile");
+            window.location.href = "../dashboard2.html";
+        }
+
+        // =================== ACTIONS ===================
+        function attachActionHandlers() {
+            const container = document.getElementById("appointmentsContainer");
+            if (!container) return;
+
+            container.querySelectorAll(".btn-complete").forEach(btn => {
+                btn.addEventListener("click", async (e) => {
+                    const id = e.currentTarget.getAttribute("data-id");
+                    await updateAppointmentStatus(id, "Completed");
+                });
+            });
+
+            container.querySelectorAll(".btn-cancel").forEach(btn => {
+                btn.addEventListener("click", async (e) => {
+                    const id = e.currentTarget.getAttribute("data-id");
+                    if (confirm("Cancel this appointment?")) {
+                        await updateAppointmentStatus(id, "Cancelled");
+                    }
+                });
+            });
+        }
+
+        async function updateAppointmentStatus(appointmentId, status) {
+            try {
+                await sendJson(`${API_APPTS}/${encodeURIComponent(appointmentId)}/status`, "PATCH", { status });
+                await loadAppointmentsForStaff();
+            } catch (err) {
+                console.error(err);
+                alert("Couldn't update status. Please try again.");
+            }
+        }
+
+        // =================== BOOT ===================
+        document.addEventListener("DOMContentLoaded", loadAppointmentsForStaff);
+    </script>
+
+
+
+
+</body>
+</html>

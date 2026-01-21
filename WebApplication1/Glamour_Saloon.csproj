@@ -1,0 +1,1224 @@
+﻿<Project ToolsVersion="15.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="..\packages\EntityFramework.6.5.1\build\EntityFramework.props" Condition="Exists('..\packages\EntityFramework.6.5.1\build\EntityFramework.props')" />
+  <Import Project="..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props" Condition="Exists('..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" />
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>
+    </ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{5D306F10-7E07-448D-8ACE-5E23475FE617}</ProjectGuid>
+    <ProjectTypeGuids>{349c5851-65df-11da-9384-00065b846f21};{fae04ec0-301f-11d3-bf4b-00c04f79efbc}</ProjectTypeGuids>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>WebApplication1</RootNamespace>
+    <AssemblyName>WebApplication1</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <UseIISExpress>true</UseIISExpress>
+    <Use64BitIISExpress />
+    <IISExpressSSLPort>44353</IISExpressSSLPort>
+    <IISExpressAnonymousAuthentication />
+    <IISExpressWindowsAuthentication />
+    <IISExpressUseClassicPipelineMode />
+    <UseGlobalApplicationHostFile />
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNet.WebApi">
+      <Version>5.2.9</Version>
+    </PackageReference>
+    <PackageReference Include="Microsoft.ReportingServices.ReportViewerControl.WebForms">
+      <Version>140.1000.523</Version>
+    </PackageReference>
+    <PackageReference Include="Microsoft.ReportViewer.Common">
+      <Version>10.0.40219.1</Version>
+    </PackageReference>
+    <PackageReference Include="Microsoft.ReportViewer.WebForms">
+      <Version>10.0.40219.1</Version>
+    </PackageReference>
+    <PackageReference Include="Microsoft.SqlServer.Types">
+      <Version>14.0.1016.290</Version>
+    </PackageReference>
+    <PackageReference Include="Newtonsoft.Json">
+      <Version>13.0.4</Version>
+    </PackageReference>
+    <PackageReference Include="Razorpay">
+      <Version>3.3.2</Version>
+    </PackageReference>
+    <PackageReference Include="System.Net.Http">
+      <Version>4.3.4</Version>
+    </PackageReference>
+    <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.5.1\lib\net45\EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework.SqlServer, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.5.1\lib\net45\EntityFramework.SqlServer.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Bcl.AsyncInterfaces, Version=8.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Bcl.AsyncInterfaces.8.0.0\lib\net462\Microsoft.Bcl.AsyncInterfaces.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Bcl.TimeProvider, Version=8.0.0.1, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Bcl.TimeProvider.8.0.1\lib\net462\Microsoft.Bcl.TimeProvider.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="Microsoft.IdentityModel.Abstractions, Version=8.12.1.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.IdentityModel.Abstractions.8.12.1\lib\net472\Microsoft.IdentityModel.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.IdentityModel.JsonWebTokens, Version=8.12.1.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.IdentityModel.JsonWebTokens.8.12.1\lib\net472\Microsoft.IdentityModel.JsonWebTokens.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.IdentityModel.Logging, Version=8.12.1.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.IdentityModel.Logging.8.12.1\lib\net472\Microsoft.IdentityModel.Logging.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.IdentityModel.Tokens, Version=8.12.1.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.IdentityModel.Tokens.8.12.1\lib\net472\Microsoft.IdentityModel.Tokens.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.ReportViewer.Common, Version=14.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.ReportingServices.ReportViewerControl.WebForms.140.1000.523\lib\net40\Microsoft.ReportViewer.Common.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.ReportViewer.Design, Version=14.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.ReportingServices.ReportViewerControl.WebForms.140.1000.523\lib\net40\Microsoft.ReportViewer.Design.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.ReportViewer.ProcessingObjectModel, Version=14.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.ReportingServices.ReportViewerControl.WebForms.140.1000.523\lib\net40\Microsoft.ReportViewer.ProcessingObjectModel.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.ReportViewer.WebDesign, Version=14.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.ReportingServices.ReportViewerControl.WebForms.140.1000.523\lib\net40\Microsoft.ReportViewer.WebDesign.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.ReportViewer.WebForms, Version=14.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.ReportingServices.ReportViewerControl.WebForms.140.1000.523\lib\net40\Microsoft.ReportViewer.WebForms.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.SqlServer.Types, Version=14.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.SqlServer.Types.14.0.314.76\lib\net40\Microsoft.SqlServer.Types.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Web.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Web.Infrastructure.1.0.0.0\lib\net40\Microsoft.Web.Infrastructure.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json, Version=13.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\packages\Newtonsoft.Json.13.0.3\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="Swashbuckle.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=cd1bb07a5ac7c7bc, processorArchitecture=MSIL">
+      <HintPath>..\packages\Swashbuckle.Core.5.6.0\lib\net40\Swashbuckle.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Diagnostics.DiagnosticSource, Version=8.0.0.1, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Diagnostics.DiagnosticSource.8.0.1\lib\net462\System.Diagnostics.DiagnosticSource.dll</HintPath>
+    </Reference>
+    <Reference Include="System.IdentityModel.Tokens.Jwt, Version=8.12.1.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.IdentityModel.Tokens.Jwt.8.12.1\lib\net472\System.IdentityModel.Tokens.Jwt.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Memory, Version=4.0.1.2, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Memory.4.5.5\lib\net461\System.Memory.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Net.Http.Formatting, Version=6.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebApi.Client.6.0.0\lib\net45\System.Net.Http.Formatting.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Numerics" />
+    <Reference Include="System.Numerics.Vectors, Version=4.1.4.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Numerics.Vectors.4.5.0\lib\net46\System.Numerics.Vectors.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Runtime.CompilerServices.Unsafe, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Runtime.CompilerServices.Unsafe.6.0.0\lib\net461\System.Runtime.CompilerServices.Unsafe.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.Security" />
+    <Reference Include="System.Text.Encodings.Web, Version=8.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Text.Encodings.Web.8.0.0\lib\net462\System.Text.Encodings.Web.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Text.Json, Version=8.0.0.5, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Text.Json.8.0.5\lib\net462\System.Text.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Threading.Tasks.Extensions, Version=4.2.0.1, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Threading.Tasks.Extensions.4.5.4\lib\net461\System.Threading.Tasks.Extensions.dll</HintPath>
+    </Reference>
+    <Reference Include="System.ValueTuple, Version=4.0.3.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.ValueTuple.4.5.0\lib\net47\System.ValueTuple.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Cors, Version=5.3.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.Cors.5.3.0\lib\net45\System.Web.Cors.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.DynamicData" />
+    <Reference Include="System.Web.Entity" />
+    <Reference Include="System.Web.ApplicationServices" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Web.Http, Version=5.3.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebApi.Core.5.3.0\lib\net45\System.Web.Http.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Http.Cors, Version=5.3.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebApi.Cors.5.3.0\lib\net45\System.Web.Http.Cors.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Http.WebHost, Version=5.3.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebApi.WebHost.5.3.0\lib\net45\System.Web.Http.WebHost.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Razor, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.Razor.3.2.7\lib\net45\System.Web.Razor.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Web.Services" />
+    <Reference Include="System.EnterpriseServices" />
+    <Reference Include="Unity.Abstractions, Version=5.11.7.0, Culture=neutral, PublicKeyToken=489b6accfaf20ef0, processorArchitecture=MSIL">
+      <HintPath>..\packages\Unity.5.11.10\lib\net47\Unity.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Unity.Container, Version=5.11.11.0, Culture=neutral, PublicKeyToken=489b6accfaf20ef0, processorArchitecture=MSIL">
+      <HintPath>..\packages\Unity.5.11.10\lib\net47\Unity.Container.dll</HintPath>
+    </Reference>
+    <Reference Include="WebActivatorEx, Version=2.0.0.0, Culture=neutral, PublicKeyToken=7b26dc2a43f6a0d4, processorArchitecture=MSIL">
+      <HintPath>..\packages\WebActivatorEx.2.2.0\lib\net40\WebActivatorEx.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="Microsoft.CodeDom.Providers.DotNetCompilerPlatform">
+      <HintPath>..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\lib\net45\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Asset\adminCSS\Attendence.css" />
+    <Content Include="Asset\adminCSS\billing.css" />
+    <Content Include="Asset\adminCSS\calender.css" />
+    <Content Include="Asset\adminCSS\client.css" />
+    <Content Include="Asset\adminCSS\inventory.css" />
+    <Content Include="Asset\adminCSS\invoice.css" />
+    <Content Include="Asset\adminCSS\marketing.css" />
+    <Content Include="Asset\adminCSS\product.css" />
+    <Content Include="Asset\adminCSS\Notification.css" />
+    <Content Include="Asset\adminCSS\reports.css" />
+    <Content Include="Asset\adminCSS\service.css" />
+    <Content Include="Asset\adminCSS\staff-salary.css" />
+    <Content Include="Asset\adminCSS\staff.css" />
+    <Content Include="Asset\adminCSS\style.css" />
+    <Content Include="Asset\adminCSS\transaction.css" />
+    <Content Include="Asset\adminCSS\user.css" />
+    <Content Include="Asset\background.jpeg.jpg" />
+    <Content Include="Asset\Images\salon_upi_qr.jpeg" />
+    <Content Include="Asset\JS\attendance.js" />
+    <Content Include="Asset\JS\calender.js" />
+    <Content Include="Asset\JS\client.js" />
+    <Content Include="Asset\JS\coupons.js" />
+    <Content Include="Asset\JS\Glaminventory.js" />
+    <Content Include="Asset\JS\invoice.js" />
+    <Content Include="Asset\JS\service.js" />
+    <Content Include="Asset\JS\staff-salary.js" />
+    <Content Include="Asset\JS\user.js" />
+    <Content Include="Asset\Customerstyle.css" />
+    <Content Include="Asset\StaffRegistration.css" />
+    <Content Include="Frontend\Admin\customer_registration.html" />
+    <Content Include="Frontend\Admin\forgot_password.html" />
+    <Content Include="Frontend\Admin\login.html" />
+    <Content Include="Frontend\Admin\Reset.html" />
+    <Content Include="Frontend\Admin\Sidebar\Attendence.html" />
+    <Content Include="Frontend\Admin\Sidebar\calender.html" />
+    <Content Include="Frontend\Admin\Sidebar\client.html" />
+    <Content Include="Frontend\Admin\Sidebar\index.html" />
+    <Content Include="Frontend\Admin\Sidebar\inventory.html" />
+    <Content Include="Frontend\Admin\Sidebar\invoice.html" />
+    <Content Include="Frontend\Admin\Sidebar\marketing.html" />
+    <Content Include="Frontend\Admin\Sidebar\Notification.html" />
+    <Content Include="Frontend\Admin\Sidebar\product.html" />
+    <Content Include="Frontend\Admin\Sidebar\Reports.aspx" />
+    <Content Include="Frontend\Admin\Sidebar\service.html" />
+    <Content Include="Frontend\Admin\Sidebar\staff-salary.html" />
+    <Content Include="Frontend\Admin\Sidebar\staff.html" />
+    <Content Include="Frontend\Admin\Sidebar\Transaction.html" />
+    <Content Include="Frontend\Admin\Sidebar\user.html" />
+    <Content Include="Frontend\Admin\staff_registration.html" />
+    <Content Include="Frontend\config.js" />
+    <Content Include="Frontend\Customer\book__appointment.html" />
+    <Content Include="Frontend\Customer\confirmation.html" />
+    <Content Include="Frontend\Customer\payment.html" />
+    <Content Include="Frontend\dashboard2.html" />
+    <Content Include="Frontend\owner_registration.html" />
+    <Content Include="Frontend\Staff\Staff_dash.html" />
+    <Content Include="Frontend\Staff\Staff_login.html" />
+    <Content Include="Frontend\Staff\Staff_Profile.css" />
+    <Content Include="Frontend\Staff\Staff_profile.html" />
+    <Content Include="Frontend\Staff\staff_registration.html" />
+    <Content Include="Frontend\Staff\style.css" />
+    <Content Include="Global.asax" />
+    <Content Include="Models\glam1.Context.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>glam1.edmx</DependentUpon>
+      <LastGenOutput>glam1.Context.cs</LastGenOutput>
+    </Content>
+    <Content Include="Models\glam1.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>glam1.edmx</DependentUpon>
+      <LastGenOutput>glam1.cs</LastGenOutput>
+    </Content>
+    <Content Include="Report\Appointment\Appointment.aspx" />
+    <Content Include="Report\Appointment\AppointmentList.aspx" />
+    <Content Include="Report\Appointment\Cancellation.aspx" />
+    <Content Include="Report\Clients\ClientList.aspx" />
+    <Content Include="Report\Clients\Membership.aspx" />
+    <Content Include="Report\Inventory\Inventory.aspx" />
+    <Content Include="Report\Inventory\OrderStock.aspx" />
+    <Content Include="Report\Inventory\ProductList.aspx" />
+    <Content Include="Report\Performance\BusinessPerformance.aspx" />
+    <Content Include="Report\Performance\ProductPerformance.aspx" />
+    <Content Include="Report\Performance\StaffPerformance.aspx" />
+    <Content Include="Report\Revenue\Coupons.aspx" />
+    <Content Include="Report\Revenue\IncentiveActivities.aspx" />
+    <Content Include="Report\Revenue\Invoices.aspx" />
+    <Content Include="Report\Revenue\RevenueProfit.aspx" />
+    <Content Include="Report\Sales\DailySales.aspx" />
+    <Content Include="Report\Sales\MonthlyYearlySales.aspx" />
+    <Content Include="Report\Sales\ProductSales.aspx" />
+    <Content Include="Report\Sales\ServiceSales.aspx" />
+    <Content Include="Report\Staff\Attendence.aspx" />
+    <Content Include="Report\Staff\StaffList.aspx" />
+    <Content Include="Report\Staff\StaffSalary.aspx" />
+    <Content Include="Report\TextFile1.txt" />
+    <Content Include="SqlServerTypes\readme.htm" />
+    <Content Include="SqlServerTypes\x64\msvcr120.dll">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="SqlServerTypes\x64\SqlServerSpatial140.dll">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="SqlServerTypes\x86\msvcr120.dll">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="SqlServerTypes\x86\SqlServerSpatial140.dll">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Web.config" />
+    <Content Include="website\Glamoraa\main\assets\css\ibt1.css" />
+    <Content Include="website\Glamoraa\main\assets\css\index.css" />
+    <Content Include="website\Glamoraa\main\assets\css\style.css" />
+    <Content Include="website\Glamoraa\main\assets\image\about_us.jpg" />
+    <Content Include="website\Glamoraa\main\assets\image\all salon.jpg" />
+    <Content Include="website\Glamoraa\main\assets\image\background.jpeg" />
+    <Content Include="website\Glamoraa\main\assets\image\Bhaktisalon.jpeg" />
+    <Content Include="website\Glamoraa\main\assets\image\explore.jpg" />
+    <Content Include="website\Glamoraa\main\assets\image\feedback.png" />
+    <Content Include="website\Glamoraa\main\assets\image\glamoraa.png" />
+    <Content Include="website\Glamoraa\main\assets\image\IBT.jpg" />
+    <Content Include="website\Glamoraa\main\assets\image\ibt_images\IMG_2128.JPG" />
+    <Content Include="website\Glamoraa\main\assets\image\ibt_images\IMG_2182.JPG" />
+    <Content Include="website\Glamoraa\main\assets\image\ibt_images\IMG_2869.JPG" />
+    <Content Include="website\Glamoraa\main\assets\image\ibt_images\IMG_3356.PNG" />
+    <Content Include="website\Glamoraa\main\assets\image\ibt_images\IMG_3357.PNG" />
+    <Content Include="website\Glamoraa\main\assets\image\ibt_images\IMG_3358.PNG" />
+    <Content Include="website\Glamoraa\main\assets\image\ibt_images\IMG_3359.PNG" />
+    <Content Include="website\Glamoraa\main\assets\image\ibt_images\IMG_3360.PNG" />
+    <Content Include="website\Glamoraa\main\assets\image\ibt_images\IMG_3361.PNG" />
+    <Content Include="website\Glamoraa\main\assets\image\ibt_images\IMG_3362.JPG" />
+    <Content Include="website\Glamoraa\main\assets\image\ibt_images\IMG_3363.PNG" />
+    <Content Include="website\Glamoraa\main\assets\image\ibt_images\IMG_3364.JPG" />
+    <Content Include="website\Glamoraa\main\assets\image\ibt_images\IMG_6345.JPG" />
+    <Content Include="website\Glamoraa\main\assets\image\Pratik_Harish.jpg" />
+    <Content Include="website\Glamoraa\main\assets\image\swamini.jpg" />
+    <Content Include="website\Glamoraa\main\assets\image\white_bg.jpg" />
+    <Content Include="website\Glamoraa\main\include\Glamora_website\all_salon.html" />
+    <Content Include="website\Glamoraa\main\include\Glamora_website\bhakti.html" />
+    <Content Include="website\Glamoraa\main\include\Glamora_website\customer_registration.html" />
+    <Content Include="website\Glamoraa\main\include\Glamora_website\Ibt1.html" />
+    <Content Include="website\Glamoraa\main\include\Glamora_website\ibt1.js" />
+    <Content Include="website\Glamoraa\main\include\Glamora_website\index.html" />
+    <Content Include="website\Glamoraa\main\include\Glamora_website\index.js" />
+    <Content Include="website\Glamoraa\main\include\Glamora_website\indexcopy.html" />
+    <Content Include="website\Glamoraa\main\include\Glamora_website\login.html" />
+    <Content Include="website\Glamoraa\main\include\Glamora_website\pratik&amp;harish.html" />
+    <Content Include="website\Glamoraa\main\include\Glamora_website\register.html" />
+    <Content Include="website\Glamoraa\main\include\staff\StaffAppointment.css" />
+    <Content Include="website\Glamoraa\main\include\staff\StaffAppointment.html" />
+    <Content Include="website\Glamoraa\main\include\staff\Staff_dash.html" />
+    <Content Include="website\Glamoraa\main\include\staff\Staff_Profile.css" />
+    <Content Include="website\Glamoraa\main\include\staff\Staff_profile.html" />
+    <Content Include="website\Glamoraa\main\include\staff\staff_registration.html" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="App_Start\JwtValidationHandler.cs" />
+    <Compile Include="App_Start\SwaggerConfig.cs" />
+    <Compile Include="App_Start\WebApiConfig.cs" />
+    <Compile Include="Controllers\AppointmentsController.cs" />
+    <Compile Include="Controllers\CouponsController.cs" />
+    <Compile Include="Controllers\CustomerController.cs" />
+    <Compile Include="Controllers\Customerside\bookController.cs" />
+    <Compile Include="Controllers\InventoryController.cs" />
+    <Compile Include="Controllers\InvoiceController.cs" />
+    <Compile Include="Controllers\LoginController.cs" />
+    <Compile Include="Controllers\NotificationController.cs" />
+    <Compile Include="Controllers\PaymentsController.cs" />
+    <Compile Include="Controllers\ProductController.cs" />
+    <Compile Include="Controllers\ServiceController.cs" />
+    <Compile Include="Controllers\StaffController.cs" />
+    <Compile Include="Controllers\StaffDocumentsController.cs" />
+    <Compile Include="Controllers\StaffSalaryController.cs" />
+    <Compile Include="Controllers\UserController.cs" />
+    <Compile Include="Frontend\Admin\Sidebar\Reports.aspx.cs">
+      <DependentUpon>Reports.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Frontend\Admin\Sidebar\Reports.aspx.designer.cs">
+      <DependentUpon>Reports.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Global.asax.cs">
+      <DependentUpon>Global.asax</DependentUpon>
+    </Compile>
+    <Compile Include="Models\ActivityLog.cs">
+      <DependentUpon>glam1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Appointment.cs">
+      <DependentUpon>glam1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\AppointmentService.cs">
+      <DependentUpon>glam1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\AppointmentServiceProduct.cs">
+      <DependentUpon>glam1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Branch.cs">
+      <DependentUpon>glam1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Coupon.cs">
+      <DependentUpon>glam1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\CouponUsage.cs">
+      <DependentUpon>glam1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\DailyCashLog.cs">
+      <DependentUpon>glam1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Dtos\AppointmentBookingDto.cs" />
+    <Compile Include="Models\Dtos\AppointmentDetailsDto.cs" />
+    <Compile Include="Models\Dtos\AppointmentPatchDto.cs" />
+    <Compile Include="Models\Dtos\AppointmentServiceProductDto.cs" />
+    <Compile Include="Models\Dtos\AppointmentStatusDto.cs" />
+    <Compile Include="Models\Dtos\BookedProductDto.cs" />
+    <Compile Include="Models\Dtos\BookedServiceDto.cs" />
+    <Compile Include="Models\Dtos\CouponDto.cs" />
+    <Compile Include="Models\Dtos\CouponUsageDto.cs" />
+    <Compile Include="Models\Dtos\CreateInvoiceDto.cs" />
+    <Compile Include="Models\Dtos\CustomerAppointmentDto.cs" />
+    <Compile Include="Models\Dtos\CustomerDto.cs" />
+    <Compile Include="Models\Dtos\CustomerRegisterDto.cs" />
+    <Compile Include="Models\Dtos\InvoiceDetailsDto.cs" />
+    <Compile Include="Models\Dtos\InvoiceDto.cs" />
+    <Compile Include="Models\Dtos\InvoiceItemProductDto.cs" />
+    <Compile Include="Models\Dtos\InvoiceItemServiceDto.cs" />
+    <Compile Include="Models\Dtos\InvoiceProductLineDto.cs" />
+    <Compile Include="Models\Dtos\InvoiceServiceLineDto.cs" />
+    <Compile Include="Models\Dtos\LoginDto.cs" />
+    <Compile Include="Models\Dtos\NotificationDto.cs" />
+    <Compile Include="Models\Dtos\PaymentDto.cs" />
+    <Compile Include="Models\Dtos\ProductDto.cs" />
+    <Compile Include="Models\Dtos\ProductStockDto.cs" />
+    <Compile Include="Models\Dtos\SalonOwnerDto.cs" />
+    <Compile Include="Models\Dtos\ServiceRequestDto.cs" />
+    <Compile Include="Models\Dtos\StaffAttendanceDto.cs" />
+    <Compile Include="Models\Dtos\StaffAvailabilityDto.cs" />
+    <Compile Include="Models\Dtos\StaffDocumentDto.cs" />
+    <Compile Include="Models\Dtos\StaffDto.cs" />
+    <Compile Include="Models\Dtos\StaffPerformanceDto.cs" />
+    <Compile Include="Models\Dtos\StaffRegisterDto.cs" />
+    <Compile Include="Models\Dtos\StaffSalaryDto.cs" />
+    <Compile Include="Models\Dtos\StaffScheduleDto.cs" />
+    <Compile Include="Models\Dtos\StaffWithServicesDto.cs" />
+    <Compile Include="Models\Dtos\SubServiceProductDto.cs" />
+    <Compile Include="Models\Dtos\UpdateAppointmentDto.cs" />
+    <Compile Include="Models\Dtos\UpdatePaymentMethodDto.cs" />
+    <Compile Include="Models\Dtos\UpdatePaymentStatusDto.cs" />
+    <Compile Include="Models\Dtos\Userdto.cs" />
+    <Compile Include="Models\Feedback.cs">
+      <DependentUpon>glam1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\glam1.Context.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>glam1.Context.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\glam1.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>glam1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\glam1.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>glam1.edmx</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Invoice.cs">
+      <DependentUpon>glam1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\InvoiceProduct.cs">
+      <DependentUpon>glam1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\InvoiceService.cs">
+      <DependentUpon>glam1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Membership.cs">
+      <DependentUpon>glam1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Payment.cs">
+      <DependentUpon>glam1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PlatformCustomer.cs">
+      <DependentUpon>glam1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Product.cs">
+      <DependentUpon>glam1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\ProductStock.cs">
+      <DependentUpon>glam1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Role.cs">
+      <DependentUpon>glam1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Salon.cs">
+      <DependentUpon>glam1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\SalonCustomer.cs">
+      <DependentUpon>glam1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\SalonOwner.cs">
+      <DependentUpon>glam1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Service.cs">
+      <DependentUpon>glam1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\ServiceProduct.cs">
+      <DependentUpon>glam1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Staff.cs">
+      <DependentUpon>glam1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\StaffAttendance.cs">
+      <DependentUpon>glam1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\StaffAvailabilityOverride.cs">
+      <DependentUpon>glam1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\StaffBreak.cs">
+      <DependentUpon>glam1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\StaffDocument.cs">
+      <DependentUpon>glam1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\StaffSalary.cs">
+      <DependentUpon>glam1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\StaffService.cs">
+      <DependentUpon>glam1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\StaffSubService.cs">
+      <DependentUpon>glam1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\StaffWorkingHour.cs">
+      <DependentUpon>glam1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\SubService.cs">
+      <DependentUpon>glam1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\SubServiceProduct.cs">
+      <DependentUpon>glam1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\User.cs">
+      <DependentUpon>glam1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\vw_AppointmentCancellation.cs">
+      <DependentUpon>glam1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\vw_AppointmentList.cs">
+      <DependentUpon>glam1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\vw_BusinessPerformance.cs">
+      <DependentUpon>glam1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\vw_ClientList.cs">
+      <DependentUpon>glam1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\vw_ClientSummary.cs">
+      <DependentUpon>glam1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\vw_CouponUsageReport.cs">
+      <DependentUpon>glam1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\vw_DailySales.cs">
+      <DependentUpon>glam1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\vw_IncentiveActivities.cs">
+      <DependentUpon>glam1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\vw_InventoryReport.cs">
+      <DependentUpon>glam1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\vw_MembershipReport.cs">
+      <DependentUpon>glam1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\vw_MonthlyYearlySales.cs">
+      <DependentUpon>glam1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\vw_OrderedStock.cs">
+      <DependentUpon>glam1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\vw_ProductList.cs">
+      <DependentUpon>glam1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\vw_ProductListReport.cs">
+      <DependentUpon>glam1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\vw_ProductPerformance.cs">
+      <DependentUpon>glam1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\vw_ProductSales.cs">
+      <DependentUpon>glam1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\vw_RevenueProfit.cs">
+      <DependentUpon>glam1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\vw_ServiceSales.cs">
+      <DependentUpon>glam1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\vw_StaffList.cs">
+      <DependentUpon>glam1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\vw_StaffPerformance.cs">
+      <DependentUpon>glam1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\vw_StaffSalaryReport.cs">
+      <DependentUpon>glam1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\vw_WorkingHours.cs">
+      <DependentUpon>glam1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Report\Appointment\Appointment.aspx.cs">
+      <DependentUpon>Appointment.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Report\Appointment\Appointment.aspx.designer.cs">
+      <DependentUpon>Appointment.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Report\Appointment\AppointmentCancellationDataSet.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>AppointmentCancellationDataSet.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="Report\Appointment\AppointmentList.aspx.cs">
+      <DependentUpon>AppointmentList.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Report\Appointment\AppointmentList.aspx.designer.cs">
+      <DependentUpon>AppointmentList.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Report\Appointment\AppointmentListDataSet.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>AppointmentListDataSet.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="Report\Appointment\Cancellation.aspx.cs">
+      <DependentUpon>Cancellation.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Report\Appointment\Cancellation.aspx.designer.cs">
+      <DependentUpon>Cancellation.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Report\Clients\ClientList.aspx.cs">
+      <DependentUpon>ClientList.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Report\Clients\ClientList.aspx.designer.cs">
+      <DependentUpon>ClientList.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Report\Clients\ClientListDataSet.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>ClientListDataSet.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="Report\Clients\Membership.aspx.cs">
+      <DependentUpon>Membership.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Report\Clients\Membership.aspx.designer.cs">
+      <DependentUpon>Membership.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Report\Clients\MembershipReportDataSet.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>MembershipReportDataSet.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="Report\Inventory\Inventory.aspx.cs">
+      <DependentUpon>Inventory.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Report\Inventory\Inventory.aspx.designer.cs">
+      <DependentUpon>Inventory.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Report\Inventory\OrderedStockDataSet.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>OrderedStockDataSet.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="Report\Inventory\OrderStock.aspx.cs">
+      <DependentUpon>OrderStock.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Report\Inventory\OrderStock.aspx.designer.cs">
+      <DependentUpon>OrderStock.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Report\Inventory\ProductList.aspx.cs">
+      <DependentUpon>ProductList.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Report\Inventory\ProductList.aspx.designer.cs">
+      <DependentUpon>ProductList.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Report\Inventory\ProductListDataSet.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>ProductListDataSet.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="Report\Performance\BusinessPerformance.aspx.cs">
+      <DependentUpon>BusinessPerformance.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Report\Performance\BusinessPerformance.aspx.designer.cs">
+      <DependentUpon>BusinessPerformance.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Report\Performance\BusinessPerformanceDataSet.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>BusinessPerformanceDataSet.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="Report\Performance\ProductPerformance.aspx.cs">
+      <DependentUpon>ProductPerformance.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Report\Performance\ProductPerformance.aspx.designer.cs">
+      <DependentUpon>ProductPerformance.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Report\Performance\ProductPerformanceDataSet.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>ProductPerformanceDataSet.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="Report\Performance\StaffPerformance.aspx.cs">
+      <DependentUpon>StaffPerformance.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Report\Performance\StaffPerformance.aspx.designer.cs">
+      <DependentUpon>StaffPerformance.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Report\Performance\StaffPerformanceDataSet.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>StaffPerformanceDataSet.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="Report\Revenue\Coupons.aspx.cs">
+      <DependentUpon>Coupons.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Report\Revenue\Coupons.aspx.designer.cs">
+      <DependentUpon>Coupons.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Report\Revenue\CouponUsageReportDataSet.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>CouponUsageReportDataSet.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="Report\Revenue\IncentiveActivities.aspx.cs">
+      <DependentUpon>IncentiveActivities.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Report\Revenue\IncentiveActivities.aspx.designer.cs">
+      <DependentUpon>IncentiveActivities.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Report\Revenue\IncentiveActivitiesDataSet.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>IncentiveActivitiesDataSet.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="Report\Revenue\InvoiceDataSet.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>InvoiceDataSet.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="Report\Revenue\Invoices.aspx.cs">
+      <DependentUpon>Invoices.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Report\Revenue\Invoices.aspx.designer.cs">
+      <DependentUpon>Invoices.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Report\Revenue\RevenueProfit.aspx.cs">
+      <DependentUpon>RevenueProfit.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Report\Revenue\RevenueProfit.aspx.designer.cs">
+      <DependentUpon>RevenueProfit.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Report\Revenue\RevenueProfitDataSet.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>RevenueProfitDataSet.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="Report\Sales\DailySales.aspx.cs">
+      <DependentUpon>DailySales.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Report\Sales\DailySales.aspx.designer.cs">
+      <DependentUpon>DailySales.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Report\Sales\DailySalesDataSet.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>DailySalesDataSet.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="Report\Sales\MonthlyYearlySales.aspx.cs">
+      <DependentUpon>MonthlyYearlySales.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Report\Sales\MonthlyYearlySales.aspx.designer.cs">
+      <DependentUpon>MonthlyYearlySales.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Report\Sales\MonthlyYearlySalesDataSet.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>MonthlyYearlySalesDataSet.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="Report\Sales\ProductSales.aspx.cs">
+      <DependentUpon>ProductSales.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Report\Sales\ProductSales.aspx.designer.cs">
+      <DependentUpon>ProductSales.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Report\Sales\ProductSalesDataSet.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>ProductSalesDataSet.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="Report\Sales\ServiceSales.aspx.cs">
+      <DependentUpon>ServiceSales.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Report\Sales\ServiceSales.aspx.designer.cs">
+      <DependentUpon>ServiceSales.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Report\Sales\ServiceSalesDataSet.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>ServiceSalesDataSet.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="Report\Staff\Attendence.aspx.cs">
+      <DependentUpon>Attendence.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Report\Staff\Attendence.aspx.designer.cs">
+      <DependentUpon>Attendence.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Report\Staff\StaffList.aspx.cs">
+      <DependentUpon>StaffList.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Report\Staff\StaffList.aspx.designer.cs">
+      <DependentUpon>StaffList.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Report\Staff\StaffListDataSet.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>StaffListDataSet.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="Report\Staff\StaffSalary.aspx.cs">
+      <DependentUpon>StaffSalary.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Report\Staff\StaffSalary.aspx.designer.cs">
+      <DependentUpon>StaffSalary.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Report\Staff\StaffSalaryReportDataSet.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>StaffSalaryReportDataSet.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="Report\Staff\WorkingHoursDataSet.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>WorkingHoursDataSet.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="SqlServerTypes\Loader.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Frontend\Admin\Sidebar\.vscode\settings.json" />
+    <EntityDeploy Include="Models\glam1.edmx">
+      <Generator>EntityModelCodeGenerator</Generator>
+      <LastGenOutput>glam1.Designer.cs</LastGenOutput>
+    </EntityDeploy>
+    <Content Include="Models\glam1.edmx.diagram">
+      <DependentUpon>glam1.edmx</DependentUpon>
+    </Content>
+    <Content Include="libman.json" />
+    <None Include="packages.config" />
+    <Content Include="Report\Appointment\AppointmentCancellationDataSet.xsc">
+      <DependentUpon>AppointmentCancellationDataSet.xsd</DependentUpon>
+    </Content>
+    <None Include="Report\Appointment\AppointmentCancellationDataSet.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>AppointmentCancellationDataSet.Designer.cs</LastGenOutput>
+    </None>
+    <Content Include="Report\Appointment\AppointmentCancellationDataSet.xss">
+      <DependentUpon>AppointmentCancellationDataSet.xsd</DependentUpon>
+    </Content>
+    <Content Include="Report\Appointment\AppointmentListDataSet.xsc">
+      <DependentUpon>AppointmentListDataSet.xsd</DependentUpon>
+    </Content>
+    <None Include="Report\Appointment\AppointmentListDataSet.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>AppointmentListDataSet.Designer.cs</LastGenOutput>
+    </None>
+    <Content Include="Report\Appointment\AppointmentListDataSet.xss">
+      <DependentUpon>AppointmentListDataSet.xsd</DependentUpon>
+    </Content>
+    <Content Include="Report\Clients\MembershipReportDataSet.xsc">
+      <DependentUpon>MembershipReportDataSet.xsd</DependentUpon>
+    </Content>
+    <Content Include="Report\Clients\ClientListDataSet.xsc">
+      <DependentUpon>ClientListDataSet.xsd</DependentUpon>
+    </Content>
+    <None Include="Report\Clients\ClientListDataSet.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>ClientListDataSet.Designer.cs</LastGenOutput>
+    </None>
+    <Content Include="Report\Clients\ClientListDataSet.xss">
+      <DependentUpon>ClientListDataSet.xsd</DependentUpon>
+    </Content>
+    <None Include="Report\Clients\MembershipReportDataSet.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>MembershipReportDataSet.Designer.cs</LastGenOutput>
+    </None>
+    <Content Include="Report\Clients\MembershipReportDataSet.xss">
+      <DependentUpon>MembershipReportDataSet.xsd</DependentUpon>
+    </Content>
+    <Content Include="Report\Inventory\OrderedStockDataSet.xsc">
+      <DependentUpon>OrderedStockDataSet.xsd</DependentUpon>
+    </Content>
+    <None Include="Report\Inventory\OrderedStockDataSet.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>OrderedStockDataSet.Designer.cs</LastGenOutput>
+    </None>
+    <Content Include="Report\Inventory\OrderedStockDataSet.xss">
+      <DependentUpon>OrderedStockDataSet.xsd</DependentUpon>
+    </Content>
+    <Content Include="Report\Inventory\ProductListDataSet.xsc">
+      <DependentUpon>ProductListDataSet.xsd</DependentUpon>
+    </Content>
+    <None Include="Report\Inventory\ProductListDataSet.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>ProductListDataSet.Designer.cs</LastGenOutput>
+    </None>
+    <Content Include="Report\Inventory\ProductListDataSet.xss">
+      <DependentUpon>ProductListDataSet.xsd</DependentUpon>
+    </Content>
+    <Content Include="Report\Performance\BusinessPerformanceDataSet.xsc">
+      <DependentUpon>BusinessPerformanceDataSet.xsd</DependentUpon>
+    </Content>
+    <None Include="Report\Performance\BusinessPerformanceDataSet.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>BusinessPerformanceDataSet.Designer.cs</LastGenOutput>
+    </None>
+    <Content Include="Report\Performance\BusinessPerformanceDataSet.xss">
+      <DependentUpon>BusinessPerformanceDataSet.xsd</DependentUpon>
+    </Content>
+    <Content Include="Report\Performance\ProductPerformanceDataSet.xsc">
+      <DependentUpon>ProductPerformanceDataSet.xsd</DependentUpon>
+    </Content>
+    <None Include="Report\Performance\ProductPerformanceDataSet.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>ProductPerformanceDataSet.Designer.cs</LastGenOutput>
+    </None>
+    <Content Include="Report\Performance\ProductPerformanceDataSet.xss">
+      <DependentUpon>ProductPerformanceDataSet.xsd</DependentUpon>
+    </Content>
+    <Content Include="Report\Performance\StaffPerformanceDataSet.xsc">
+      <DependentUpon>StaffPerformanceDataSet.xsd</DependentUpon>
+    </Content>
+    <None Include="Report\Performance\StaffPerformanceDataSet.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>StaffPerformanceDataSet.Designer.cs</LastGenOutput>
+    </None>
+    <Content Include="Report\Performance\StaffPerformanceDataSet.xss">
+      <DependentUpon>StaffPerformanceDataSet.xsd</DependentUpon>
+    </Content>
+    <Content Include="Report\Revenue\CouponUsageReportDataSet.xsc">
+      <DependentUpon>CouponUsageReportDataSet.xsd</DependentUpon>
+    </Content>
+    <None Include="Report\Revenue\CouponUsageReportDataSet.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>CouponUsageReportDataSet.Designer.cs</LastGenOutput>
+    </None>
+    <Content Include="Report\Revenue\CouponUsageReportDataSet.xss">
+      <DependentUpon>CouponUsageReportDataSet.xsd</DependentUpon>
+    </Content>
+    <Content Include="Report\Revenue\IncentiveActivitiesDataSet.xsc">
+      <DependentUpon>IncentiveActivitiesDataSet.xsd</DependentUpon>
+    </Content>
+    <None Include="Report\Revenue\IncentiveActivitiesDataSet.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>IncentiveActivitiesDataSet.Designer.cs</LastGenOutput>
+    </None>
+    <Content Include="Report\Revenue\IncentiveActivitiesDataSet.xss">
+      <DependentUpon>IncentiveActivitiesDataSet.xsd</DependentUpon>
+    </Content>
+    <Content Include="Report\Revenue\RevenueProfitDataSet.xsc">
+      <DependentUpon>RevenueProfitDataSet.xsd</DependentUpon>
+    </Content>
+    <Content Include="Report\Revenue\InvoiceDataSet.xsc">
+      <DependentUpon>InvoiceDataSet.xsd</DependentUpon>
+    </Content>
+    <None Include="Report\Revenue\InvoiceDataSet.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>InvoiceDataSet.Designer.cs</LastGenOutput>
+    </None>
+    <Content Include="Report\Revenue\InvoiceDataSet.xss">
+      <DependentUpon>InvoiceDataSet.xsd</DependentUpon>
+    </Content>
+    <None Include="Report\Revenue\RevenueProfitDataSet.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>RevenueProfitDataSet.Designer.cs</LastGenOutput>
+    </None>
+    <Content Include="Report\Revenue\RevenueProfitDataSet.xss">
+      <DependentUpon>RevenueProfitDataSet.xsd</DependentUpon>
+    </Content>
+    <Content Include="Report\Sales\DailySalesDataSet.xsc">
+      <DependentUpon>DailySalesDataSet.xsd</DependentUpon>
+    </Content>
+    <None Include="Report\Sales\DailySalesDataSet.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>DailySalesDataSet.Designer.cs</LastGenOutput>
+    </None>
+    <Content Include="Report\Sales\DailySalesDataSet.xss">
+      <DependentUpon>DailySalesDataSet.xsd</DependentUpon>
+    </Content>
+    <Content Include="Report\Sales\MonthlyYearlySalesDataSet.xsc">
+      <DependentUpon>MonthlyYearlySalesDataSet.xsd</DependentUpon>
+    </Content>
+    <None Include="Report\Sales\MonthlyYearlySalesDataSet.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>MonthlyYearlySalesDataSet.Designer.cs</LastGenOutput>
+    </None>
+    <Content Include="Report\Sales\MonthlyYearlySalesDataSet.xss">
+      <DependentUpon>MonthlyYearlySalesDataSet.xsd</DependentUpon>
+    </Content>
+    <Content Include="Report\Sales\ProductSalesDataSet.xsc">
+      <DependentUpon>ProductSalesDataSet.xsd</DependentUpon>
+    </Content>
+    <None Include="Report\Sales\ProductSalesDataSet.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>ProductSalesDataSet.Designer.cs</LastGenOutput>
+    </None>
+    <Content Include="Report\Sales\ProductSalesDataSet.xss">
+      <DependentUpon>ProductSalesDataSet.xsd</DependentUpon>
+    </Content>
+    <Content Include="Report\Sales\ServiceSalesDataSet.xsc">
+      <DependentUpon>ServiceSalesDataSet.xsd</DependentUpon>
+    </Content>
+    <None Include="Report\Sales\ServiceSalesDataSet.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>ServiceSalesDataSet.Designer.cs</LastGenOutput>
+    </None>
+    <Content Include="Report\Sales\ServiceSalesDataSet.xss">
+      <DependentUpon>ServiceSalesDataSet.xsd</DependentUpon>
+    </Content>
+    <Content Include="Report\Staff\StaffListDataSet.xsc">
+      <DependentUpon>StaffListDataSet.xsd</DependentUpon>
+    </Content>
+    <None Include="Report\Staff\StaffListDataSet.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>StaffListDataSet.Designer.cs</LastGenOutput>
+    </None>
+    <Content Include="Report\Staff\StaffListDataSet.xss">
+      <DependentUpon>StaffListDataSet.xsd</DependentUpon>
+    </Content>
+    <Content Include="Report\Staff\StaffSalaryReportDataSet.xsc">
+      <DependentUpon>StaffSalaryReportDataSet.xsd</DependentUpon>
+    </Content>
+    <None Include="Report\Staff\StaffSalaryReportDataSet.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>StaffSalaryReportDataSet.Designer.cs</LastGenOutput>
+    </None>
+    <Content Include="Report\Staff\StaffSalaryReportDataSet.xss">
+      <DependentUpon>StaffSalaryReportDataSet.xsd</DependentUpon>
+    </Content>
+    <Content Include="Report\Staff\WorkingHoursDataSet.xsc">
+      <DependentUpon>WorkingHoursDataSet.xsd</DependentUpon>
+    </Content>
+    <None Include="Report\Staff\WorkingHoursDataSet.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>WorkingHoursDataSet.Designer.cs</LastGenOutput>
+    </None>
+    <Content Include="Report\Staff\WorkingHoursDataSet.xss">
+      <DependentUpon>WorkingHoursDataSet.xsd</DependentUpon>
+    </Content>
+    <None Include="Web.Debug.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </None>
+    <None Include="Web.Release.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="App_Data\" />
+    <Folder Include="views\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Report\Appointment\AppointmentCancellation.rdlc">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Report\Appointment\AppointmentList.rdlc">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Report\Clients\ClientList.rdlc">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Report\Clients\MembershipReport.rdlc">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Report\Inventory\OrderedStock.rdlc">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Report\Inventory\ProductList.rdlc">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Report\Performance\BusinessPerformance.rdlc">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Report\Performance\ProductPerformance.rdlc">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Report\Performance\StaffPerformance.rdlc">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Report\Revenue\CouponUsageReport.rdlc">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Report\Revenue\IncentiveActivities.rdlc">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Report\Revenue\Invoice.rdlc">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Report\Revenue\RevenueProfit.rdlc">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Report\Sales\DailySales.rdlc">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Report\Sales\MonthlyYearlySales.rdlc">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Report\Sales\ProductSales.rdlc">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Report\Sales\ServiceSales.rdlc">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Report\Staff\StaffList.rdlc">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Report\Staff\StaffSalaryReport.rdlc">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Report\Staff\WorkingHours.rdlc">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
+    <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
+  </PropertyGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <Import Project="$(VSToolsPath)\WebApplications\Microsoft.WebApplication.targets" Condition="'$(VSToolsPath)' != ''" />
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v10.0\WebApplications\Microsoft.WebApplication.targets" Condition="false" />
+  <ProjectExtensions>
+    <VisualStudio>
+      <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
+        <WebProjectProperties>
+          <UseIIS>True</UseIIS>
+          <AutoAssignPort>True</AutoAssignPort>
+          <DevelopmentServerPort>50541</DevelopmentServerPort>
+          <DevelopmentServerVPath>/</DevelopmentServerVPath>
+          <IISUrl>https://localhost:44355/</IISUrl>
+          <NTLMAuthentication>False</NTLMAuthentication>
+          <UseCustomServer>False</UseCustomServer>
+          <CustomServerUrl>
+          </CustomServerUrl>
+          <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
+        </WebProjectProperties>
+      </FlavorProperties>
+    </VisualStudio>
+  </ProjectExtensions>
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>This project references NuGet package(s) that are missing on this computer. Use NuGet Package Restore to download them.  For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props'))" />
+    <Error Condition="!Exists('..\packages\EntityFramework.6.5.1\build\EntityFramework.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\EntityFramework.6.5.1\build\EntityFramework.props'))" />
+    <Error Condition="!Exists('..\packages\EntityFramework.6.5.1\build\EntityFramework.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\EntityFramework.6.5.1\build\EntityFramework.targets'))" />
+  </Target>
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+  <Target Name="EnsureRoslynFilesCopiedToOutputDirectory" AfterTargets="Build">
+    <ItemGroup>
+      <RoslynFiles Include="$(NuGetPackageRoot)Microsoft.Net.Compilers\tools\**\*" />
+    </ItemGroup>
+    <Copy SourceFiles="@(RoslynFiles)" DestinationFolder="$(OutDir)roslyn\" SkipUnchangedFiles="true" />
+  </Target>
+  <Import Project="..\packages\EntityFramework.6.5.1\build\EntityFramework.targets" Condition="Exists('..\packages\EntityFramework.6.5.1\build\EntityFramework.targets')" />
+</Project>

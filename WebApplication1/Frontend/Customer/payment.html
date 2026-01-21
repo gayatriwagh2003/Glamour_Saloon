@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Salon ERP - Payment</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
+    <link href="../../Asset/Customerstyle.css" rel="stylesheet" />
+</head>
+<body>
+    <div class="customer-container">
+
+        <!-- Step Indicator -->
+        <div class="step-indicator">
+            <div class="step"><span class="circle">1</span><p>Details</p></div>
+            <div class="step active"><span class="circle">2</span><p>Payment</p></div>
+            <div class="step"><span class="circle">3</span><p>Confirm</p></div>
+        </div>
+
+        <h2>Make Payment</h2>
+
+        <!-- Selected services -->
+        <div class="form-group">
+            <label>Selected Services</label>
+            <table class="table table-bordered" style="width: 100%;">
+                <thead>
+                    <tr><th>Service Name</th><th style="width:140px;text-align:center;">Actions</th></tr>
+                </thead>
+                <tbody id="serviceTableBody"></tbody>
+            </table>
+        </div>
+
+        <!-- Totals -->
+        <div class="form-group">
+            <label for="totalAmount">Total Services Amount (₹)</label>
+            <input type="text" id="totalAmount" name="totalAmount" readonly placeholder="Auto-filled based on service" />
+        </div>
+
+        <!-- Coupon -->
+        <div class="form-group">
+            <label for="coupon">Coupon Code</label>
+            <div class="coupon-row">
+                <input type="text" id="coupon" name="coupon" placeholder="Enter Coupon Code" />
+                <button type="button" id="btnApplyCoupon" class="btn-login">Apply</button>
+                <button type="button" id="btnRemoveCoupon" class="btn-secondary" style="display:none;">Remove</button>
+            </div>
+            <div id="couponMsg" class="coupon-tags" style="margin-top:6px;color:#0a6;"></div>
+        </div>
+
+
+        <div class="form-group">
+            <label for="advanceAmount">Advance Token Amount (₹)</label>
+            <input type="text" id="advanceAmount" readonly placeholder="20% of the total amount" />
+        </div>
+
+        <div class="form-group">
+            <label for="payableAmount">Amount to be paid (₹)</label>
+            <input type="text" id="payableAmount" readonly placeholder="Auto-filled based on service" />
+        </div>
+
+        <!-- Payment method -->
+        <div class="form-group">
+            <label>Select Payment Method</label>
+            <select id="paymentMethod" required>
+                <option value="" disabled selected>Choose payment method</option>
+                <option value="phonepe">PhonePe</option>
+                <option value="gpay">Google Pay (UPI)</option>
+                <option value="card">Debit / Credit Card</option>
+                <option value="wallet">Wallet</option>
+            </select>
+        </div>
+
+        <button type="button" class="btn-login" id="btnPayNow">Pay Now</button>
+
+        <div class="footer-text">© 2025 Glamoraa Salon ERP | All rights reserved</div>
+    </div>
+
+
+    <script src="../Frontend/config.js"></script>
+    <script>
+        // ---------- CONFIG ----------
+        const TOKEN_PERCENT = 20; // token % (e.g. 20%)
+
+        // ---------- HELPERS ----------
+        const el = id => document.getElementById(id);
+        const round2 = n => Number(n || 0).toFixed(2);
+
+        // ---------- STATE ----------
+        let selected = []; // [{id,name,price}]
+        let mainServiceId = null;
+
+        // ---------- INIT ----------
+        document.addEventListener('DOMContentLoaded', () => {
+            // buttons
+            const payBtn = el('btnPayNow');
+            if (payBtn) payBtn.addEventListener('click', payNow);
+            if (el('btnApplyCoupon')) el('btnApplyCoupon').addEventListener('click', applyCoupon);
+            if (el('btnRemoveCoupon')) el('btnRemoveCoupon').addEventListener('click', removeCoupon);
+            if (el('coupon')) el('coupon').addEventListener('keydown', e => {
+                if (e.key === 'Enter') { e.preventDefault(); applyCoupon(); }
+            });
+
+            // load & render
+            loadSelectionFromStorage();
+            renderServiceTable();
+            initTotals();
+            restoreCouponIfAny();
+        });
+
+        // ---------- LOAD SELECTION ----------
+        function loadSelectionFromStorage() {
+            selected = JSON.parse(localStorage.getItem('selectedSubservices') || '[]'); // [{id,name,price}]
+            mainServiceId = localStorage.getItem('mainServiceId');
+        }
+
+        // ---------- TABLE ----------
+        function renderServiceTable() {
+            const tbody = el('serviceTableBody');
+            tbody.innerHTML = "";
+
+            if (!selected.length) {
+                tbody.innerHTML = `
+                        <tr>
+                          <td colspan="2">
+                            No services selected.
+                            <button class="action-btn" style="margin-left:8px" onclick="openAddMore()">Add more</button>
+                          </td>
+                        </tr>`;
+                return;
+            }
+
+            selected.forEach((s, idx) => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                        <td>${escapeHtml(s.name)} <small>(₹${round2(s.price)})</small></td>
+                        <td style="text-align:center;">
+                          <button class="action-btn" title="Add more" onclick="openAddMore()">➕</button>
+                          <button class="action-btn btn-delete" title="Delete" onclick="deleteService(${idx})">❌</button>
+                        </td>`;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function deleteService(index) {
+            selected.splice(index, 1);
+            localStorage.setItem('selectedSubservices', JSON.stringify(selected));
+            updateTotalsFromSelected();
+            renderServiceTable();
+        }
+
+        function openAddMore() {
+            localStorage.setItem('editMode', '1');
+            localStorage.setItem('returnToUrl', location.pathname);
+
+            // Try to use the exact booking page path saved earlier; otherwise fallback.
+            const base = location.pathname.replace(/\/[^\/]*$/, '/');
+            const saved = localStorage.getItem('bookingPagePath');
+
+            // primary: saved path, else prefer double-underscore, else single-underscore
+            const target = (saved && saved.endsWith('.html'))
+                ? saved
+                : (base + 'book__appointment.html');
+
+            window.location.href = target + (target.includes('?') ? '&' : '?') + 'edit=1';
+        }
+
+        function escapeHtml(x) {
+            return (x || "").replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+        }
+
+        // ---------- TOTALS ----------
+        function initTotals() {
+            const storedTotal = parseFloat(localStorage.getItem('totalAmount') || '0');
+            const computed = selected.reduce((sum, s) => sum + (parseFloat(s.price) || 0), 0);
+            const baseTotal = storedTotal > 0 ? storedTotal : computed;
+            localStorage.setItem('totalAmount', round2(baseTotal));
+            setTotals(baseTotal, parseFloat(localStorage.getItem('discountAmount') || '0'));
+        }
+
+        function updateTotalsFromSelected() {
+            const total = selected.reduce((sum, s) => sum + (parseFloat(s.price) || 0), 0);
+            localStorage.setItem('totalAmount', round2(total));
+            const disc = Math.min(parseFloat(localStorage.getItem('discountAmount') || '0'), total);
+            setTotals(total, disc);
+        }
+
+
+        function setTotals(total, discount) {
+            const discounted = Math.max(0, total - (discount || 0));
+            if (el('totalAmount')) el('totalAmount').value = round2(total);
+
+
+            const token = +(discounted * TOKEN_PERCENT / 100).toFixed(2);
+            if (el('advanceAmount')) el('advanceAmount').value = round2(token);
+            if (el('payableAmount')) el('payableAmount').value = round2(token);
+        }
+
+        // ---------- COUPON ----------
+        async function applyCoupon() {
+            const code = (el('coupon')?.value || '').trim().toUpperCase();
+            if (!code) { showCouponMsg('Please enter a coupon code.', true); return; }
+
+            const total = parseFloat(localStorage.getItem('totalAmount') || '0');
+            if (!total || total <= 0) { showCouponMsg('Total amount not found.', true); return; }
+
+            try {
+
+                const res = await fetch(
+                    config.base_url + "/api/coupons/validate/" + encodeURIComponent(code)
+                );
+
+                if (!res.ok) {
+                    const msg = await res.text();
+                    showCouponMsg(msg || 'Coupon validation failed.', true);
+                    return;
+                }
+
+                const c = await res.json();             // CouponId, DiscountAmount, IsPercentage...
+                const value = parseFloat(c.DiscountAmount || 0);
+                const isPct = !!c.IsPercentage;
+
+                // compute discount client-side
+                let disc = 0;
+                if (isPct) disc = Math.round((total * value / 100) * 100) / 100;
+                else disc = Math.min(total, value);
+
+                const discounted = Math.max(0, total - disc);
+
+                // save & recompute UI
+                localStorage.setItem('couponCode', code);
+                localStorage.setItem('couponId', c.CouponId);
+                localStorage.setItem('discountAmount', round2(disc));
+                localStorage.setItem('discountedTotal', round2(discounted));
+
+                setTotals(total, disc);
+
+                const adminLabel = isPct ? `${value}% off` : `₹${value} off`;
+
+                showCouponMsg(
+                    `Admin discount: ${adminLabel}. You saved ₹${round2(disc)}. ` +
+                    `After discount, payable = ₹${round2(discounted)}.`,
+                    false
+                );
+
+                if (el('btnApplyCoupon')) el('btnApplyCoupon').style.display = 'none';
+                if (el('btnRemoveCoupon')) el('btnRemoveCoupon').style.display = 'inline-block';
+            } catch (e) {
+                console.error(e);
+                showCouponMsg('Unable to validate coupon right now.', true);
+            }
+        }
+
+        function removeCoupon() {
+            localStorage.removeItem('couponCode');
+            localStorage.removeItem('couponId');
+            localStorage.removeItem('discountAmount');
+            localStorage.removeItem('discountedTotal');
+
+            const total = parseFloat(localStorage.getItem('totalAmount') || '0');
+            setTotals(total, 0);
+
+            if (el('btnApplyCoupon')) el('btnApplyCoupon').style.display = 'inline-block';
+            if (el('btnRemoveCoupon')) el('btnRemoveCoupon').style.display = 'none';
+            showCouponMsg('Coupon removed.', false);
+        }
+
+        function restoreCouponIfAny() {
+            const code = localStorage.getItem('couponCode');
+            const disc = parseFloat(localStorage.getItem('discountAmount') || '0');
+            const total = parseFloat(localStorage.getItem('totalAmount') || '0');
+
+            if (code && disc > 0) {
+                if (el('coupon')) el('coupon').value = code;
+                setTotals(total, disc);
+                if (el('btnApplyCoupon')) el('btnApplyCoupon').style.display = 'none';
+                if (el('btnRemoveCoupon')) el('btnRemoveCoupon').style.display = 'inline-block';
+
+                const discounted = Math.max(0, total - disc);
+
+                showCouponMsg(
+                    `You saved ₹${round2(disc)}. ` +
+                    `After discount, payable Amount= ₹${round2(discounted)}.`,
+                    false
+                );
+            }
+        }
+
+        function showCouponMsg(text, isError) {
+            const m = el('couponMsg');
+            if (!m) return;
+            m.style.color = isError ? '#b00' : '#0a6';
+            m.textContent = text || '';
+        }
+
+        // ---------- PAY NOW ----------
+        async function payNow() {
+            const payable = parseFloat(el('payableAmount')?.value || '0');
+            if (!payable || payable <= 0) { alert("Invalid payable amount."); return; }
+
+            // 1) Server par Razorpay Order
+            const payload = {
+                amount: payable,
+                currency: "INR",
+                receipt: `token_${Date.now()}`,
+                appointmentId: localStorage.getItem('appointmentId') || "",
+                customerId: localStorage.getItem('customerId') || "",
+                couponCode: localStorage.getItem('couponCode') || ""
+            };
+
+            let orderRes;
+            try {
+                orderRes = await fetch(config.base_url + "/api/payments/order", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(payload)
+                });
+            } catch (e) {
+                alert("Unable to reach payment server.");
+                return;
+            }
+
+            if (!orderRes.ok) {
+                const t = await orderRes.text();
+                alert("Order create failed: " + t);
+                return;
+            }
+
+            const order = await orderRes.json(); // { orderId, amount(paise), currency, key }
+
+            // 2) Razorpay Checkout open
+            const options = {
+                key: order.key,
+                amount: order.amount,       // paise
+                currency: order.currency,
+                name: "Glamoraa Salon",
+                description: "Advance token payment (20%)",
+                order_id: order.orderId,
+                prefill: {
+                    name: localStorage.getItem('customerName') || "",
+                    email: localStorage.getItem('customerEmail') || "",
+                    contact: localStorage.getItem('customerPhone') || ""
+                },
+                notes: {
+                    appointmentId: localStorage.getItem('appointmentId') || "",
+                    couponCode: localStorage.getItem('couponCode') || ""
+                },
+                theme: { color: "#0077B6" },
+
+                // 3) Success  server-side signature verify
+                handler: async function (rsp) {
+                    try {
+                        const verifyRes = await fetch(config.base_url + "/api/payments/verify", {
+                            method: "POST",
+                            headers: { "Content-Type": "application/json" },
+                            body: JSON.stringify({
+                                razorpay_order_id: rsp.razorpay_order_id,
+                                razorpay_payment_id: rsp.razorpay_payment_id,
+                                razorpay_signature: rsp.razorpay_signature,
+                                appointmentId: localStorage.getItem('appointmentId'),
+                                customerId: localStorage.getItem('customerId'),
+                                totalAmount: parseFloat(localStorage.getItem('totalAmount') || '0'),
+                                couponCode: localStorage.getItem('couponCode') || null
+                            })
+                        });
+
+                        const data = await verifyRes.json();
+                        if (verifyRes.ok && data.success) {
+
+                            localStorage.setItem('rzpOrderId', rsp.razorpay_order_id);
+                            localStorage.setItem('rzpPaymentId', rsp.razorpay_payment_id);
+
+                            alert("Payment successful!");
+                            // Step-3: confirm page
+                            window.location.href = "confirmation.html";
+                        } else {
+                            alert("Payment verification failed.");
+                        }
+                    } catch (e) {
+                        alert("Verification request failed.");
+                    }
+                }
+            };
+
+            const rzp = new Razorpay(options);
+            rzp.on("payment.failed", function (resp) {
+                alert("Payment failed: " + (resp.error && resp.error.description ? resp.error.description : "Please try again."));
+            });
+            rzp.open();
+        }
+
+    </script>
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+</body>
+</html>

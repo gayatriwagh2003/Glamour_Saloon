@@ -1,0 +1,77 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="MonthlyYearlySalesDataSet" targetNamespace="http://tempuri.org/MonthlyYearlySalesDataSet.xsd" xmlns:mstns="http://tempuri.org/MonthlyYearlySalesDataSet.xsd" xmlns="http://tempuri.org/MonthlyYearlySalesDataSet.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop" attributeFormDefault="qualified" elementFormDefault="qualified">
+  <xs:annotation>
+    <xs:appinfo source="urn:schemas-microsoft-com:xml-msdatasource">
+      <DataSource DefaultConnectionIndex="0" FunctionsComponentName="QueriesTableAdapter" Modifier="AutoLayout, AnsiClass, Class, Public" SchemaSerializationMode="IncludeSchema" xmlns="urn:schemas-microsoft-com:xml-msdatasource">
+        <Connections>
+          <Connection AppSettingsObjectName="Web.config" AppSettingsPropertyName="GlamoraaConnectionString" ConnectionStringObject="" IsAppSettingsProperty="true" Modifier="Assembly" Name="GlamoraaConnectionString (Web.config)" ParameterPrefix="@" PropertyReference="AppConfig.System.Configuration.ConfigurationManager.0.ConnectionStrings.GlamoraaConnectionString.ConnectionString" Provider="System.Data.SqlClient" />
+        </Connections>
+        <Tables>
+          <TableAdapter BaseClass="System.ComponentModel.Component" DataAccessorModifier="AutoLayout, AnsiClass, Class, Public" DataAccessorName="vw_MonthlyYearlySalesTableAdapter" GeneratorDataComponentClassName="vw_MonthlyYearlySalesTableAdapter" Name="vw_MonthlyYearlySales" UserDataComponentName="vw_MonthlyYearlySalesTableAdapter">
+            <MainSource>
+              <DbSource ConnectionRef="GlamoraaConnectionString (Web.config)" DbObjectName="Glamoraa.dbo.vw_MonthlyYearlySales" DbObjectType="View" FillMethodModifier="Public" FillMethodName="Fill" GenerateMethods="Both" GenerateShortCommands="false" GeneratorGetMethodName="GetData" GeneratorSourceName="Fill" GetMethodModifier="Public" GetMethodName="GetData" QueryType="Rowset" ScalarCallRetval="System.Object, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" UseOptimisticConcurrency="false" UserGetMethodName="GetData" UserSourceName="Fill">
+                <SelectCommand>
+                  <DbCommand CommandType="Text" ModifiedByUser="true">
+                    <CommandText>Select * from vw_MonthlyYearlySales
+</CommandText>
+                    <Parameters />
+                  </DbCommand>
+                </SelectCommand>
+              </DbSource>
+            </MainSource>
+            <Mappings>
+              <Mapping SourceColumn="Year" DataSetColumn="Year" />
+              <Mapping SourceColumn="Month" DataSetColumn="Month" />
+              <Mapping SourceColumn="SalonName" DataSetColumn="SalonName" />
+              <Mapping SourceColumn="BranchName" DataSetColumn="BranchName" />
+              <Mapping SourceColumn="TotalSales" DataSetColumn="TotalSales" />
+              <Mapping SourceColumn="ServicesSales" DataSetColumn="ServicesSales" />
+              <Mapping SourceColumn="ProductSales" DataSetColumn="ProductSales" />
+              <Mapping SourceColumn="ServicesPercent" DataSetColumn="ServicesPercent" />
+              <Mapping SourceColumn="ProductsPercent" DataSetColumn="ProductsPercent" />
+              <Mapping SourceColumn="AverageTicketSize" DataSetColumn="AverageTicketSize" />
+              <Mapping SourceColumn="GrowthPercent" DataSetColumn="GrowthPercent" />
+            </Mappings>
+            <Sources />
+          </TableAdapter>
+        </Tables>
+        <Sources />
+      </DataSource>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:element name="MonthlyYearlySalesDataSet" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:EnableTableAdapterManager="true" msprop:Generator_DataSetName="MonthlyYearlySalesDataSet" msprop:Generator_UserDSName="MonthlyYearlySalesDataSet">
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="vw_MonthlyYearlySales" msprop:Generator_TableClassName="vw_MonthlyYearlySalesDataTable" msprop:Generator_TableVarName="tablevw_MonthlyYearlySales" msprop:Generator_TablePropName="vw_MonthlyYearlySales" msprop:Generator_RowDeletingName="vw_MonthlyYearlySalesRowDeleting" msprop:Generator_RowChangingName="vw_MonthlyYearlySalesRowChanging" msprop:Generator_RowEvHandlerName="vw_MonthlyYearlySalesRowChangeEventHandler" msprop:Generator_RowDeletedName="vw_MonthlyYearlySalesRowDeleted" msprop:Generator_UserTableName="vw_MonthlyYearlySales" msprop:Generator_RowChangedName="vw_MonthlyYearlySalesRowChanged" msprop:Generator_RowEvArgName="vw_MonthlyYearlySalesRowChangeEvent" msprop:Generator_RowClassName="vw_MonthlyYearlySalesRow">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="Year" msprop:Generator_ColumnVarNameInTable="columnYear" msprop:Generator_ColumnPropNameInRow="Year" msprop:Generator_ColumnPropNameInTable="YearColumn" msprop:Generator_UserColumnName="Year" type="xs:int" minOccurs="0" />
+              <xs:element name="Month" msprop:Generator_ColumnVarNameInTable="columnMonth" msprop:Generator_ColumnPropNameInRow="Month" msprop:Generator_ColumnPropNameInTable="MonthColumn" msprop:Generator_UserColumnName="Month" type="xs:int" minOccurs="0" />
+              <xs:element name="SalonName" msprop:Generator_ColumnVarNameInTable="columnSalonName" msprop:Generator_ColumnPropNameInRow="SalonName" msprop:Generator_ColumnPropNameInTable="SalonNameColumn" msprop:Generator_UserColumnName="SalonName">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="150" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="BranchName" msprop:Generator_ColumnVarNameInTable="columnBranchName" msprop:Generator_ColumnPropNameInRow="BranchName" msprop:Generator_ColumnPropNameInTable="BranchNameColumn" msprop:Generator_UserColumnName="BranchName" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="150" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="TotalSales" msdata:ReadOnly="true" msprop:Generator_ColumnVarNameInTable="columnTotalSales" msprop:Generator_ColumnPropNameInRow="TotalSales" msprop:Generator_ColumnPropNameInTable="TotalSalesColumn" msprop:Generator_UserColumnName="TotalSales" type="xs:decimal" minOccurs="0" />
+              <xs:element name="ServicesSales" msdata:ReadOnly="true" msprop:Generator_ColumnVarNameInTable="columnServicesSales" msprop:Generator_ColumnPropNameInRow="ServicesSales" msprop:Generator_ColumnPropNameInTable="ServicesSalesColumn" msprop:Generator_UserColumnName="ServicesSales" type="xs:decimal" minOccurs="0" />
+              <xs:element name="ProductSales" msdata:ReadOnly="true" msprop:Generator_ColumnVarNameInTable="columnProductSales" msprop:Generator_ColumnPropNameInRow="ProductSales" msprop:Generator_ColumnPropNameInTable="ProductSalesColumn" msprop:Generator_UserColumnName="ProductSales" type="xs:decimal" minOccurs="0" />
+              <xs:element name="ServicesPercent" msdata:ReadOnly="true" msprop:Generator_ColumnVarNameInTable="columnServicesPercent" msprop:Generator_ColumnPropNameInRow="ServicesPercent" msprop:Generator_ColumnPropNameInTable="ServicesPercentColumn" msprop:Generator_UserColumnName="ServicesPercent" type="xs:decimal" minOccurs="0" />
+              <xs:element name="ProductsPercent" msdata:ReadOnly="true" msprop:Generator_ColumnVarNameInTable="columnProductsPercent" msprop:Generator_ColumnPropNameInRow="ProductsPercent" msprop:Generator_ColumnPropNameInTable="ProductsPercentColumn" msprop:Generator_UserColumnName="ProductsPercent" type="xs:decimal" minOccurs="0" />
+              <xs:element name="AverageTicketSize" msdata:ReadOnly="true" msprop:Generator_ColumnVarNameInTable="columnAverageTicketSize" msprop:Generator_ColumnPropNameInRow="AverageTicketSize" msprop:Generator_ColumnPropNameInTable="AverageTicketSizeColumn" msprop:Generator_UserColumnName="AverageTicketSize" type="xs:decimal" minOccurs="0" />
+              <xs:element name="GrowthPercent" msdata:ReadOnly="true" msprop:Generator_ColumnVarNameInTable="columnGrowthPercent" msprop:Generator_ColumnPropNameInRow="GrowthPercent" msprop:Generator_ColumnPropNameInTable="GrowthPercentColumn" msprop:Generator_UserColumnName="GrowthPercent" type="xs:decimal" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:choice>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

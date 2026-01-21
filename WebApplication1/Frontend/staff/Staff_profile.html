@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Staff Profile Form</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="Staff_Profile.css" />
+    <style>
+        .error-text {
+            font-size: 12px;
+            color: #b91c1c;
+            margin-top: 4px
+        }
+
+        .invalid {
+            border-color: #b91c1c !important;
+            background: #fff5f5
+        }
+
+        .valid {
+            border-color: #16a34a !important;
+            background: #f0fdf4
+        }
+
+        /* Document list styling */
+        .file-preview {
+            display: grid;
+            gap: 10px;
+            margin-top: 10px
+        }
+
+        .file-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            background: #fafafa
+        }
+
+            .file-info i {
+                font-size: 18px;
+                color: #64748b
+            }
+
+        .file-actions {
+            margin-left: auto;
+            display: flex;
+            gap: 8px
+        }
+
+            .file-actions button {
+                padding: 6px 10px;
+                border-radius: 6px;
+                border: 1px solid #e5e7eb;
+                background: #fff;
+                cursor: pointer
+            }
+
+                .file-actions button:hover {
+                    background: #eef2ff
+                }
+
+                .file-actions button.danger:hover {
+                    background: #fee2e2;
+                    border-color: #fecaca
+                }
+
+        .muted {
+            color: #6b7280;
+            font-size: 14px
+        }
+
+        .pill {
+            display: inline-block;
+            font-size: 11px;
+            padding: 2px 8px;
+            border-radius: 999px;
+            background: #eef2ff;
+            color: #3730a3;
+            border: 1px solid #c7d2fe
+        }
+
+        /* === Preview Modal === */
+        .preview-modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,.6);
+            display: none;
+            z-index: 2000
+        }
+
+            .preview-modal.open {
+                display: block
+            }
+
+            .preview-modal .box {
+                background: #fff;
+                max-width: 900px;
+                width: 92vw;
+                max-height: 86vh;
+                overflow: auto;
+                margin: 5vh auto;
+                padding: 12px;
+                border-radius: 12px
+            }
+
+            .preview-modal .head {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                margin-bottom: 8px
+            }
+
+                .preview-modal .head h4 {
+                    margin: 0;
+                    font-size: 16px
+                }
+
+            .preview-modal .close-btn {
+                border: 1px solid #e5e7eb;
+                border-radius: 8px;
+                background: #fff;
+                padding: 6px 10px;
+                cursor: pointer
+            }
+
+            .preview-modal .content iframe,
+            .preview-modal .content img {
+                width: 100%;
+                height: 70vh;
+                border: 0;
+                border-radius: 8px
+            }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <div class="form-header">
+            <h1>Staff Profile</h1>
+        </div>
+
+        <form id="staffProfileForm">
+            <!-- Profile Picture Upload -->
+            <div class="profile-upload-section">
+                <div class="profile-picture-container">
+                    <div class="profile-picture" onclick="document.getElementById('profileImage').click()">
+                        <i class="fas fa-user" id="profileIcon"></i>
+                    </div>
+                    <div class="upload-overlay" onclick="document.getElementById('profileImage').click()">
+                        <i class="fas fa-camera"></i>
+                    </div>
+                    <input type="file" id="profileImage" class="file-input" accept="image/*" onchange="handleImageUpload(event)">
+                </div>
+            </div>
+
+            <div class="form-grid">
+                <!-- Personal Information -->
+                <div class="form-group">
+                    <label class="form-label"><i class="fas fa-user"></i> Full Name</label>
+                    <input type="text" class="form-input" id="firstName" placeholder="Enter name" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label"><i class="fas fa-envelope"></i> Email Address</label>
+                        <input type="email" class="form-input" id="email" placeholder="Enter email address" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label"><i class="fas fa-phone"></i> Phone Number</label>
+                        <input type="tel" class="form-input" id="phone" placeholder="Enter phone number" required>
+                    </div>
+                </div>
+
+                <!-- Professional Information -->
+                <div class="form-group">
+                    <label class="form-label"><i class="fas fa-briefcase"></i> Job Title</label>
+                    <input type="text" class="form-input" id="jobTitle" placeholder="e.g., Senior Hair Stylist" required>
+                </div>
+
+                <!-- Status Dropdown -->
+                <div class="form-group">
+                    <label class="form-label">Current Status</label>
+                    <select class="form-input" id="staffStatus">
+                        <option value="Available">Available</option>
+                        <option value="Busy">Busy</option>
+                        <option value="Break">On Break</option>
+                        <option value="Offline">Offline</option>
+                    </select>
+                </div>
+
+                <!-- Document Upload -->
+                <div class="form-group">
+                    <label class="form-label">
+                        <i class="fas fa-file-upload"></i> Upload Documents (License, Certificates)
+                        <span class="pill">Max 10MB | pdf/jpg/png/doc/xls</span>
+                    </label>
+                    <input type="file"
+                           class="form-input"
+                           id="documents"
+                           multiple
+                           accept=".pdf,.jpg,.jpeg,.png,.doc,.docx,.xls,.xlsx"
+                           onchange="handleDocumentUpload(event)"
+                           style="padding:10px;">
+                    <div id="documentPreview" class="file-preview">
+                        <div class="muted">No documents yet. Upload to see the list here.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Form Actions -->
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Save Profile</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Preview Modal -->
+    <div id="previewModal" class="preview-modal" onclick="if(event.target.id==='previewModal') closePreview()">
+        <div class="box">
+            <div class="head">
+                <h4 id="previewTitle">Preview</h4>
+                <button class="close-btn" onclick="closePreview()">Close</button>
+            </div>
+            <div id="previewBody" class="content"></div>
+        </div>
+    </div>
+
+    <script src="../config.js"></script>
+    <script>
+        // =========================
+        // BASE URL + AUTH (same style)
+        // =========================
+        const _BASE = (window.config && config.base_url ? String(config.base_url) : '').replace(/\/+$/, '');
+        const API_ROOT = _BASE ? `${_BASE}/api` : `/api`;
+        const API_DOCS = `${API_ROOT}/staff-documents`;
+
+        function getAuthHeaders(extra = {}) {
+            const token = localStorage.getItem("token");
+            return { ...(extra || {}), ...(token ? { "Authorization": `Bearer ${token}` } : {}) };
+        }
+
+        async function getJson(url) {
+            const res = await fetch(url, { headers: getAuthHeaders() });
+            const txt = await res.text();
+            let data; try { data = txt ? JSON.parse(txt) : null; } catch { data = txt; }
+            if (!res.ok) throw new Error((data && (data.message || data.Message)) || txt || `${res.status} ${res.statusText}`);
+            return data;
+        }
+        async function sendJson(url, method, body) {
+            const res = await fetch(url, {
+                method,
+                headers: getAuthHeaders({ "Content-Type": "application/json" }),
+                body: JSON.stringify(body)
+            });
+            const txt = await res.text();
+            let data; try { data = txt ? JSON.parse(txt) : null; } catch { data = txt; }
+            if (!res.ok) throw new Error((data && (data.message || data.Message)) || txt || `${res.status} ${res.statusText}`);
+            return data;
+        }
+        async function sendForm(url, formData, method = "POST") {
+            // Let the browser set multipart boundary; don't set Content-Type manually
+            const res = await fetch(url, { method, body: formData, headers: getAuthHeaders() });
+            const txt = await res.text();
+            let data; try { data = txt ? JSON.parse(txt) : null; } catch { data = txt; }
+            if (!res.ok) throw new Error((data && (data.message || data.Message)) || txt || `${res.status} ${res.statusText}`);
+            return data;
+        }
+        async function delJson(url) {
+            const res = await fetch(url, { method: "DELETE", headers: getAuthHeaders() });
+            const txt = await res.text();
+            if (!res.ok) throw new Error(txt || `${res.status} ${res.statusText}`);
+            return txt ? JSON.parse(txt) : { Success: true };
+        }
+
+        // =========================
+        // Validation helpers
+        // =========================
+        const nameRx = /^[A-Za-z\s]{2,50}$/;
+        const emailRx = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+        const phoneRx = /^(?:\+91)?[6-9]\d{9}$/;
+
+        function setErr(id, msg) {
+            let field = document.getElementById(id);
+            let errorEl = field?.nextElementSibling;
+            if (!errorEl || !errorEl.classList.contains("error-text")) {
+                errorEl = document.createElement("div");
+                errorEl.className = "error-text";
+                field.insertAdjacentElement("afterend", errorEl);
+            }
+            errorEl.textContent = msg || "";
+            if (msg) {
+                field.classList.add("invalid");
+                field.classList.remove("valid");
+                return false;
+            } else {
+                field.classList.remove("invalid");
+                field.classList.add("valid");
+                return true;
+            }
+        }
+        function validateName() { const v = document.getElementById("firstName").value.trim(); if (!v) return setErr("firstName", "Name is required."); if (!nameRx.test(v)) return setErr("firstName", "Enter valid name (2–50 letters)."); return setErr("firstName", ""); }
+        function validateEmail() { const v = document.getElementById("email").value.trim(); if (!v) return setErr("email", "Email is required."); if (!emailRx.test(v)) return setErr("email", "Enter a valid email."); return setErr("email", ""); }
+        function validatePhone() { const v = document.getElementById("phone").value.trim(); if (!v) return setErr("phone", "Phone is required."); if (!phoneRx.test(v)) return setErr("phone", "Enter valid 10-digit Indian number."); return setErr("phone", ""); }
+
+        // =========================
+        let uploadedImage = null;
+
+        // Profile Image Upload
+        function handleImageUpload(event) {
+            const file = event.target.files?.[0];
+            if (!file) return;
+            if (file.size > 5 * 1024 * 1024) { alert('Profile image must be less than 5MB'); return; }
+            uploadedImage = file;
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                const profilePicture = document.querySelector('.profile-picture');
+                if (profilePicture) profilePicture.innerHTML = `<img src="${e.target.result}" alt="Profile Picture">`;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // =========================
+        // Document Upload / List / Delete
+        // =========================
+        async function handleDocumentUpload(event) {
+            const staffId = localStorage.getItem("staffId");
+            if (!staffId) { alert("Missing staffId (localStorage)."); return; }
+
+            const files = event.target.files;
+            if (!files || files.length === 0) return;
+
+            const formData = new FormData();
+            for (let i = 0; i < files.length; i++) formData.append("file" + i, files[i]);
+
+            try {
+                await sendForm(`${API_DOCS}/${encodeURIComponent(staffId)}/upload`, formData, "POST");
+                await loadDocuments(); // refresh
+            } catch (err) {
+                alert("Document upload failed: " + (err?.message || err));
+            } finally {
+                event.target.value = ""; // allow reselecting same file
+            }
+        }
+
+        async function loadDocuments() {
+            const staffId = localStorage.getItem("staffId");
+            const container = document.getElementById("documentPreview");
+            if (!container) return;
+            container.innerHTML = `<div class="muted">Loading documents…</div>`;
+
+            if (!staffId) {
+                container.innerHTML = `<div class="muted">No staff selected.</div>`;
+                return;
+            }
+
+            try {
+                const docs = await getJson(`${API_DOCS}/${encodeURIComponent(staffId)}`);
+                renderDocuments(docs);
+            } catch (err) {
+                console.error("Failed to fetch documents", err);
+                container.innerHTML = `<div class="muted">Failed to load documents.</div>`;
+            }
+        }
+
+        function renderDocuments(docs) {
+            const container = document.getElementById("documentPreview");
+            if (!container) return;
+            container.innerHTML = "";
+
+            if (!docs || docs.length === 0) {
+                container.innerHTML = `<div class="muted">No documents yet. Upload to see the list here.</div>`;
+                return;
+            }
+
+            docs.forEach(doc => {
+                const row = document.createElement("div");
+                row.className = "file-info";
+                const uploadedAt = doc.UploadedAt ? new Date(doc.UploadedAt).toLocaleString() : "";
+                row.innerHTML = `
+          <i class="fas fa-file"></i>
+          <div>
+            <div><strong>${escapeHtml(doc.DocumentName || "document")}</strong></div>
+            <div class="muted">${uploadedAt}</div>
+          </div>
+          <div class="file-actions">
+            <button type="button" title="Preview" onclick="previewDocument('${doc.FilePath}', '${escapeHtml(doc.DocumentName || "document")}')">
+              <i class="fa-solid fa-eye"></i> Preview
+            </button>
+            <button type="button" class="danger" title="Delete" onclick="deleteDocument('${doc.DocumentId}')">
+              <i class="fa-solid fa-trash"></i> Delete
+            </button>
+          </div>
+        `;
+                container.appendChild(row);
+            });
+        }
+
+        async function deleteDocument(docId) {
+            if (!confirm("Delete this document?")) return;
+            try {
+                await delJson(`${API_DOCS}/${encodeURIComponent(docId)}`);
+                await loadDocuments();
+            } catch (err) {
+                alert("Delete failed: " + (err?.message || err));
+            }
+        }
+
+        // ===== Preview helpers =====
+        function isImagePath(p) { return /\.(png|jpe?g|gif|webp|bmp|svg)$/i.test(p || ""); }
+        function isPdfPath(p) { return /\.pdf$/i.test(p || ""); }
+
+        function previewDocument(filePath, name) {
+            if (!filePath) return;
+            const modal = document.getElementById('previewModal');
+            const body = document.getElementById('previewBody');
+            const title = document.getElementById('previewTitle');
+            if (!modal || !body || !title) return;
+
+            // Make absolute against configured base host
+            const abs = filePath.startsWith('http') ? filePath : new URL(filePath, _BASE + '/').toString();
+
+            title.textContent = name || 'Preview';
+            if (isImagePath(abs)) {
+                body.innerHTML = `<img src="${abs}" alt="${name || 'document'}">`;
+            } else if (isPdfPath(abs)) {
+                body.innerHTML = `<iframe src="${abs}"></iframe>`;
+            } else {
+                body.innerHTML = `<iframe src="${abs}"></iframe>`;
+            }
+            modal.classList.add('open');
+        }
+        function closePreview() {
+            const modal = document.getElementById('previewModal');
+            const body = document.getElementById('previewBody');
+            if (modal) modal.classList.remove('open');
+            if (body) body.innerHTML = '';
+        }
+
+        // small helper to prevent HTML injection via names
+        function escapeHtml(str) {
+            return String(str).replace(/[&<>"']/g, s => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[s]));
+        }
+
+        // =========================
+        // Load staff details on page load
+        // =========================
+        window.addEventListener("DOMContentLoaded", async () => {
+            const staffData = localStorage.getItem("staff");
+            if (staffData) {
+                const staff = JSON.parse(staffData);
+                const setVal = (id, v) => { const el = document.getElementById(id); if (el) el.value = v || ""; };
+
+                setVal("firstName", staff.fullName);
+                setVal("email", staff.email);
+                setVal("phone", staff.phone);
+                setVal("jobTitle", staff.jobTitle);
+                const statusEl = document.getElementById("staffStatus"); if (statusEl) statusEl.value = staff.status || "Available";
+
+                if (staff.profilePictureUrl) {
+                    const profilePicture = document.querySelector(".profile-picture");
+                    if (profilePicture) profilePicture.innerHTML = `<img src="${staff.profilePictureUrl}" alt="Profile Picture">`;
+                }
+            }
+
+            await loadDocuments(); // fetch existing docs
+        });
+
+        // =========================
+        // Save profile (existing flow)
+        // =========================
+        document.getElementById("staffProfileForm")?.addEventListener("submit", async function (e) {
+            e.preventDefault();
+
+            const valid = validateName() && validateEmail() && validatePhone();
+            if (!valid) return;
+
+            const staffId = localStorage.getItem("staffId");
+            if (!staffId) { alert("Missing staffId."); return; }
+
+            // 1) Upload image if chosen
+            let profileUrl = null;
+            if (uploadedImage) {
+                const fd = new FormData();
+                fd.append("file", uploadedImage);
+                try {
+                    const result = await sendForm(`${API_DOCS}/upload/profile-picture/${encodeURIComponent(staffId)}`, fd, "POST");
+                    profileUrl = result?.url || result?.Url || null; // accept either case from API
+                } catch (err) {
+                    alert("Image upload failed: " + (err?.message || err));
+                    return;
+                }
+            }
+
+            // 2) Prepare data
+            const existing = JSON.parse(localStorage.getItem("staff") || "{}");
+            const data = {
+                FullName: document.getElementById("firstName").value.trim(),
+                Email: document.getElementById("email").value.trim(),
+                PhoneNumber: document.getElementById("phone").value.trim(),
+                Specializations: document.getElementById("jobTitle").value.trim(),
+                Status: (document.getElementById("staffStatus")?.value) || "Available",
+                ProfilePictureUrl: profileUrl || existing.profilePictureUrl || "",
+                IsActive: true
+            };
+
+            // 3) Update API
+            try {
+                await sendJson(`${API_DOCS}/${encodeURIComponent(staffId)}`, "PUT", data);
+                alert("Profile updated successfully!");
+
+                const updatedStaff = {
+                    staffId,
+                    fullName: data.FullName,
+                    email: data.Email,
+                    phone: data.PhoneNumber,
+                    jobTitle: data.Specializations,
+                    status: data.Status,
+                    profilePictureUrl: data.ProfilePictureUrl || ""
+                };
+                localStorage.setItem("staff", JSON.stringify(updatedStaff));
+                window.location.href = "Staff_dash.html";
+            } catch (err) {
+                alert("Update failed: " + (err?.message || err));
+            }
+        });
+    </script>
+
+
+
+</body>
+</html>

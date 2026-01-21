@@ -1,0 +1,11 @@
+﻿Expression for report Generation
+="Generated On : " & Format(Globals!ExecutionTime, "dd MMM yyyy, h:mmtt")
+
+Expression for Page Number
+="Page " & Globals!PageNumber & " of " & Globals!TotalPages
+
+Expression for Date
+=Format(Fields!StartDate.Value, "dd MMM yyyy")
+
+Expression for Currency
+="₹ " & Format(Fields!PaymentAmount.Value, "N2")

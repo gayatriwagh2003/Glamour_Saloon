@@ -1,0 +1,358 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    background-color: #f5f5f5;
+    color: #333;
+    overflow-x: hidden;
+}
+
+/* Header */
+
+.header {
+    background: linear-gradient(135deg, #f3f4f5 0%, #adc9e5 100%);
+    color: rgb(18, 1, 1);
+    padding: 0 20px;
+    height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+}
+
+.header-left, .header-center, .header-right {
+    display: flex;
+    align-items: center;
+}
+
+.menu-toggle {
+    background: none;
+    border: none;
+    font-size: 20px;
+    margin-right: 20px; /* Increased space between menu and logo */
+    cursor: pointer;
+    color: rgb(12, 1, 1);
+}
+
+.logo-text {
+    font-size: 20px;
+    font-weight: bold;
+    color: rgb(12, 1, 1);
+}
+
+.header-center select {
+    padding: 8px 12px; /* Increased padding */
+    border-radius: 6px;
+    border: 1px solid #60a5fa;
+    background-color: #f4f6f7;
+    font-size: 16px; /* Increased from 14px */
+    color: rgb(12, 12, 12);
+}
+
+.header-right {
+    gap: 12px;
+    color: #1f2937;
+    font-weight: 500;
+    font-size: 16px; /* Increased from 14px */
+}
+
+    .header-right i {
+        font-size: 16px; /* Increased from 14px */
+        color: #6b7280;
+    }
+
+.phone-info {
+    display: flex;
+    align-items: center;
+    gap: 8px; /* Increased gap */
+    font-size: 16px; /* Explicit font size */
+}
+
+.user-menu {
+    position: relative;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.dropdown-toggle {
+    position: relative;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+}
+
+    .dropdown-toggle i {
+        padding: 5px;
+    }
+
+.dropdown {
+    position: absolute;
+    top: 120%;
+    right: 0;
+    background-color: white;
+    border: 1px solid #ccc;
+    min-width: 100px;
+    display: none;
+    flex-direction: column;
+    z-index: 1000;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    border-radius: 5px;
+}
+
+    .dropdown.show {
+        display: flex;
+    }
+
+
+/* Demo content */
+.content {
+    padding: 20px;
+    height: 500px;
+    background-color: #f9f9f9;
+}
+
+/*** Sidebar ***/
+.sidebar {
+    position: fixed;
+    left: 0;
+    top: 70px;
+    width: 220px;
+    height: calc(100vh - 70px);
+    background: white;
+    border-right: 1px solid #e2e8f0;
+    padding-top: 20px;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 999;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+    .sidebar.collapsed {
+        width: 60px;
+    }
+
+.nav-menu {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.nav-item {
+    margin: 0;
+    position: relative;
+}
+
+.nav-link {
+    display: flex;
+    align-items: center;
+    padding: 15px 20px;
+    color: #64748b;
+    text-decoration: none;
+    transition: all 0.4s ease;
+    border-left: 3px solid transparent;
+    position: relative;
+    overflow: hidden;
+}
+
+.sidebar.collapsed .nav-link {
+    padding: 15px 18px;
+    justify-content: center;
+}
+
+.nav-link:hover {
+    background-color: #f1f5f9;
+    color: #334155;
+}
+
+.nav-link.active {
+    background-color: #dbeafe;
+    color: #2563eb;
+    border-left-color: #2563eb;
+    font-weight: 500;
+}
+
+.nav-icon {
+    width: 22px;
+    height: 22px;
+    min-width: 22px;
+    margin-right: 15px;
+    stroke-width: 2;
+    transition: all 0.4s ease;
+}
+
+.sidebar.collapsed .nav-icon {
+    margin-right: 0;
+}
+
+.nav-text {
+    font-size: 16px;
+    font-weight: 500;
+    white-space: nowrap;
+    transition: all 0.4s ease;
+    transform: translateX(0);
+}
+
+.sidebar.collapsed .nav-text {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateX(-10px);
+    width: 0;
+    margin-left: 0;
+}
+
+/* Custom colors for each icon */
+.nav-link[data-page="calendar"] .nav-icon {
+    color: #3b82f6;
+}
+
+.nav-link[data-page="clients"] .nav-icon {
+    color: #10b981;
+}
+
+.nav-link[data-page="inventory"] .nav-icon {
+    color: #34a5ec;
+}
+
+.nav-link[data-page="staff"] .nav-icon {
+    color: #4a2197;
+}
+
+.nav-link[data-page="Marketing"] .nav-icon {
+    color: #92269c;
+}
+
+.nav-link[data-page="invoice"] .nav-icon {
+    color: #059669;
+}
+
+.nav-link[data-page="reports"] .nav-icon {
+    color: #e99433;
+}
+
+.nav-link[data-page="services"] .nav-icon {
+    color: #10b981;
+}
+
+.nav-link[data-page="Transaction"] .nav-icon {
+    color: #4b7dce;
+}
+
+.nav-link[data-page="user"] .nav-icon {
+    color: #ca1b99;
+}
+
+.nav-link[data-page="Attendence"] .nav-icon {
+    color: #a12b84;
+}
+
+/* Tooltip for collapsed sidebar */
+.nav-item::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    left: 65px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: #1f2937;
+    color: white;
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    white-space: nowrap;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.2s ease;
+    z-index: 1001;
+    pointer-events: none;
+}
+
+.nav-item::before {
+    content: '';
+    position: absolute;
+    left: 60px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: 5px solid transparent;
+    border-right-color: #1f2937;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.2s ease;
+    z-index: 1001;
+}
+
+.sidebar.collapsed .nav-item:hover::after,
+.sidebar.collapsed .nav-item:hover::before {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Main Content */
+.main-content {
+    margin-left: 220px;
+    margin-top: 70px;
+    transition: margin-left 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    min-height: calc(100vh - 70px);
+}
+
+.sidebar.collapsed + .main-content {
+    margin-left: 60px;
+}
+
+.page-section {
+    display: none;
+    width: 100%;
+    height: calc(100vh - 70px);
+}
+
+    .page-section.active {
+        display: block;
+    }
+
+    .page-section iframe {
+        width: 100%;
+        height: 100%;
+        border: none;
+    }
+
+    .page-section h2 {
+        padding: 20px;
+        color: #1e293b;
+        font-size: 28px;
+        font-weight: 600;
+    }
+
+    .page-section p {
+        padding: 0 20px;
+        color: #64748b;
+        line-height: 1.6;
+    }
+
+/* Responsive */
+@media (max-width: 768px) {
+    .sidebar {
+        transform: translateX(-100%);
+    }
+
+        .sidebar.show {
+            transform: translateX(0);
+        }
+
+    .main-content {
+        margin-left: 0;
+    }
+
+    .sidebar.collapsed + .main-content {
+        margin-left: 0;
+    }
+}

@@ -1,0 +1,352 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Salon Invoice System</title>
+    <link href="../../../Asset/adminCSS/invoice.css" rel="stylesheet" />
+    <link href="../../../Asset/adminCSS/billing.css" rel="stylesheet" />
+
+    <style>
+        /* Lightweight card styling for the read-only appointment summary */
+        #apptSummary {
+            display: none;
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 14px;
+            background: #fff;
+        }
+
+            #apptSummary h3 {
+                margin: 0 0 8px;
+                color: #142a4d;
+            }
+
+            #apptSummary .row {
+                margin: 4px 0;
+            }
+
+            #apptSummary .list div {
+                margin: 2px 0;
+            }
+    </style>
+</head>
+<body>
+    <div id="mainPage" class="page active">
+        <div class="header">
+            <h1>SALON INVOICE</h1>
+            <div class="header-buttons">
+                <button class="btn btn-secondary" onclick="showPreviousInvoices()">Previous Invoices</button>
+                <button class="btn btn-primary" onclick="createNewInvoice()">Create New</button>
+                <button class="btn btn-secondary" onclick="saveInvoice()">Save</button>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="invoice-layout">
+                <div class="section">
+                    <h2>Client Information</h2>
+
+                    <div class="form-group">
+                        <label>Client Phone</label>
+                        <input type="tel" id="clientPhone" placeholder="Enter phone number" oninput="updateClientDisplay()">
+                    </div>
+                    <div class="form-group">
+                        <label>Client Name</label>
+                        <input type="text" id="clientName" placeholder="Enter client name" oninput="updateClientDisplay()">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Quick Add Services</label>
+                        <select id="servicesDropdown" class="services-dropdown" onchange="addServiceFromDropdown()">
+                            <option value="">Select a service to add...</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Add Products</label>
+                        <select id="productsDropdown" class="products-dropdown" onchange="addProductFromDropdown()">
+                            <option value="">Select a product to add...</option>
+                        </select>
+                    </div>
+
+                    <!-- Notes -->
+                    <div class="form-group">
+                        <label for="notes">Notes</label>
+                        <textarea id="notes" name="notes" class="form-control" placeholder="Enter special notes"></textarea>
+                    </div>
+                </div>
+
+                <div class="client-display">
+                    <h2>Invoice Details</h2>
+
+                    <div class="form-group">
+                        <label>Date</label>
+                        <input type="date" id="invoiceDate">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Invoice Number</label>
+                        <input type="text" id="invoiceNumber" readonly>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Assigned Staff</label>
+                        <select id="stylist">
+                            <option value="">Loading...</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Sold By</label>
+                        <select id="productsoldBy">
+                            <option value="">Loading...</option>
+                        </select>
+                    </div>
+
+                    <!-- Payment Method -->
+                    <!--<div class="form-group">
+                        <label for="paymentMethod">Payment Method</label>
+                        <select id="paymentMethod" required>
+                            <option value="" disabled selected>Select Payment Method</option>
+                            <option value="cash">Cash</option>
+                            <option value="card">Card</option>
+                            <option value="upi">UPI</option>
+                            <option value="wallet">Wallet</option>
+                        </select>
+                    </div>-->
+                    <!-- Read-only COMPLETED APPOINTMENT SUMMARY -->
+                    <div id="apptSummary">
+                        <h3>Completed Appointment</h3>
+                        <div class="row"><strong>Date:</strong> <span id="sumApptDate">—</span></div>
+                        <div class="row"><strong>Status:</strong> <span id="sumApptStatus">—</span></div>
+                        <div class="row"><strong>Customer:</strong> <span id="sumCust">—</span></div>
+                        <div class="row"><strong>Staff:</strong> <span id="sumStaff">—</span></div>
+
+                        <div class="row" style="margin-top:8px;">
+                            <strong>Services:</strong>
+                            <div id="sumServices" class="list" style="padding-left:10px"></div>
+                        </div>
+
+                        <div class="row" style="margin-top:8px;">
+                            <strong>Products:</strong>
+                            <div id="sumProducts" class="list" style="padding-left:10px"></div>
+                        </div>
+
+                        <!-- Optional: user-initiated import (not auto-prefill) -->
+                        <button class="btn btn-primary" style="margin-top:10px"
+                                onclick="importAppointmentToInvoice()">
+                            Import to invoice
+                        </button>
+                    </div>
+
+                    <div id="clientDisplayInfo" style="margin-top: 20px;">
+                        <h3>Client Information</h3>
+                        <div class="client-info-display">
+                            <strong>Phone:</strong>
+                            <span id="displayPhone">Not provided</span>
+                        </div>
+                        <div class="client-info-display">
+                            <strong>Name:</strong>
+                            <span id="displayName">Not provided</span>
+                        </div>
+                        <!--<div class="client-info-display">
+                            <strong>Email:</strong>
+                            <span id="displayEmail">Not provided</span>
+                        </div>-->
+
+                        <div class="services-display" id="servicesDisplay" style="display: none;">
+                            <strong style="color: #764ba2; font-size: 16px; margin-bottom: 15px; display: block;">Selected Services:</strong>
+                            <div class="services-list" id="servicesListDisplay"></div>
+                            <div class="services-total" id="servicesTotalDisplay">Total: ₹0</div>
+                        </div>
+
+                        <div class="products-display" id="productsDisplay" style="display: none;">
+                            <strong style="color: #764ba2; font-size: 16px; margin-bottom: 15px; display: block;">Selected Products:</strong>
+                            <div class="products-list" id="productsListDisplay"></div>
+                            <div class="products-total" id="productsTotalDisplay">Total: ₹0</div>
+                        </div>
+                    </div>
+
+                </div><!-- /.client-display -->
+            </div><!-- /.invoice-layout -->
+        </div><!-- /.main-content -->
+    </div><!-- /#mainPage -->
+
+    <div id="previousInvoicesPage" class="page">
+        <div class="header">
+            <h1>Previous Invoices</h1>
+            <div class="header-buttons">
+                <button class="btn btn-secondary" onclick="showMainPage()">← Back to Main</button>
+                <button class="btn btn-primary" onclick="exportInvoices()">Export</button>
+            </div>
+        </div>
+        <div class="main-content">
+            <h2 style="color: #6d9fe5; margin-bottom: 20px;">Invoice History</h2>
+            <table class="invoice-table">
+                <thead>
+                    <tr>
+                        <th>Invoice Number</th>
+                        <th>Date</th>
+                        <th>Client Name</th>
+                        <th>Services</th>
+                        <th>Amount</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="invoiceTableBody">
+                    <tr>
+                        <td colspan="7" style="text-align: center; padding: 20px;">Loading invoices...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Add this to your existing HTML after the previousInvoicesPage div -->
+
+    <div id="paymentPage" class="page">
+        <div class="header">
+            <h1>PAYMENT</h1>
+            <div class="header-buttons">
+                <button class="btn btn-secondary" onclick="showMainPage()">← Back to Invoice</button>
+                <button class="btn btn-primary" onclick="processPayment()" id="processPaymentBtn" disabled>Process Payment</button>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="payment-layout">
+                <div class="payment-summary">
+                    <h2>Payment Summary</h2>
+                    <div class="summary-item">
+                        <span>Invoice Number:</span>
+                        <span id="paymentInvoiceNumber">-</span>
+                    </div>
+                    <div class="summary-item">
+                        <span>Client Name:</span>
+                        <span id="paymentClientName">-</span>
+                    </div>
+                    <div class="summary-item">
+                        <span>Services Total:</span>
+                        <span id="paymentServicesTotal">₹0</span>
+                    </div>
+                    <div class="summary-item">
+                        <span>Products Total:</span>
+                        <span id="paymentProductsTotal">₹0</span>
+                    </div>
+                    <div class="summary-item total-amount">
+                        <span>Total Amount:</span>
+                        <span id="paymentTotalAmount">₹0</span>
+                    </div>
+                </div>
+
+                <div class="payment-methods">
+                    <h2>Select Payment Method</h2>
+                    <div class="payment-options">
+                        <div class="payment-option" onclick="selectPaymentMethod('cash')">
+                            <div class="payment-icon">💵</div>
+                            <span>Cash</span>
+                        </div>
+                        <!--<div class="payment-option" onclick="selectPaymentMethod('wallet')">
+                            <div class="payment-icon">📱</div>
+                            <span>Wallet</span>
+                        </div>
+                        <div class="payment-option" onclick="selectPaymentMethod('card')">
+                            <div class="payment-icon">💳</div>
+                            <span>Card</span>
+                        </div>-->
+                        <div class="payment-option" onclick="selectPaymentMethod('upi')">
+                            <div class="payment-icon">🏦</div>
+                            <span>UPI</span>
+                        </div>
+                    </div>
+
+                    <div id="paymentAmountSection" class="payment-amount-section" style="display: none;">
+                        <h3 id="selectedMethodTitle">Enter Amount</h3>
+                        <div class="amount-input-group">
+                            <label for="paymentAmount">Amount (₹)</label>
+                            <input type="number" id="paymentAmount" placeholder="Enter amount" min="0" step="0.01" oninput="validatePaymentAmount()">
+                        </div>
+                        <div id="paymentMethodDetails" class="payment-details">
+                            <!-- Dynamic content based on payment method -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add this after your existing pages or sections -->
+    <div id="billingPage" class="page">
+        <div class="confirmation-container">
+            <div class="header">
+                <h1 class="confirmation-title"><b>Pratik&Harish Salon</b></h1>
+            </div>
+            <div class="top-header">
+                <div class="date-display" id="invoiceDateDisplay">📅 [Dynamic Date]</div>
+                <div class="invoice-number" id="invoiceNumberDisplay">Invoice Number:[Dynamic Number]</div>
+            </div>
+
+            <!-- Customer Details -->
+            <div class="customer-details">
+                <div class="detail-row">
+                    <span class="detail-label">Customer Name:</span>
+                    <span class="detail-value" id="customerName">[Dynamic Customer Name]</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Phone Number:</span>
+                    <span class="detail-value" id="customerPhone">[Dynamic Phone]</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Payment Method:</span>
+                    <span class="detail-value" id="paymentMethod">[Dynamic Payment Method]</span>
+                </div>
+            </div>
+
+            <!-- Services Provided -->
+            <div class="services-section">
+                <h3 class="section-title">Services Provided</h3>
+                <div id="servicesList"></div>
+            </div>
+
+            <!-- Products Purchased -->
+            <div class="products-section">
+                <h3 class="section-title">Products Purchased</h3>
+                <div id="productsList"></div>
+            </div>
+
+            <!-- Total Amount -->
+            <div class="total-section">
+                <div class="total-row">
+                    <span>Services Subtotal:</span>
+                    <span id="servicesSubtotal">₹0.00</span>
+                </div>
+                <div class="total-row">
+                    <span>Products Subtotal:</span>
+                    <span id="productsSubtotal">₹0.00</span>
+                </div>
+                <div class="total-row">
+                    <span>Total Amount:</span>
+                    <span id="totalAmount">₹0.00</span>
+                </div>
+            </div>
+            <!-- Export Button -->
+            <div class="export-button-container">
+                <button id="exportPdfBtn" class="export-btn" onclick="exportBillingToPDF()">📄 Download PDF</button>
+            </div>
+            <!-- Footer -->
+            <div class="footer">
+                <div class="thank-you">Thank you for choosing us!</div>
+                <p>We hope you love your new look! Please visit us again soon.</p>
+                <p>📍 <b>Pratik&Harish</b>, Near Rucha Hotel Pimpalgaon, Tal.Niphad, Dist Nashik</p>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="../../../Asset/JS/invoice.js"></script>
+    <script src="../../config.js"></script>
+</body>
+</html>

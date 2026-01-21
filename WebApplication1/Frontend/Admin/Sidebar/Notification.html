@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Salon Notifications</title>
+    <link href="../../../Asset/adminCSS/Notification.css" rel="stylesheet" />
+    
+</head>
+<body>
+    <div class="notification-container">
+        <div class="header">
+            <h1>✨ Salon Notifications</h1>
+            <p>Stay updated with your beauty appointments and offers</p>
+        </div>
+
+        <div id="birthday-section" class="section" style="display: none;">
+            <div class="section-header">
+                <span class="section-icon">🎂</span>
+                <span>Birthday Notifications</span>
+            </div>
+            <div id="birthday-container"></div>
+        </div>
+
+        <div id="anniversary-section" class="section" style="display: none;">
+            <div class="section-header">
+                <span class="section-icon">💍</span>
+                <span>Anniversary Notifications</span>
+            </div>
+            <div id="anniversary-container"></div>
+        </div>
+
+        <div id="no-data" style="text-align:center; padding: 2rem; display: none;">
+            <p>No upcoming birthday or anniversary reminders.</p>
+        </div>
+    </div>
+
+    <!-- Modal -->
+    <div id="notificationModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Salon Notification Details</h2>
+                <button class="close" onclick="closeModal()">&times;</button>
+            </div>
+            <div id="modalAvatar" class="modal-avatar">🎉</div>
+            <div id="modalTitle" class="modal-title">Title</div>
+            <div id="modalMessage" class="modal-message">Message here...</div>
+            <div id="modalDetails" class="modal-details">Extra details...</div>
+            <div id="modalTime" class="modal-time">Time</div>
+            <div class="action-buttons" id="modalActions">
+                <!-- Buttons here -->
+            </div>
+        </div>
+    </div>
+    <script src="/Frontend/config.js"></script>
+    <script>
+        // ✅ Same base URL style as your other pages
+        const API_ROOT = `${config.base_url}/api`;
+
+        // DOM refs
+        const modal = document.getElementById("notificationModal");
+        const modalAvatar = document.getElementById("modalAvatar");
+        const modalTitle = document.getElementById("modalTitle");
+        const modalMessage = document.getElementById("modalMessage");
+        const modalDetails = document.getElementById("modalDetails");
+        const modalTime = document.getElementById("modalTime");
+        const modalActions = document.getElementById("modalActions");
+
+        const birthdaySection = document.getElementById("birthday-section");
+        const anniversarySection = document.getElementById("anniversary-section");
+        const birthdayContainer = document.getElementById("birthday-container");
+        const anniversaryContainer = document.getElementById("anniversary-container");
+        const noDataEl = document.getElementById("no-data");
+
+        // Helpers
+        const esc = s => (typeof s === 'string'
+            ? s.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' }[c]))
+            : s ?? '');
+
+        function parseCustomerFromTitle(title) {
+            if (!title) return 'N/A';
+            const parts = String(title).split(':');
+            return esc(parts.length > 1 ? parts.slice(1).join(':').trim() : 'N/A');
+        }
+
+        function fmtDateTime(ts) {
+            const d = ts ? new Date(ts) : null;
+            return d && !isNaN(d) ? d.toLocaleString() : '-';
+        }
+        function fmtDate(ts) {
+            const d = ts ? new Date(ts) : null;
+            return d && !isNaN(d) ? d.toDateString() : '-';
+        }
+
+        function showModal(notification) {
+            modalAvatar.textContent = notification.Icon ?? '🎉';
+            modalTitle.textContent = notification.Title ?? '';
+            modalMessage.textContent = notification.Description ?? '';
+
+            modalDetails.innerHTML = `
+              Customer: ${parseCustomerFromTitle(notification.Title)}<br>
+              Contact Number: ${esc(notification.ContactNumber || 'Not Available')}
+            `;
+
+            modalTime.textContent = fmtDateTime(notification.TimeStamp);
+            modalActions.innerHTML = ""; // (No action buttons for now)
+            modal.style.display = "block";
+        }
+        function closeModal() { modal.style.display = "none"; }
+        window.addEventListener("click", e => { if (e.target === modal) closeModal(); });
+
+        async function loadNotifications() {
+            // Reset containers/sections on each load
+            birthdayContainer.innerHTML = '';
+            anniversaryContainer.innerHTML = '';
+            birthdaySection.style.display = 'none';
+            anniversarySection.style.display = 'none';
+            noDataEl.style.display = 'none';
+
+            try {
+                const res = await fetch(`${API_ROOT}/admin/notification/upcoming-birthdays-anniversaries`);
+                // Backend might return { Message: "..."} when empty
+                const data = await res.json().catch(() => []);
+                const list = Array.isArray(data) ? data : [];
+
+                if (!list.length) {
+                    noDataEl.style.display = 'block';
+                    return;
+                }
+
+                let hasBirthday = false, hasAnniv = false;
+
+                list.forEach(n => {
+                    const div = document.createElement("div");
+                    div.className = "notification-item";
+                    div.innerHTML = `
+                  <div class="avatar">${esc(n.Icon || '🎉')}</div>
+                  <div class="notification-content">
+                    <div class="notification-title">${esc(n.Title || '')}</div>
+                    <div class="notification-subtitle">${esc(n.Description || '')}</div>
+                  </div>
+                  <div class="notification-status">
+                    <div class="time-stamp">${fmtDate(n.TimeStamp)}</div>
+                    <div class="notification-badge unread"></div>
+                  </div>
+                `;
+                    div.addEventListener("click", () => showModal(n));
+
+                    const cat = String(n.Category || '');
+                    if (cat.includes("Birthday")) {
+                        birthdayContainer.appendChild(div);
+                        hasBirthday = true;
+                    } else if (cat.includes("Anniversary")) {
+                        anniversaryContainer.appendChild(div);
+                        hasAnniv = true;
+                    }
+                });
+
+                if (hasBirthday) birthdaySection.style.display = 'block';
+                if (hasAnniv) anniversarySection.style.display = 'block';
+                if (!hasBirthday && !hasAnniv) noDataEl.style.display = 'block';
+
+            } catch (err) {
+                console.error("Notifications API error:", err);
+                noDataEl.style.display = 'block';
+            }
+        }
+
+        document.addEventListener("DOMContentLoaded", loadNotifications);
+    </script>
+
+</body>
+</html>

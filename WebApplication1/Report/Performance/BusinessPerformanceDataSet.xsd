@@ -1,0 +1,72 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="BusinessPerformanceDataSet" targetNamespace="http://tempuri.org/BusinessPerformanceDataSet.xsd" xmlns:mstns="http://tempuri.org/BusinessPerformanceDataSet.xsd" xmlns="http://tempuri.org/BusinessPerformanceDataSet.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop" attributeFormDefault="qualified" elementFormDefault="qualified">
+  <xs:annotation>
+    <xs:appinfo source="urn:schemas-microsoft-com:xml-msdatasource">
+      <DataSource DefaultConnectionIndex="0" FunctionsComponentName="QueriesTableAdapter" Modifier="AutoLayout, AnsiClass, Class, Public" SchemaSerializationMode="IncludeSchema" xmlns="urn:schemas-microsoft-com:xml-msdatasource">
+        <Connections>
+          <Connection AppSettingsObjectName="Web.config" AppSettingsPropertyName="GlamoraaConnectionString" ConnectionStringObject="" IsAppSettingsProperty="true" Modifier="Assembly" Name="GlamoraaConnectionString (Web.config)" ParameterPrefix="@" PropertyReference="AppConfig.System.Configuration.ConfigurationManager.0.ConnectionStrings.GlamoraaConnectionString.ConnectionString" Provider="System.Data.SqlClient" />
+        </Connections>
+        <Tables>
+          <TableAdapter BaseClass="System.ComponentModel.Component" DataAccessorModifier="AutoLayout, AnsiClass, Class, Public" DataAccessorName="vw_BusinessPerformanceTableAdapter" GeneratorDataComponentClassName="vw_BusinessPerformanceTableAdapter" Name="vw_BusinessPerformance" UserDataComponentName="vw_BusinessPerformanceTableAdapter">
+            <MainSource>
+              <DbSource ConnectionRef="GlamoraaConnectionString (Web.config)" DbObjectName="Glamoraa.dbo.vw_BusinessPerformance" DbObjectType="View" FillMethodModifier="Public" FillMethodName="Fill" GenerateMethods="Both" GenerateShortCommands="false" GeneratorGetMethodName="GetData" GeneratorSourceName="Fill" GetMethodModifier="Public" GetMethodName="GetData" QueryType="Rowset" ScalarCallRetval="System.Object, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" UseOptimisticConcurrency="false" UserGetMethodName="GetData" UserSourceName="Fill">
+                <SelectCommand>
+                  <DbCommand CommandType="Text" ModifiedByUser="true">
+                    <CommandText>Select * from vw_BusinessPerformance</CommandText>
+                    <Parameters />
+                  </DbCommand>
+                </SelectCommand>
+              </DbSource>
+            </MainSource>
+            <Mappings>
+              <Mapping SourceColumn="SalonName" DataSetColumn="SalonName" />
+              <Mapping SourceColumn="BranchName" DataSetColumn="BranchName" />
+              <Mapping SourceColumn="TotalRevenue" DataSetColumn="TotalRevenue" />
+              <Mapping SourceColumn="TargetRevenue" DataSetColumn="TargetRevenue" />
+              <Mapping SourceColumn="RevenueVsTargetPercent" DataSetColumn="RevenueVsTargetPercent" />
+              <Mapping SourceColumn="ClientRetentionPercent" DataSetColumn="ClientRetentionPercent" />
+              <Mapping SourceColumn="NewClients" DataSetColumn="NewClients" />
+              <Mapping SourceColumn="CancelledAppointments" DataSetColumn="CancelledAppointments" />
+              <Mapping SourceColumn="NetProfit" DataSetColumn="NetProfit" />
+            </Mappings>
+            <Sources />
+          </TableAdapter>
+        </Tables>
+        <Sources />
+      </DataSource>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:element name="BusinessPerformanceDataSet" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:EnableTableAdapterManager="true" msprop:Generator_DataSetName="BusinessPerformanceDataSet" msprop:Generator_UserDSName="BusinessPerformanceDataSet">
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="vw_BusinessPerformance" msprop:Generator_TableClassName="vw_BusinessPerformanceDataTable" msprop:Generator_TableVarName="tablevw_BusinessPerformance" msprop:Generator_TablePropName="vw_BusinessPerformance" msprop:Generator_RowDeletingName="vw_BusinessPerformanceRowDeleting" msprop:Generator_RowChangingName="vw_BusinessPerformanceRowChanging" msprop:Generator_RowEvHandlerName="vw_BusinessPerformanceRowChangeEventHandler" msprop:Generator_RowDeletedName="vw_BusinessPerformanceRowDeleted" msprop:Generator_UserTableName="vw_BusinessPerformance" msprop:Generator_RowChangedName="vw_BusinessPerformanceRowChanged" msprop:Generator_RowEvArgName="vw_BusinessPerformanceRowChangeEvent" msprop:Generator_RowClassName="vw_BusinessPerformanceRow">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="SalonName" msprop:Generator_ColumnVarNameInTable="columnSalonName" msprop:Generator_ColumnPropNameInRow="SalonName" msprop:Generator_ColumnPropNameInTable="SalonNameColumn" msprop:Generator_UserColumnName="SalonName">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="150" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="BranchName" msprop:Generator_ColumnVarNameInTable="columnBranchName" msprop:Generator_ColumnPropNameInRow="BranchName" msprop:Generator_ColumnPropNameInTable="BranchNameColumn" msprop:Generator_UserColumnName="BranchName" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="150" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="TotalRevenue" msdata:ReadOnly="true" msprop:Generator_ColumnVarNameInTable="columnTotalRevenue" msprop:Generator_ColumnPropNameInRow="TotalRevenue" msprop:Generator_ColumnPropNameInTable="TotalRevenueColumn" msprop:Generator_UserColumnName="TotalRevenue" type="xs:decimal" minOccurs="0" />
+              <xs:element name="TargetRevenue" msdata:ReadOnly="true" msprop:Generator_ColumnVarNameInTable="columnTargetRevenue" msprop:Generator_ColumnPropNameInRow="TargetRevenue" msprop:Generator_ColumnPropNameInTable="TargetRevenueColumn" msprop:Generator_UserColumnName="TargetRevenue" type="xs:decimal" minOccurs="0" />
+              <xs:element name="RevenueVsTargetPercent" msdata:ReadOnly="true" msprop:Generator_ColumnVarNameInTable="columnRevenueVsTargetPercent" msprop:Generator_ColumnPropNameInRow="RevenueVsTargetPercent" msprop:Generator_ColumnPropNameInTable="RevenueVsTargetPercentColumn" msprop:Generator_UserColumnName="RevenueVsTargetPercent" type="xs:decimal" minOccurs="0" />
+              <xs:element name="ClientRetentionPercent" msdata:ReadOnly="true" msprop:Generator_ColumnVarNameInTable="columnClientRetentionPercent" msprop:Generator_ColumnPropNameInRow="ClientRetentionPercent" msprop:Generator_ColumnPropNameInTable="ClientRetentionPercentColumn" msprop:Generator_UserColumnName="ClientRetentionPercent" type="xs:double" minOccurs="0" />
+              <xs:element name="NewClients" msprop:Generator_ColumnVarNameInTable="columnNewClients" msprop:Generator_ColumnPropNameInRow="NewClients" msprop:Generator_ColumnPropNameInTable="NewClientsColumn" msprop:Generator_UserColumnName="NewClients" type="xs:int" minOccurs="0" />
+              <xs:element name="CancelledAppointments" msprop:Generator_ColumnVarNameInTable="columnCancelledAppointments" msprop:Generator_ColumnPropNameInRow="CancelledAppointments" msprop:Generator_ColumnPropNameInTable="CancelledAppointmentsColumn" msprop:Generator_UserColumnName="CancelledAppointments" type="xs:int" minOccurs="0" />
+              <xs:element name="NetProfit" msdata:ReadOnly="true" msprop:Generator_ColumnVarNameInTable="columnNetProfit" msprop:Generator_ColumnPropNameInRow="NetProfit" msprop:Generator_ColumnPropNameInTable="NetProfitColumn" msprop:Generator_UserColumnName="NetProfit" type="xs:decimal" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:choice>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

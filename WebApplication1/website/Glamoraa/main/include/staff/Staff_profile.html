@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Staff Profile Form</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="Staff_Profile.css">
+</head>
+<body>
+    <div class="form-container">
+        <div class="form-header">
+            <h1> Staff Profile</h1>
+        </div>
+
+        <form id="staffProfileForm">
+            <!-- Profile Picture Upload -->
+            <div class="profile-upload-section">
+                <div class="profile-picture-container">
+                    <div class="profile-picture" onclick="document.getElementById('profileImage').click()">
+                        <i class="fas fa-user" id="profileIcon"></i>
+                    </div>
+                    <div class="upload-overlay" onclick="document.getElementById('profileImage').click()">
+                        <i class="fas fa-camera"></i>
+                    </div>
+                    <input type="file" id="profileImage" class="file-input" accept="image/*" onchange="handleImageUpload(event)">
+                </div>
+            </div>
+
+            <div class="form-grid">
+                <!-- Personal Information -->
+                
+                    <div class="form-group">
+                        <label class="form-label">
+                            <i class="fas fa-user"></i>
+                            Full Name
+                        </label>
+                        <input type="text" class="form-input" id="firstName" placeholder="Enter name" required>
+                    </div>
+                
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">
+                            <i class="fas fa-envelope"></i>
+                            Email Address
+                        </label>
+                        <input type="email" class="form-input" id="email" placeholder="Enter email address" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">
+                            <i class="fas fa-phone"></i>
+                            Phone Number
+                        </label>
+                        <input type="tel" class="form-input" id="phone" placeholder="Enter phone number" required>
+                    </div>
+                </div>
+
+                <!-- Professional Information -->
+                <div class="form-group">
+                    <label class="form-label">
+                        <i class="fas fa-briefcase"></i>
+                        Job Title
+                    </label>
+                    <input type="text" class="form-input" id="jobTitle" placeholder="e.g., Senior Hair Stylist" required>
+                </div>
+                
+                <!--Status Dropdown-->
+                <div class="form-group">
+                    <label class="form-label">Current Status</label>
+                    <select class="form-input" id="staffStatus" onchange="updateStatus()">
+                        <option value="Available">Available</option>
+                        <option value="Busy">Busy</option>
+                        <option value="Break">On Break</option>
+                        <option value="Offline">Offline</option>
+                    </select>
+                </div>
+
+                <!-- Document Upload -->
+                <div class="form-group">
+                    <label class="form-label">
+                        <i class="fas fa-file-upload"></i>
+                        Upload Documents (License, Certificates)
+                    </label>
+                    <input type="file" class="form-input" id="documents" multiple accept=".pdf,.jpg,.jpeg,.png,.doc,.docx" onchange="handleDocumentUpload(event)" style="padding: 10px;">
+                    <div id="documentPreview" class="file-preview">
+                        <div class="file-info">
+                            <i class="fas fa-file"></i>
+                            <span id="fileName"></span>
+                            <button type="button" class="remove-file" onclick="removeDocument()">Remove</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Form Actions -->
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">
+                    Save Profile
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        // Handle profile image upload
+        function handleImageUpload(event) {
+            const file = event.target.files[0];
+            if (file) {
+                // Check file size (5MB limit)
+                if (file.size > 5 * 1024 * 1024) {
+                    alert('File size must be less than 5MB');
+                    return;
+                }
+
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const profilePicture = document.querySelector('.profile-picture');
+                    profilePicture.innerHTML = `<img src="${e.target.result}" alt="Profile Picture">`;
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        // Handle document upload
+        function handleDocumentUpload(event) {
+            const files = event.target.files;
+            if (files.length > 0) {
+                const preview = document.getElementById('documentPreview');
+                const fileName = document.getElementById('fileName');
+                
+                if (files.length === 1) {
+                    fileName.textContent = files[0].name;
+                } else {
+                    fileName.textContent = `${files.length} files selected`;
+                }
+                
+                preview.classList.add('show');
+            }
+        }
+
+        // Remove document
+        function removeDocument() {
+            document.getElementById('documents').value = '';
+            document.getElementById('documentPreview').classList.remove('show');
+        }
+
+        // Reset form
+        function resetForm() {
+            if (confirm('Are you sure you want to reset the form? All data will be lost.')) {
+                document.getElementById('staffProfileForm').reset();
+                document.querySelector('.profile-picture').innerHTML = '<i class="fas fa-user"></i>';
+                document.getElementById('documentPreview').classList.remove('show');
+            }
+        }
+
+        // Handle form submission
+        document.getElementById('staffProfileForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Collect form data
+            const formData = {
+                firstName: document.getElementById('firstName').value,
+                lastName: document.getElementById('lastName').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value,
+                jobTitle: document.getElementById('jobTitle').value,
+                experience: document.getElementById('experience').value,
+                hourlyRate: document.getElementById('hourlyRate').value,
+                status: document.querySelector('input[name="status"]:checked').value,
+                bio: document.getElementById('bio').value,
+                specialties: Array.from(document.querySelectorAll('.specialty-checkbox:checked')).map(cb => cb.value)
+            };
+            
+            // Simulate form submission
+            alert('Profile saved successfully!\n\nData collected:\n' + JSON.stringify(formData, null, 2));
+        });
+
+        // Add smooth animations to form inputs
+        document.querySelectorAll('.form-input').forEach(input => {
+            input.addEventListener('focus', function() {
+                this.style.transform = 'translateY(-2px)';
+            });
+            
+            input.addEventListener('blur', function() {
+                this.style.transform = 'translateY(0)';
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Glamora Admin Login</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/Asset/Customerstyle.css?v=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+</head>
+<body>
+    <div class="login-container">
+        <h2>Admin Login</h2>
+        <form id="loginForm">
+            <div class="form-group">
+                <label for="username">Email or Username</label>
+                <input type="text" id="username" name="username" placeholder="Enter your username or email" required />
+            </div>
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" name="password" id="password" placeholder="Enter your password" required />
+            </div>
+            <div class="show-password">
+                <input type="checkbox" onclick="togglePassword()" /> Show Password
+                &nbsp;&nbsp;&nbsp;&nbsp;
+                <a href="forgot_password.html" style="margin: 10px 0; text-align: right; color: #0077B6; text-decoration: none; font-size: 13px; font-weight: 400;">
+                    Forgot Password?
+                </a>
+            </div>
+            <button type="submit" class="btn-login">Login</button>
+        </form>
+
+        <!--<div class="footer-text">
+            New user?
+            <a href="owner_registration.html" style="color:#0077B6; text-decoration:none; font-weight:500;">
+                Register
+            </a>
+        </div>-->
+
+        <div class="footer-text">
+            © 2025 Glamoraa Salon ERP | All rights reserved
+        </div>
+    </div>
+
+    <script src="../config.js"></script>
+    <script>
+        // Toggle password visibility
+        function togglePassword() {
+            const password = document.getElementById("password");
+            password.type = password.type === "password" ? "text" : "password";
+        }
+
+        // Regular Expressions for validation
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        const passwordRegex =
+            /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/;
+
+        // Form submission handler
+        document.getElementById("loginForm").addEventListener("submit", async function (e) {
+            e.preventDefault();
+
+            // Get input values
+            const username = document.querySelector('input[name="username"]').value.trim();
+            const password = document.querySelector('input[name="password"]').value.trim();
+
+            // Validate inputs
+            if (!username || !password) {
+                alert("Please enter both email/username and password.");
+                return;
+            }
+            if (username.includes("@") && !emailRegex.test(username)) {
+                alert("Please enter a valid email address.");
+                return;
+            }
+            if (!passwordRegex.test(password)) {
+                alert("Password must be at least 8 characters long, include uppercase, lowercase, number, and special character.");
+                return;
+            }
+
+            // Prepare the login data
+            const data = { Username: username, Password: password };
+            const loginUrl = `${config.base_url}/api/login/admin`; // Admin login URL
+
+            try {
+                // Send login request
+                const res = await fetch(loginUrl, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(data),
+                });
+
+                // Parse response
+                const raw = await res.text();
+                let result = {};
+                try { result = JSON.parse(raw); } catch (_) { }
+
+                // Check response status
+                if (res.status === 200) {
+                    alert("Login successful!");
+
+                    // Store tokens and user details in localStorage
+                    //if (result.Token) localStorage.setItem("token", result.Token);
+                    //if (result.Role) localStorage.setItem("role", result.Role);
+                    //if (result.Name) localStorage.setItem("name", result.Name);
+
+                    // Redirect to the admin dashboard
+                    window.location.href = "Sidebar/index.html";
+                } else {
+                    const message = (result && result.message) ? result.message : raw || "Unexpected error";
+                    alert("Login failed: " + message);
+                }
+            } catch (err) {
+                // Handle network errors
+                alert("Network error: " + err.message);
+            }
+        });
+    </script>
+
+</body>
+</html>

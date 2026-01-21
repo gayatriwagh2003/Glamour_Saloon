@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="68f439902b2641e6aac0ef960be4d12f" Name="Diagram1" ZoomLevel="67">
+        <EntityTypeShape EntityType="GlamoraaModel.ActivityLog" Width="1.5" PointX="5.25" PointY="62.75" />
+        <EntityTypeShape EntityType="GlamoraaModel.Appointment" Width="1.5" PointX="20.25" PointY="43.375" />
+        <EntityTypeShape EntityType="GlamoraaModel.AppointmentServiceProduct" Width="1.5" PointX="12" PointY="54.125" />
+        <EntityTypeShape EntityType="GlamoraaModel.AppointmentService" Width="1.5" PointX="25.5" PointY="51.625" />
+        <EntityTypeShape EntityType="GlamoraaModel.Branch" Width="1.5" PointX="9.75" PointY="40.25" />
+        <EntityTypeShape EntityType="GlamoraaModel.Coupon" Width="1.5" PointX="9.75" PointY="50.5" />
+        <EntityTypeShape EntityType="GlamoraaModel.CouponUsage" Width="1.5" PointX="17.25" PointY="49.875" />
+        <EntityTypeShape EntityType="GlamoraaModel.DailyCashLog" Width="1.5" PointX="15" PointY="39.25" />
+        <EntityTypeShape EntityType="GlamoraaModel.Feedback" Width="1.5" PointX="25.5" PointY="44.375" />
+        <EntityTypeShape EntityType="GlamoraaModel.InvoiceProduct" Width="1.5" PointX="14.25" PointY="53.75" />
+        <EntityTypeShape EntityType="GlamoraaModel.Invoice" Width="1.5" PointX="12" PointY="43" />
+        <EntityTypeShape EntityType="GlamoraaModel.InvoiceService" Width="1.5" PointX="14.25" PointY="49.375" />
+        <EntityTypeShape EntityType="GlamoraaModel.Membership" Width="1.5" PointX="12.75" PointY="64.75" />
+        <EntityTypeShape EntityType="GlamoraaModel.Payment" Width="1.5" PointX="22.5" PointY="44" />
+        <EntityTypeShape EntityType="GlamoraaModel.PlatformCustomer" Width="1.5" PointX="12.75" PointY="30.5" />
+        <EntityTypeShape EntityType="GlamoraaModel.Product" Width="1.5" PointX="9.75" PointY="54.75" />
+        <EntityTypeShape EntityType="GlamoraaModel.ProductStock" Width="1.5" PointX="12" PointY="56.875" />
+        <EntityTypeShape EntityType="GlamoraaModel.Role" Width="1.5" PointX="0.75" PointY="43.5" />
+        <EntityTypeShape EntityType="GlamoraaModel.SalonCustomer" Width="1.5" PointX="15" PointY="43.125" />
+        <EntityTypeShape EntityType="GlamoraaModel.SalonOwner" Width="1.5" PointX="5.25" PointY="46" />
+        <EntityTypeShape EntityType="GlamoraaModel.Salon" Width="1.5" PointX="7.5" PointY="46.875" />
+        <EntityTypeShape EntityType="GlamoraaModel.ServiceProduct" Width="1.5" PointX="15" PointY="58" />
+        <EntityTypeShape EntityType="GlamoraaModel.Service" Width="1.5" PointX="9.75" PointY="60.625" />
+        <EntityTypeShape EntityType="GlamoraaModel.Staff" Width="1.5" PointX="18" PointY="42.75" />
+        <EntityTypeShape EntityType="GlamoraaModel.StaffAttendance" Width="1.5" PointX="20.25" PointY="39.375" />
+        <EntityTypeShape EntityType="GlamoraaModel.StaffAvailabilityOverride" Width="1.5" PointX="20.25" PointY="57.5" />
+        <EntityTypeShape EntityType="GlamoraaModel.StaffBreak" Width="1.5" PointX="22.5" PointY="39.75" />
+        <EntityTypeShape EntityType="GlamoraaModel.StaffDocument" Width="1.5" PointX="20.25" PointY="54.625" />
+        <EntityTypeShape EntityType="GlamoraaModel.StaffSalary" Width="1.5" PointX="12" PointY="37.5" />
+        <EntityTypeShape EntityType="GlamoraaModel.StaffService" Width="1.5" PointX="23.25" PointY="55.25" />
+        <EntityTypeShape EntityType="GlamoraaModel.StaffSubService" Width="1.5" PointX="23.25" PointY="52.25" />
+        <EntityTypeShape EntityType="GlamoraaModel.StaffWorkingHour" Width="1.5" PointX="20.25" PointY="49.875" />
+        <EntityTypeShape EntityType="GlamoraaModel.SubServiceProduct" Width="1.5" PointX="14.25" PointY="61.25" />
+        <EntityTypeShape EntityType="GlamoraaModel.SubService" Width="1.5" PointX="12" PointY="60.625" />
+        <EntityTypeShape EntityType="GlamoraaModel.User" Width="1.5" PointX="3" PointY="42.25" />
+        <EntityTypeShape EntityType="GlamoraaModel.vw_AppointmentCancellation" Width="1.5" PointX="0.75" PointY="0.75" />
+        <EntityTypeShape EntityType="GlamoraaModel.vw_AppointmentList" Width="1.5" PointX="2.75" PointY="0.75" />
+        <EntityTypeShape EntityType="GlamoraaModel.vw_BusinessPerformance" Width="1.5" PointX="4.75" PointY="0.75" />
+        <EntityTypeShape EntityType="GlamoraaModel.vw_ClientList" Width="1.5" PointX="0.75" PointY="4.75" />
+        <EntityTypeShape EntityType="GlamoraaModel.vw_ClientSummary" Width="1.5" PointX="2.75" PointY="4.75" />
+        <EntityTypeShape EntityType="GlamoraaModel.vw_CouponUsageReport" Width="1.5" PointX="4.75" PointY="4.75" />
+        <EntityTypeShape EntityType="GlamoraaModel.vw_DailySales" Width="1.5" PointX="6.75" PointY="0.75" />
+        <EntityTypeShape EntityType="GlamoraaModel.vw_IncentiveActivities" Width="1.5" PointX="6.75" PointY="4.75" />
+        <EntityTypeShape EntityType="GlamoraaModel.vw_InventoryReport" Width="1.5" PointX="8.75" PointY="0.75" />
+        <EntityTypeShape EntityType="GlamoraaModel.vw_MembershipReport" Width="1.5" PointX="0.75" PointY="8.75" />
+        <EntityTypeShape EntityType="GlamoraaModel.vw_MonthlyYearlySales" Width="1.5" PointX="2.75" PointY="8.75" />
+        <EntityTypeShape EntityType="GlamoraaModel.vw_OrderedStock" Width="1.5" PointX="4.75" PointY="8.75" />
+        <EntityTypeShape EntityType="GlamoraaModel.vw_ProductList" Width="1.5" PointX="8.75" PointY="6.75" />
+        <EntityTypeShape EntityType="GlamoraaModel.vw_ProductListReport" Width="1.5" PointX="10.75" PointY="0.75" />
+        <EntityTypeShape EntityType="GlamoraaModel.vw_ProductPerformance" Width="1.5" PointX="10.75" PointY="4.75" />
+        <EntityTypeShape EntityType="GlamoraaModel.vw_ProductSales" Width="1.5" PointX="10.75" PointY="8.75" />
+        <EntityTypeShape EntityType="GlamoraaModel.vw_RevenueProfit" Width="1.5" PointX="6.75" PointY="11.75" />
+        <EntityTypeShape EntityType="GlamoraaModel.vw_ServiceSales" Width="1.5" PointX="12.75" PointY="0.75" />
+        <EntityTypeShape EntityType="GlamoraaModel.vw_StaffList" Width="1.5" PointX="0.75" PointY="12.75" />
+        <EntityTypeShape EntityType="GlamoraaModel.vw_StaffPerformance" Width="1.5" PointX="2.75" PointY="12.75" />
+        <EntityTypeShape EntityType="GlamoraaModel.vw_StaffSalaryReport" Width="1.5" PointX="12.75" PointY="4.75" />
+        <EntityTypeShape EntityType="GlamoraaModel.vw_WorkingHours" Width="1.5" PointX="8.75" PointY="12.75" />
+        <AssociationConnector Association="GlamoraaModel.FK_ActivityLogs_Users" />
+        <AssociationConnector Association="GlamoraaModel.FK_Appointments_Branches" />
+        <AssociationConnector Association="GlamoraaModel.FK_Appointments_Customers" />
+        <AssociationConnector Association="GlamoraaModel.FK_Appointments_Salons" />
+        <AssociationConnector Association="GlamoraaModel.FK_AppointmentServices_Appointments" />
+        <AssociationConnector Association="GlamoraaModel.FK_Feedback_Appointments" />
+        <AssociationConnector Association="GlamoraaModel.FK_Invoices_Appointments" />
+        <AssociationConnector Association="GlamoraaModel.FK_Payments_Appointments" />
+        <AssociationConnector Association="GlamoraaModel.FK_AppointmentServiceProducts_Products" />
+        <AssociationConnector Association="GlamoraaModel.FK_AppointmentServices_Services" />
+        <AssociationConnector Association="GlamoraaModel.FK_AppointmentServices_Staff" />
+        <AssociationConnector Association="GlamoraaModel.FK_AppointmentServices_SubServices" />
+        <AssociationConnector Association="GlamoraaModel.FK_InvoiceServices_AppointmentServices" />
+        <AssociationConnector Association="GlamoraaModel.FK__StaffSala__Branc__7EF6D905" />
+        <AssociationConnector Association="GlamoraaModel.FK_Branches_Salons" />
+        <AssociationConnector Association="GlamoraaModel.FK_Customers_Branches" />
+        <AssociationConnector Association="GlamoraaModel.FK_DailyCashLogs_Branches" />
+        <AssociationConnector Association="GlamoraaModel.FK_Invoices_Branches" />
+        <AssociationConnector Association="GlamoraaModel.FK_Payments_Branches" />
+        <AssociationConnector Association="GlamoraaModel.FK_Staff_Branches" />
+        <AssociationConnector Association="GlamoraaModel.FK_Users_Branches" />
+        <AssociationConnector Association="GlamoraaModel.FK_Coupons_Salons" />
+        <AssociationConnector Association="GlamoraaModel.FK_CouponUsages_Coupons" />
+        <AssociationConnector Association="GlamoraaModel.FK_CouponUsages_Customers" />
+        <AssociationConnector Association="GlamoraaModel.FK_CouponUsages_Invoices" />
+        <AssociationConnector Association="GlamoraaModel.FK_DailyCashLogs_Salons" />
+        <AssociationConnector Association="GlamoraaModel.FK_DailyCashLogs_Users" />
+        <AssociationConnector Association="GlamoraaModel.FK_Feedback_Customers" />
+        <AssociationConnector Association="GlamoraaModel.FK_Feedback_Staff" />
+        <AssociationConnector Association="GlamoraaModel.FK_InvoiceProducts_Invoices" />
+        <AssociationConnector Association="GlamoraaModel.FK_InvoiceProducts_Products" />
+        <AssociationConnector Association="GlamoraaModel.FK_Invoices_Customers" />
+        <AssociationConnector Association="GlamoraaModel.FK_Invoices_Salons" />
+        <AssociationConnector Association="GlamoraaModel.FK_Invoices_Users" />
+        <AssociationConnector Association="GlamoraaModel.FK_InvoiceServices_Invoices" />
+        <AssociationConnector Association="GlamoraaModel.FK_Payments_Invoices" />
+        <AssociationConnector Association="GlamoraaModel.FK_Customers_Memberships" />
+        <AssociationConnector Association="GlamoraaModel.FK_Payments_Salons" />
+        <AssociationConnector Association="GlamoraaModel.FK_SalonCustomers_PlatformCustomers" />
+        <AssociationConnector Association="GlamoraaModel.FK__SubServic__Produ__0697FACD" />
+        <AssociationConnector Association="GlamoraaModel.FK_Products_Salons" />
+        <AssociationConnector Association="GlamoraaModel.FK_ProductStock_Products" />
+        <AssociationConnector Association="GlamoraaModel.FK_ServiceProducts_Products" />
+        <AssociationConnector Association="GlamoraaModel.FK_Users_Roles" />
+        <AssociationConnector Association="GlamoraaModel.FK_Customers_Salons" />
+        <AssociationConnector Association="GlamoraaModel.FK_SalonOwners_Users" />
+        <AssociationConnector Association="GlamoraaModel.FK_Salons_SalonOwners" />
+        <AssociationConnector Association="GlamoraaModel.FK__StaffSala__Salon__7FEAFD3E" />
+        <AssociationConnector Association="GlamoraaModel.FK_Services_Salons" />
+        <AssociationConnector Association="GlamoraaModel.FK_Staff_Salons" />
+        <AssociationConnector Association="GlamoraaModel.FK_Users_Salons" />
+        <AssociationConnector Association="GlamoraaModel.FK_ServiceProducts_Services" />
+        <AssociationConnector Association="GlamoraaModel.FK_StaffServices_Services" />
+        <AssociationConnector Association="GlamoraaModel.FK_SubServices_Services" />
+        <AssociationConnector Association="GlamoraaModel.FK__StaffAtte__Staff__7A3223E8" />
+        <AssociationConnector Association="GlamoraaModel.FK__StaffSala__Staff__00DF2177" />
+        <AssociationConnector Association="GlamoraaModel.FK_Staff_Users" />
+        <AssociationConnector Association="GlamoraaModel.FK_StaffAvailabilityOverrides_Staff" />
+        <AssociationConnector Association="GlamoraaModel.FK_StaffBreaks_Staff" />
+        <AssociationConnector Association="GlamoraaModel.FK_StaffDocuments_Staff" />
+        <AssociationConnector Association="GlamoraaModel.FK_StaffServices_Staff" />
+        <AssociationConnector Association="GlamoraaModel.FK_StaffSubServices_Staff" />
+        <AssociationConnector Association="GlamoraaModel.FK_StaffWorkingHours_Staff" />
+        <AssociationConnector Association="GlamoraaModel.FK_StaffBreaks_Attendance" />
+        <AssociationConnector Association="GlamoraaModel.FK_StaffSubServices_SubService" />
+        <AssociationConnector Association="GlamoraaModel.FK__SubServic__SubSe__078C1F06" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

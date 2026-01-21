@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Glamora Login</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
+  <link href="../../assets/css/style.css" rel="stylesheet" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+</head>
+<body>
+
+  <div class="login-container">
+    <h2>Glamora Login</h2>
+    <form id="loginForm">
+
+      <div class="form-group">
+        <label for="role">Login As</label>
+        <select id="role" name="role" required>
+          <option value="customer">Customer</option>
+          <option value="staff">Staff</option>
+          <option value="admin">Admin</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="username">Email or Username</label>
+        <input type="text" id="username" name="username" placeholder="Enter your username or email" required />
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" name="password" id="password" placeholder="Enter your password" required />
+      </div>
+
+      <div class="show-password">
+        <input type="checkbox" onclick="togglePassword()" /> Show Password
+      &nbsp;&nbsp;&nbsp;&nbsp;
+  <a href="forgot_password.html" style="margin: 10px 0; text-align: right; color: #0077B6; text-decoration: none; font-size: 13px; font-weight: 400;">
+    Forgot Password?
+  </a>
+</div>
+      <button type="submit" class="btn-login">Login</button>
+    </form>
+
+    <div class="footer-text">
+      New user? <a href="customer_registration.html" style="color: #0077B6; text-decoration: none; font-weight: 500;">Register</a>
+    </div>
+
+    <div class="footer-text">
+      © 2025 Glamoraa Salon ERP | All rights reserved
+    </div>
+  </div>
+
+  <script>
+      function togglePassword() {
+          const password = document.getElementById("password");
+          password.type = password.type === "password" ? "text" : "password";
+      }
+
+      // ===== Simple client validation =====
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/;
+
+      // ===== Role-based Register link =====
+      const registerMap = {
+          customer: "customer_registration.html",
+          staff: "staff_registration.html",
+          admin: "owner_registration.html"
+      };
+      const roleSelect = document.getElementById("role");
+      const registerLink = document.getElementById("registerLink");
+      function updateRegisterHref() {
+          const key = (roleSelect.value || "admin").toLowerCase();
+          registerLink.setAttribute("href", registerMap[key] || registerMap.admin);
+      }
+      document.addEventListener("DOMContentLoaded", updateRegisterHref);
+      roleSelect.addEventListener("change", updateRegisterHref);
+
+      // ===== Login submit =====
+      document.getElementById("loginForm").addEventListener("submit", async (e) => {
+          e.preventDefault();
+
+          const username = document.getElementById("username").value.trim();
+          const password = document.getElementById("password").value.trim();
+          const roleSel = document.getElementById("role").value;
+
+          if (!username || !password) {
+              alert("Please enter both email/username and password.");
+              return;
+          }
+          if (username.includes("@") && !emailRegex.test(username)) {
+              alert("Please enter a valid email address.");
+              return;
+          }
+          if (!passwordRegex.test(password)) {
+              alert("Password must be at least 8 characters long, include uppercase, lowercase, number, and special character.");
+              return;
+          }
+
+          const payload = { Username: username, Password: password };
+          const loginUrl = (window.config?.base_url || "").replace(/\/+$/, "") + `/api/login/${roleSel}`;
+
+          try {
+              const res = await fetch(loginUrl, {
+                  method: "POST",
+                  headers: { "Content-Type": "application/json" },
+                  body: JSON.stringify(payload)
+              });
+
+              const raw = await res.text();
+              let result = {};
+              try { result = JSON.parse(raw); } catch (_) { }
+
+              if (res.ok) {
+                  alert("Login successful!");
+
+                  // Store the common auth info
+                  if (result.Token) localStorage.setItem("token", result.Token);
+                  if (result.Role) localStorage.setItem("role", result.Role);
+                  if (result.Name) localStorage.setItem("name", result.Name);
+
+                  // If customer, keep your existing behavior
+                  if ((result.Role || "").toLowerCase() === "customer" && result.CustomerId) {
+                      localStorage.setItem("customerId", result.CustomerId);
+                  }
+
+                  // ===== NEW: Persist staff session for dashboard/profile =====
+                  if ((result.Role || "").toLowerCase() === "staff") {
+                      // Be defensive about API field names
+                      const staffId =
+                          result.StaffId ?? result.StaffID ?? result.Id ?? result.UserId ?? result.EmployeeId ?? "";
+
+                      const staff = {
+                          staffId: staffId,
+                          fullName: result.Name || result.FullName || username,
+                          email: result.Email || "",
+                          phone: result.PhoneNumber || result.Phone || "",
+                          jobTitle: result.Specializations || result.JobTitle || "",
+                          status: result.Status || "Available",
+                          profilePictureUrl: result.ProfilePictureUrl || ""
+                      };
+
+                      // Save both keys because other pages read either one
+                      localStorage.setItem("staffId", String(staffId || ""));
+                      localStorage.setItem("staff", JSON.stringify(staff));
+                  }
+                  // ===== /NEW =====
+
+                  // Redirects
+                  const role = String(result.Role || "").trim().toLowerCase();
+                  if (role === "admin") {
+                      window.location.href = "Admin/Sidebar/index.html";
+                  } else if (role === "staff") {
+                      window.location.href = "staff/Staff_dash.html";
+                  } else {
+                      window.location.href = "Customer/book__appointment.html";
+                  }
+              } else {
+                  const message = result?.message || raw || "Unexpected error";
+                  alert(message);
+              }
+          } catch (err) {
+              console.error(err);
+              alert("Network error. Please try again.");
+          }
+      });
+  </script>
+
+</body>
+</html>

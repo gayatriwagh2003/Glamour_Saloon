@@ -1,0 +1,72 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="DailySalesDataSet" targetNamespace="http://tempuri.org/DailySalesDataSet.xsd" xmlns:mstns="http://tempuri.org/DailySalesDataSet.xsd" xmlns="http://tempuri.org/DailySalesDataSet.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop" attributeFormDefault="qualified" elementFormDefault="qualified">
+  <xs:annotation>
+    <xs:appinfo source="urn:schemas-microsoft-com:xml-msdatasource">
+      <DataSource DefaultConnectionIndex="0" FunctionsComponentName="QueriesTableAdapter" Modifier="AutoLayout, AnsiClass, Class, Public" SchemaSerializationMode="IncludeSchema" xmlns="urn:schemas-microsoft-com:xml-msdatasource">
+        <Connections>
+          <Connection AppSettingsObjectName="Web.config" AppSettingsPropertyName="GlamoraaConnectionString" ConnectionStringObject="" IsAppSettingsProperty="true" Modifier="Assembly" Name="GlamoraaConnectionString (Web.config)" ParameterPrefix="@" PropertyReference="AppConfig.System.Configuration.ConfigurationManager.0.ConnectionStrings.GlamoraaConnectionString.ConnectionString" Provider="System.Data.SqlClient" />
+        </Connections>
+        <Tables>
+          <TableAdapter BaseClass="System.ComponentModel.Component" DataAccessorModifier="AutoLayout, AnsiClass, Class, Public" DataAccessorName="vw_DailySalesTableAdapter" GeneratorDataComponentClassName="vw_DailySalesTableAdapter" Name="vw_DailySales" UserDataComponentName="vw_DailySalesTableAdapter">
+            <MainSource>
+              <DbSource ConnectionRef="GlamoraaConnectionString (Web.config)" DbObjectName="Glamoraa.dbo.vw_DailySales" DbObjectType="View" FillMethodModifier="Public" FillMethodName="Fill" GenerateMethods="Both" GenerateShortCommands="false" GeneratorGetMethodName="GetData" GeneratorSourceName="Fill" GetMethodModifier="Public" GetMethodName="GetData" QueryType="Rowset" ScalarCallRetval="System.Object, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" UseOptimisticConcurrency="false" UserGetMethodName="GetData" UserSourceName="Fill">
+                <SelectCommand>
+                  <DbCommand CommandType="Text" ModifiedByUser="true">
+                    <CommandText>Select * from vw_DailySales</CommandText>
+                    <Parameters />
+                  </DbCommand>
+                </SelectCommand>
+              </DbSource>
+            </MainSource>
+            <Mappings>
+              <Mapping SourceColumn="Date" DataSetColumn="Date" />
+              <Mapping SourceColumn="SalonName" DataSetColumn="SalonName" />
+              <Mapping SourceColumn="BranchName" DataSetColumn="BranchName" />
+              <Mapping SourceColumn="TotalSales" DataSetColumn="TotalSales" />
+              <Mapping SourceColumn="NumberOfTransactions" DataSetColumn="NumberOfTransactions" />
+              <Mapping SourceColumn="ServicesRevenue" DataSetColumn="ServicesRevenue" />
+              <Mapping SourceColumn="ProductRevenue" DataSetColumn="ProductRevenue" />
+              <Mapping SourceColumn="DailyTarget" DataSetColumn="DailyTarget" />
+              <Mapping SourceColumn="TargetVsActualPercent" DataSetColumn="TargetVsActualPercent" />
+            </Mappings>
+            <Sources />
+          </TableAdapter>
+        </Tables>
+        <Sources />
+      </DataSource>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:element name="DailySalesDataSet" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:EnableTableAdapterManager="true" msprop:Generator_DataSetName="DailySalesDataSet" msprop:Generator_UserDSName="DailySalesDataSet">
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="vw_DailySales" msprop:Generator_TableClassName="vw_DailySalesDataTable" msprop:Generator_TableVarName="tablevw_DailySales" msprop:Generator_TablePropName="vw_DailySales" msprop:Generator_RowDeletingName="vw_DailySalesRowDeleting" msprop:Generator_RowChangingName="vw_DailySalesRowChanging" msprop:Generator_RowEvHandlerName="vw_DailySalesRowChangeEventHandler" msprop:Generator_RowDeletedName="vw_DailySalesRowDeleted" msprop:Generator_UserTableName="vw_DailySales" msprop:Generator_RowChangedName="vw_DailySalesRowChanged" msprop:Generator_RowEvArgName="vw_DailySalesRowChangeEvent" msprop:Generator_RowClassName="vw_DailySalesRow">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="Date" msprop:Generator_ColumnVarNameInTable="columnDate" msprop:Generator_ColumnPropNameInRow="Date" msprop:Generator_ColumnPropNameInTable="DateColumn" msprop:Generator_UserColumnName="Date" type="xs:dateTime" minOccurs="0" />
+              <xs:element name="SalonName" msprop:Generator_ColumnVarNameInTable="columnSalonName" msprop:Generator_ColumnPropNameInRow="SalonName" msprop:Generator_ColumnPropNameInTable="SalonNameColumn" msprop:Generator_UserColumnName="SalonName">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="150" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="BranchName" msprop:Generator_ColumnVarNameInTable="columnBranchName" msprop:Generator_ColumnPropNameInRow="BranchName" msprop:Generator_ColumnPropNameInTable="BranchNameColumn" msprop:Generator_UserColumnName="BranchName" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="150" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="TotalSales" msdata:ReadOnly="true" msprop:Generator_ColumnVarNameInTable="columnTotalSales" msprop:Generator_ColumnPropNameInRow="TotalSales" msprop:Generator_ColumnPropNameInTable="TotalSalesColumn" msprop:Generator_UserColumnName="TotalSales" type="xs:decimal" minOccurs="0" />
+              <xs:element name="NumberOfTransactions" msprop:Generator_ColumnVarNameInTable="columnNumberOfTransactions" msprop:Generator_ColumnPropNameInRow="NumberOfTransactions" msprop:Generator_ColumnPropNameInTable="NumberOfTransactionsColumn" msprop:Generator_UserColumnName="NumberOfTransactions" type="xs:int" minOccurs="0" />
+              <xs:element name="ServicesRevenue" msdata:ReadOnly="true" msprop:Generator_ColumnVarNameInTable="columnServicesRevenue" msprop:Generator_ColumnPropNameInRow="ServicesRevenue" msprop:Generator_ColumnPropNameInTable="ServicesRevenueColumn" msprop:Generator_UserColumnName="ServicesRevenue" type="xs:decimal" minOccurs="0" />
+              <xs:element name="ProductRevenue" msdata:ReadOnly="true" msprop:Generator_ColumnVarNameInTable="columnProductRevenue" msprop:Generator_ColumnPropNameInRow="ProductRevenue" msprop:Generator_ColumnPropNameInTable="ProductRevenueColumn" msprop:Generator_UserColumnName="ProductRevenue" type="xs:decimal" minOccurs="0" />
+              <xs:element name="DailyTarget" msdata:ReadOnly="true" msprop:Generator_ColumnVarNameInTable="columnDailyTarget" msprop:Generator_ColumnPropNameInRow="DailyTarget" msprop:Generator_ColumnPropNameInTable="DailyTargetColumn" msprop:Generator_UserColumnName="DailyTarget" type="xs:decimal" minOccurs="0" />
+              <xs:element name="TargetVsActualPercent" msdata:ReadOnly="true" msprop:Generator_ColumnVarNameInTable="columnTargetVsActualPercent" msprop:Generator_ColumnPropNameInRow="TargetVsActualPercent" msprop:Generator_ColumnPropNameInTable="TargetVsActualPercentColumn" msprop:Generator_UserColumnName="TargetVsActualPercent" type="xs:decimal" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:choice>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

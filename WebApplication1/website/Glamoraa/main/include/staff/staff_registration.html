@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Salon ERP - Staff Registration</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
+  <link href="../../assets/css/style.css" rel="stylesheet" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+</head>
+<body>
+  <div class="customer-container">
+    <h2>Staff Registration</h2>
+    <form id="staff-registration-form" class="staff-form">
+      <div class="form-group">
+        <label for="staffId">Staff ID</label>
+        <input type="text" id="staffId" name="staffId" value="" readonly />
+      </div>
+
+      <div class="form-group">
+        <label for="fullName">Full Name</label>
+        <input type="text" id="fullName" name="fullName" placeholder="Enter full name" required />
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" name="email" placeholder="example@email.com" required />
+      </div>
+
+      <div class="form-group">
+        <label for="phone">Phone Number</label>
+        <input type="tel" id="phone" name="phone" placeholder="Enter phone number" required />
+      </div>
+
+      <div class="form-group">
+        <label for="gender">Gender</label>
+        <select id="gender" name="gender" required>
+          <option value="" disabled selected>Select</option>
+          <option>Male</option>
+          <option>Female</option>
+          <option>Other</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="role">Role</label>
+        <select id="role" name="role" required>
+  <option value="" disabled selected>Select Role</option>
+  <option value="stylist">Stylist</option>
+  <option value="hairdresser">Hairdresser</option>
+  <option value="beautician">Beautician</option>
+  <option value="makeup_artist">Makeup Artist</option>
+  <option value="nail_technician">Nail Technician</option>
+  <option value="massage_therapist">Massage Therapist</option>
+  <option value="spa_therapist">Spa Therapist</option>
+  <option value="receptionist">Receptionist</option>
+  <option value="manager">Salon Manager</option>
+  <option value="assistant">Assistant</option>
+  <option value="skin_specialist">Skin Specialist</option>
+  <option value="color_specialist">Hair Color Specialist</option>
+  <option value="brow_lash_technician">Eyebrow/Lash Technician</option>
+  <option value="bridal_specialist">Bridal Specialist</option>
+  <option value="owner">Owner</option>
+</select>
+
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" placeholder="Enter password" required />
+      </div>
+
+      <div class="show-password" style="text-align:right;">
+        <input type="checkbox" onclick="togglePassword()" /> Show Password
+      </div>
+
+      <div class="form-group">
+        <label for="createdAt">Created At</label>
+        <input type="datetime-local" id="createdAt" name="createdAt" readonly />
+      </div>
+
+      <button type="submit" class="btn-login">Register</button>
+    </form>
+
+    <div class="footer-text">
+      Already registered? <a href="login.html" style="color: #0077B6;">Login</a>
+    </div>
+    <div class="footer-text">© 2025 Glamora Salon ERP | All rights reserved</div>
+  </div>
+
+  <script>
+    const now = new Date();
+    const IST = new Date(now.getTime() + 5.5 * 60 * 60 * 1000); // IST offset
+    document.getElementById('createdAt').value = IST.toISOString().slice(0, 16);
+
+    function togglePassword() {
+      const password = document.getElementById("password");
+      password.type = password.type === "password" ? "text" : "password";
+    }
+  </script>
+</body>
+</html>
